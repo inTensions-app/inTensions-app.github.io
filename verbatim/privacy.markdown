@@ -84,7 +84,7 @@ If you email us, we receive your email address and whatever you write. We use it
 ## Who receives data
 
 - PostHog, our analytics provider, processes analytics events on our behalf and stores them in its United States region.
-- Sentry, our crash reporting provider, processes crash reports on our behalf. TODO: confirm the Sentry data region (not stated in the app code).
+- Sentry, our crash reporting provider, processes crash reports on our behalf and stores them in the United States.
 - GitLab serves the Bible text downloads.
 - Supabase hosts accounts and synced review history, and processes them on our behalf.
 - Resend sends the verification and account emails for us, so it receives your email address and the message.
