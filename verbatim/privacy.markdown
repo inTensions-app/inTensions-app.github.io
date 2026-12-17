@@ -64,7 +64,6 @@ If you opt in, we collect:
 
 - Usage events: when the app opens and closes, and study events such as accessing, starting, and completing a journey.
 - Device and app information: Android version, device model, and app version.
-- Session recordings of how you use the app's screens. Text on screen is masked in these recordings.
 
 Events are tied to a random ID created by the app, not to your name or an account. As with any internet connection, your device's IP address is received by PostHog, which may use it to estimate your approximate location (country and city).
 
