@@ -39,7 +39,7 @@ You can delete your account and the data stored with it:
 - In the app: open the menu, go to the account section, and choose Delete account.
 - Without the app: email [privacy@intensions.app](mailto:privacy@intensions.app) from the address on the account and ask us to delete it. We will delete your account and its review history from our server. If we cannot confirm that the request comes from the account owner, we may ask you to verify first.
 
-Deleting your account removes your account record and your synced review history from our server. It does not cancel a Google Play subscription; cancel that in Google Play first. TODO: confirm whether the account deletion also removes the customer record at RevenueCat. Study data on your device is not removed by deleting the account; uninstall the app to remove it.
+Deleting your account removes your account record and your synced review history from our server. It does not cancel a Google Play subscription; cancel that in Google Play first. It also deletes your customer record at RevenueCat. Study data on your device is not removed by deleting the account; uninstall the app to remove it.
 
 ## Bible texts
 
@@ -100,7 +100,7 @@ We are in the United States, and analytics data is stored in the United States. 
 
 ## Retention
 
-Analytics events are kept for 1 year, then deleted automatically. TODO: confirm the Sentry crash report retention period. Account data and synced review history are kept until you delete your account. TODO: confirm what happens to synced history after a subscription lapses. Emails are kept only as long as needed to answer you. Study data on your device stays until you delete it or uninstall the app.
+Analytics events are kept for 1 year, then deleted automatically. TODO: confirm the Sentry crash report retention period. Account data and synced review history are kept until you delete your account. If your subscription ends, your synced history stays on our server, and you can still download it to your devices, until you delete your account. Emails are kept only as long as needed to answer you. Study data on your device stays until you delete it or uninstall the app.
 
 ## Security
 
