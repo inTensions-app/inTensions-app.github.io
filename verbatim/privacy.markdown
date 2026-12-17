@@ -26,7 +26,7 @@ An account is optional. You need one only to subscribe to sync and backup.
 - What sync stores: when you sync, the app uploads your review history. Each entry is the Bible version, book, chapter, verse, the grade you gave, the time you reviewed it, and the journey it belonged to, if any. It does not include the verse text. Other devices signed in to your account download the same history. Your groups, settings, and recordings are not synced.
 - Account record: we also keep your account ID, email address, the date you signed up, and the status of your subscription.
 
-Our backend runs on Supabase, which stores this data on our behalf. TODO: confirm the Supabase project region.
+Our backend runs on Supabase, which stores this data on our behalf in the United States (AWS region us-west-2, Oregon).
 
 ## Subscriptions and payments
 
