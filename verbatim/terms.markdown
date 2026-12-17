@@ -10,7 +10,7 @@ Effective date: 2026-12-17
 
 ## Who we are, and accepting these terms
 
-Verbatim ("the app") is a free Android app for memorizing Bible verses, offered by Eudaimonia Labs LLC ("we", "us"). By installing or using the app, you agree to these terms. If you do not agree, do not use the app.
+Verbatim ("the app") is an Android app for memorizing Bible verses, offered by Eudaimonia Labs LLC ("we", "us"). By installing or using the app, you agree to these terms. If you do not agree, do not use the app.
 
 Trader information:
 
@@ -24,19 +24,27 @@ How we handle personal data is described in our [Privacy Policy](/verbatim/priva
 
 ## License
 
-We give you a personal, non-exclusive, non-transferable, revocable license to install and use the app, free of charge, on devices you own or control, for your own use. We keep all rights in the app that we do not expressly give you. Do not copy, resell, or reverse engineer the app, except where the law allows it despite this restriction.
+We give you a personal, non-exclusive, non-transferable, revocable license to install and use the app on devices you own or control, for your own use. We keep all rights in the app that we do not expressly give you. Do not copy, resell, or reverse engineer the app, except where the law allows it despite this restriction.
 
 ## Bible texts
 
 The Bible versions you download are the property of their respective rights holders and are subject to their own licenses. You may use them only for your own personal study and within those licenses. These terms do not grant you any rights in them.
 
+## Accounts
+
+An account is optional and needed only for the paid sync and backup feature. Give a real email address, keep your password secret, and tell us if you think someone else has access to your account. You are responsible for activity under your account. You can delete your account at any time, in the app (menu, account section, Delete account) or by emailing us as described in the [Privacy Policy](/verbatim/privacy/).
+
+## Subscriptions
+
+Sync and backup is a subscription sold through Google Play. The price, billing period, and any free trial are shown in Google Play before you buy. Google Play charges you and renews the subscription automatically until you cancel it. Cancel in the Google Play subscriptions screen at any time; the subscription then continues until the end of the period you paid for. Deleting your account does not cancel the subscription. Refunds are handled under Google Play's refund policy. If your subscription ends, you keep using the app on your device, and syncing stops.
+
 ## Your content
 
-Your study progress, groups, journeys, and settings belong to you. They are stored only on your device, and we do not have access to them. Because of that, we cannot recover them if you lose your device, uninstall the app, or clear its data.
+Your study progress, groups, journeys, and settings belong to you. Without an account they are stored only on your device, and we do not have access to them, so we cannot recover them if you lose your device, uninstall the app, or clear its data. With a subscription and sync, a copy of your review history is stored on our server, which can restore it to a new device. Even then, syncing is a convenience and not a guarantee, and your groups and settings are not part of it.
 
 ## Acceptable use
 
-Use the app lawfully. Do not interfere with or attack the app or the services it uses, and do not use the app to break the law or violate others' rights.
+Use the app lawfully. Do not interfere with or attack the app or the services it uses (including attempts to bypass the subscription or account checks), and do not use the app to break the law or violate others' rights.
 
 ## No warranty
 
@@ -46,11 +54,11 @@ Nothing in these terms limits rights you have under mandatory consumer law that 
 
 ## Limitation of liability
 
-To the fullest extent the law allows, we are not liable for any indirect, incidental, special, consequential, or punitive damages, or for lost data, lost study progress, or lost profits, arising from your use of the app. Because the app is free, our total liability for any claim is limited to US$100. This does not limit liability that cannot be limited by law, such as liability for intent, gross negligence, or death or personal injury caused by our negligence, or mandatory consumer rights.
+To the fullest extent the law allows, we are not liable for any indirect, incidental, special, consequential, or punitive damages, or for lost data, lost study progress, or lost profits, arising from your use of the app. Our total liability for any claim is limited to the greater of US$100 and the amount you paid us in the 12 months before the claim. This does not limit liability that cannot be limited by law, such as liability for intent, gross negligence, or death or personal injury caused by our negligence, or mandatory consumer rights.
 
 ## Termination
 
-You can stop using the app at any time by uninstalling it. We may stop offering the app at any time. Sections that by their nature should survive (such as no warranty and limitation of liability) will survive.
+You can stop using the app at any time by uninstalling it, and you can delete your account as described above. We may suspend or close an account that breaks these terms, and we may stop offering the app at any time. Sections that by their nature should survive (such as no warranty and limitation of liability) will survive.
 
 ## Changes
 

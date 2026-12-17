@@ -8,7 +8,7 @@ privacy_url: /verbatim/privacy/
 
 Effective date: 2026-12-17
 
-Verbatim is a free Android app for memorizing Bible verses. This policy explains what information the app handles, why, and what choices you have. It is short because the app keeps your study data on your device.
+Verbatim is an Android app for memorizing Bible verses. It is free to use on one device. An optional paid subscription adds an account that syncs and backs up your study progress. This policy explains what information the app handles, why, and what choices you have.
 
 ## Who we are
 
@@ -16,7 +16,30 @@ Verbatim is published by Eudaimonia Labs LLC ("we", "us"), 202 N Cedar Ave STE #
 
 ## Your study data stays on your device
 
-Your study progress, groups, journeys, and settings are stored only on your device. There are no accounts, no login, and no server of ours that holds your study data. We cannot see it. Uninstalling the app deletes it.
+Your study progress, groups, journeys, and settings are stored on your device. You do not need an account to use the app, and without one no server of ours holds your study data and we cannot see it. Uninstalling the app deletes the copy on your device. If you create an account and use sync, a copy of your review history is also stored on our server, as described below.
+
+## Accounts and sync
+
+An account is optional. You need one only to subscribe to sync and backup.
+
+- Sign-up: you give us an email address and a password. The app sends a verification code to that email address, and you enter it to confirm the account. Your password is stored only as a salted hash. To stop automated sign-ups, the sign-in screens use Cloudflare Turnstile, which checks that you are a person and may receive your IP address and technical browser details.
+- What sync stores: when you sync, the app uploads your review history. Each entry is the Bible version, book, chapter, verse, the grade you gave, the time you reviewed it, and the journey it belonged to, if any. It does not include the verse text. Other devices signed in to your account download the same history. Your groups, settings, and recordings are not synced.
+- Account record: we also keep your account ID, email address, the date you signed up, and the status of your subscription.
+
+Our backend runs on Supabase, which stores this data on our behalf. TODO: confirm the Supabase project region.
+
+## Subscriptions and payments
+
+Sync is a paid subscription. You buy it through Google Play, which handles your payment details; we never see your card number. We use RevenueCat to manage subscriptions. RevenueCat receives your account ID and purchase information (such as which subscription you bought and when it renews) and tells our server whether your subscription is active. You can cancel at any time in the Google Play subscriptions screen.
+
+## Deleting your account
+
+You can delete your account and the data stored with it:
+
+- In the app: open the menu, go to the account section, and choose Delete account.
+- Without the app: email [privacy@intensions.app](mailto:privacy@intensions.app) from the address on the account and ask us to delete it. We will delete your account and its review history from our server. If we cannot confirm that the request comes from the account owner, we may ask you to verify first.
+
+Deleting your account removes your account record and your synced review history from our server. It does not cancel a Google Play subscription; cancel that in Google Play first. TODO: confirm whether the account deletion also removes the customer record at RevenueCat. Study data on your device is not removed by deleting the account; uninstall the app to remove it.
 
 ## Bible texts
 
@@ -54,6 +77,7 @@ If you email us, we receive your email address and whatever you write. We use it
 ## Legal basis (GDPR)
 
 - Analytics: your consent (Article 6(1)(a)).
+- Accounts, sync, and subscriptions: performing our contract with you (Article 6(1)(b)).
 - Crash reports: our legitimate interest in keeping the app working (Article 6(1)(f)).
 - Answering your emails: our legitimate interest in responding to you (Article 6(1)(f)).
 
@@ -62,20 +86,25 @@ If you email us, we receive your email address and whatever you write. We use it
 - PostHog, our analytics provider, processes analytics events on our behalf and stores them in its United States region.
 - Sentry, our crash reporting provider, processes crash reports on our behalf. TODO: confirm the Sentry data region (not stated in the app code).
 - GitLab serves the Bible text downloads.
+- Supabase hosts accounts and synced review history, and processes them on our behalf.
+- Resend sends the verification and account emails for us, so it receives your email address and the message.
+- Cloudflare Turnstile checks sign-in screens for automated abuse.
+- RevenueCat manages subscriptions on our behalf.
+- Google Play processes your payment and is an independent controller of your purchase data under its own policy.
 
 We do not share your data with anyone else, except where the law requires it.
 
 ## International transfers
 
-We are in the United States, and analytics data is stored in the United States. If you are in the EEA, the UK, or Switzerland, opting in to analytics means your data is transferred there. Our data processing agreement with PostHog includes the European Commission's Standard Contractual Clauses (with the UK and Swiss versions), and PostHog participates in the EU-US Data Privacy Framework, including its UK and Swiss extensions. TODO: confirm the transfer mechanism for Sentry.
+We are in the United States, and analytics data is stored in the United States. If you are in the EEA, the UK, or Switzerland, opting in to analytics, or creating an account, means your data is transferred to the United States or to the regions of our processors. TODO: confirm the transfer mechanisms for Supabase, RevenueCat, Resend, and Cloudflare. Our data processing agreement with PostHog includes the European Commission's Standard Contractual Clauses (with the UK and Swiss versions), and PostHog participates in the EU-US Data Privacy Framework, including its UK and Swiss extensions. TODO: confirm the transfer mechanism for Sentry.
 
 ## Retention
 
-Analytics events are kept for 1 year, then deleted automatically. TODO: confirm the Sentry crash report retention period. Emails are kept only as long as needed to answer you. Study data on your device stays until you delete it or uninstall the app.
+Analytics events are kept for 1 year, then deleted automatically. TODO: confirm the Sentry crash report retention period. Account data and synced review history are kept until you delete your account. TODO: confirm what happens to synced history after a subscription lapses. Emails are kept only as long as needed to answer you. Study data on your device stays until you delete it or uninstall the app.
 
 ## Security
 
-Analytics events, crash reports, and downloads are sent only over encrypted connections (HTTPS). No system is perfectly secure, but we collect very little, so there is little to protect.
+Analytics events, crash reports, downloads, and account and sync traffic are sent only over encrypted connections (HTTPS). Access to synced review history is restricted by database rules so that each account can read and write only its own entries. No system is perfectly secure, but we collect very little, so there is little to protect.
 
 ## Children
 
@@ -83,7 +112,7 @@ Verbatim is not directed to children under 13, and we do not knowingly collect t
 
 ## Your rights
 
-You can ask us to access, correct, or delete your personal data, to restrict or object to its use, and to give you a portable copy. You can withdraw analytics consent at any time in the app's menu, under Privacy; this does not affect what was collected before. To make a request, email [privacy@intensions.app](mailto:privacy@intensions.app). Because analytics data and crash reports are not linked to your name, we may not be able to find the data that came from your device; turning analytics off in the app stops all further analytics collection. You also have the right to complain to your local data protection authority.
+You can ask us to access, correct, or delete your personal data, to restrict or object to its use, and to give you a portable copy. You can withdraw analytics consent at any time in the app's menu, under Privacy; this does not affect what was collected before. You can delete your account as described under "Deleting your account". To make any other request, email [privacy@intensions.app](mailto:privacy@intensions.app). Because analytics data and crash reports are not linked to your name, we may not be able to find the data that came from your device; turning analytics off in the app stops all further analytics collection. You also have the right to complain to your local data protection authority.
 
 ## California and other US states
 
