@@ -54,7 +54,7 @@ If you choose to recite a verse aloud, the app asks for microphone permission. Y
 
 ## Crash reports
 
-When the app crashes, it sends a crash report to Sentry, our crash reporting provider. This is on by default and has no setting. A report contains the error and its stack trace, the app version, and technical device information such as the Android version and device model. The app is configured not to send your IP address, request headers, cookies, or any user identity, and it strips any user or request details before a report leaves your device. Crash reports contain no screenshots or session recordings.
+When the app crashes, it sends a crash report to Sentry, our crash reporting provider. This is on by default and has no setting. A report contains the error and its stack trace, the app version, technical device information such as the Android version and device model, and a random identifier that Sentry's software generates when the app is installed. That identifier is not linked to your name or to any account, and it is not shared with our analytics provider. The app does not attach your IP address, request headers, cookies, or user details to a report, and removes email addresses and similar identifiers from error messages. Sentry's servers still see your device's IP address when the report arrives, as with any internet connection. Crash reports contain no screenshots or session recordings.
 
 ## Optional analytics
 
