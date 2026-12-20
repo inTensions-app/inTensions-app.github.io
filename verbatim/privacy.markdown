@@ -133,6 +133,8 @@ We are in the United States, and analytics data and crash and error reports are 
 
 Analytics events, including crash and error reports, are kept for 1 year, then deleted automatically. In the online version, account data and synced review history are kept until you delete your account. If your subscription ends, your synced history stays on our server, and you can still download it to your devices, until you delete your account. Emails are kept only as long as needed to answer you. Study data on your device stays until you delete it or uninstall the app.
 
+Backups: PostHog keeps backups of its service for about two weeks, so analytics data deleted from PostHog can remain in them until they expire. In the online version, deleted account data can remain in our database host's backups for up to 7 days, then expires.
+
 ## Security
 
 Analytics events, crash and error reports, downloads, and (in the online version) account and sync traffic are sent only over encrypted connections (HTTPS). In the online version, access to synced review history is restricted by database rules so that each account can read and write only its own entries. No system is perfectly secure, but we collect very little, so there is little to protect.
