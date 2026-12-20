@@ -64,11 +64,15 @@ To the fullest extent the law allows, we are not liable for any indirect, incide
 
 ## Termination
 
-You can stop using the app at any time by uninstalling it, and you can delete your account as described above. We may suspend or close an account that breaks these terms, and we may stop offering the app at any time. Sections that by their nature should survive (such as no warranty and limitation of liability) will survive.
+You can stop using the app at any time by uninstalling it, and you can delete your account as described above. We may suspend or close an account that breaks these terms, and we may stop offering the app at any time. When an account is deleted or closed, we delete its review history from our server as described in the [Privacy Policy](/verbatim/privacy/), and study data on your device stays there until you remove it. If we stop offering sync, we will give you at least 30 days' notice, during which you can still download your synced history to your devices. Sections that by their nature should survive (such as no warranty and limitation of liability) will survive.
 
 ## Changes
 
-We may change these terms or the app. If we change the terms, we will post the new version here with a new effective date. For material changes, we will tell you in the app. Using the app after a change means you accept it.
+We may change these terms or the app. If we change the terms, we will post the new version here with a new effective date. For material changes, including any price increase, we will tell you in the app at least 30 days before the change takes effect. Using the app after a change means you accept it. If you do not accept a change, stop using the app, and cancel any subscription before the change takes effect.
+
+## General
+
+If any part of these terms is held invalid or unenforceable, the rest stays in effect. If we do not enforce a provision, that is not a waiver of it. These terms and the [Privacy Policy](/verbatim/privacy/) are the entire agreement between you and us about the app. You may not assign or transfer these terms or your rights under them. We may assign them to a successor to the app, for example in a merger or sale, and we will tell you in the app if we do.
 
 ## Governing law
 
