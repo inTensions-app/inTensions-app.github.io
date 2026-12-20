@@ -45,7 +45,7 @@ Deleting your account removes your account record and your synced review history
 
 ## Bible texts
 
-Bible versions are downloaded when you choose them. The app requests them from our package registry on GitLab (gitlab.com). Like any web request, this lets GitLab see your device's IP address and which file you asked for. We do not send your study data with the request. Links you tap, such as the link to this policy, open in your web browser.
+The King James Version ships inside the app. Other Bible versions are downloaded when you choose them. The app requests them from our package registry on GitLab (gitlab.com). Like any web request, this lets GitLab see your device's IP address and which file you asked for. We do not send your study data with the request. Links you tap, such as the link to this policy, open in your web browser.
 
 ## Microphone and speech recognition
 
@@ -121,15 +121,15 @@ We do not share your data with anyone else, except where the law requires it.
 
 ## International transfers
 
-We are in the United States, and analytics data and crash and error reports are stored in the United States. If you are in the EEA, the UK, or Switzerland, your data is transferred to the United States, or to other countries where our processors operate, when you opt in to analytics and when you create an account. Our data processing agreement with PostHog includes the European Commission's Standard Contractual Clauses (with the UK and Swiss versions), and PostHog participates in the EU-US Data Privacy Framework, including its UK and Swiss extensions. The data processing agreements of Supabase and RevenueCat rely on the Standard Contractual Clauses, with the UK addendum. Resend's agreement includes the Standard Contractual Clauses and the UK addendum, and Resend also participates in the Data Privacy Framework. Cloudflare participates in the Data Privacy Framework, and its data processing addendum includes the Standard Contractual Clauses.
+We are in the United States, and analytics data and crash and error reports are stored in the United States. If you are in the EEA, the UK, or Switzerland, your data is transferred to the United States, or to other countries where our processors operate, when you opt in to analytics and, in the online version, when you create an account. Our data processing agreement with PostHog includes the European Commission's Standard Contractual Clauses (with the UK and Swiss versions), and PostHog participates in the EU-US Data Privacy Framework, including its UK and Swiss extensions. In the online version, the data processing agreements of Supabase and RevenueCat rely on the Standard Contractual Clauses, with the UK addendum. Resend's agreement includes the Standard Contractual Clauses and the UK addendum, and Resend also participates in the Data Privacy Framework. Cloudflare participates in the Data Privacy Framework, and its data processing addendum includes the Standard Contractual Clauses.
 
 ## Retention
 
-Analytics events, including crash and error reports, are kept for 1 year, then deleted automatically. Account data and synced review history are kept until you delete your account. If your subscription ends, your synced history stays on our server, and you can still download it to your devices, until you delete your account. Emails are kept only as long as needed to answer you. Study data on your device stays until you delete it or uninstall the app.
+Analytics events, including crash and error reports, are kept for 1 year, then deleted automatically. In the online version, account data and synced review history are kept until you delete your account. If your subscription ends, your synced history stays on our server, and you can still download it to your devices, until you delete your account. Emails are kept only as long as needed to answer you. Study data on your device stays until you delete it or uninstall the app.
 
 ## Security
 
-Analytics events, crash and error reports, downloads, and account and sync traffic are sent only over encrypted connections (HTTPS). Access to synced review history is restricted by database rules so that each account can read and write only its own entries. No system is perfectly secure, but we collect very little, so there is little to protect.
+Analytics events, crash and error reports, downloads, and (in the online version) account and sync traffic are sent only over encrypted connections (HTTPS). In the online version, access to synced review history is restricted by database rules so that each account can read and write only its own entries. No system is perfectly secure, but we collect very little, so there is little to protect.
 
 ## Children
 
