@@ -133,7 +133,7 @@ Analytics events, crash and error reports, downloads, and (in the online version
 
 ## Children
 
-Verbatim is not directed to children under 13, and we do not knowingly collect their personal data. If you believe a child has sent us data, email us and we will delete it.
+Verbatim is not directed to children under 13, and we do not knowingly collect their personal data. In the EEA, some countries set the age at which you can consent to data processing yourself as high as 16 (GDPR Article 8). If you are below that age in your country, ask a parent or guardian before you opt in to analytics or, in the online version, create an account. If you believe a child has sent us data, email us and we will delete it.
 
 ## Your rights
 
