@@ -8,7 +8,9 @@ privacy_url: /verbatim/privacy/
 
 Effective date: 2026-12-17
 
-Verbatim is an Android app for memorizing Bible verses. It is free to use on one device. An optional paid subscription adds an account that syncs and backs up your study progress. This policy explains what information the app handles, why, and what choices you have.
+Verbatim is an Android app for memorizing Bible verses. It is free to use on one device. This policy explains what information the app handles, why, and what choices you have.
+
+Accounts, sync, and subscriptions belong to a later version of the app. Sections marked "(online version only)" apply only once that version is available to you. Until then, the app has no accounts, no sync, and no purchases, and those sections do not apply.
 
 ## Who we are
 
@@ -16,9 +18,9 @@ Verbatim is published by Eudaimonia Labs LLC ("we", "us"), 202 N Cedar Ave STE #
 
 ## Your study data stays on your device
 
-Your study progress, groups, journeys, and settings are stored on your device. You do not need an account to use the app, and without one no server of ours holds your study data and we cannot see it. Uninstalling the app deletes the copy on your device. If you create an account and use sync, a copy of your review history is also stored on our server, as described below.
+Your study progress, groups, journeys, and settings are stored on your device. You do not need an account to use the app, and without one no server of ours holds your study data and we cannot see it. Uninstalling the app deletes the copy on your device. In the online version, if you create an account and use sync, a copy of your review history is also stored on our server, as described below.
 
-## Accounts and sync
+## Accounts and sync (online version only)
 
 An account is optional. You need one only to subscribe to sync and backup.
 
@@ -28,11 +30,11 @@ An account is optional. You need one only to subscribe to sync and backup.
 
 Our backend runs on Supabase, which stores this data on our behalf in the United States (AWS region us-west-2, Oregon).
 
-## Subscriptions and payments
+## Subscriptions and payments (online version only)
 
 Sync is a paid subscription. You buy it through Google Play, which handles your payment details; we never see your card number. We use RevenueCat to manage subscriptions. RevenueCat receives your account ID and purchase information (such as which subscription you bought and when it renews) and tells our server whether your subscription is active. You can cancel at any time in the Google Play subscriptions screen.
 
-## Deleting your account
+## Deleting your account (online version only)
 
 You can delete your account and the data stored with it:
 
@@ -54,10 +56,10 @@ If you choose to recite a verse aloud, the app asks for microphone permission. Y
 
 ## Permissions
 
-- Internet: to download Bible versions, sync your account, and send analytics and crash reports (only if you opt in).
+- Internet: to download Bible versions and, only if you opt in, send analytics and crash reports. The online version also uses it for accounts and sync.
 - Network state: lets the app see whether you are online and whether you are on Wi-Fi or mobile data.
 - Microphone: only if you choose to recite a verse aloud, as described above.
-- Google Play billing: lets you subscribe to sync through Google Play. The app does not read your payment details.
+- Google Play billing: the app declares this permission, which the online version uses to let you subscribe to sync through Google Play. The app does not read your payment details.
 
 ## Crash and error reports
 
@@ -99,13 +101,16 @@ If you email us, we receive your email address and whatever you write. We use it
 ## Legal basis (GDPR)
 
 - Analytics, crash reports, and error reports: your consent (Article 6(1)(a)).
-- Accounts, sync, and subscriptions: performing our contract with you (Article 6(1)(b)).
+- Accounts, sync, and subscriptions (online version only): performing our contract with you (Article 6(1)(b)).
 - Answering your emails: our legitimate interest in responding to you (Article 6(1)(f)).
 
 ## Who receives data
 
 - PostHog, our analytics provider, processes analytics events and crash and error reports on our behalf and stores them in its United States region.
 - GitLab serves the Bible text downloads.
+
+In the online version, also:
+
 - Supabase hosts accounts and synced review history, and processes them on our behalf.
 - Resend sends the verification and account emails for us, so it receives your email address and the message.
 - Cloudflare Turnstile checks sign-in screens for automated abuse.
