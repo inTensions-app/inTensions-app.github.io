@@ -62,12 +62,16 @@ The first time you open the app, it asks whether you want to share usage analyti
 
 If you opt in, we collect:
 
-- Usage events: when the app opens and closes, and study events such as accessing, starting, and completing a journey.
-- Device and app information: Android version, device model, and app version.
+- Usage events: when the app is installed, updated, opened, and sent to the background; when you open, start, finish a step of, or complete a journey (with the journey's ID and the step number); and when you tap Give feedback.
+- Device and app information: Android version, device model, device language, app version, and a session ID that groups one visit's events.
 
 Events are tied to a random ID created by the app, not to your name or an account. As with any internet connection, your device's IP address is received by PostHog, which may use it to estimate your approximate location (country and city).
 
 We use this only to understand how the app is used and to improve it. We do not use your device's location services. We have no ads, and we do not sell your data or share it with advertisers.
+
+## Feedback
+
+If you opted in to analytics and tap Give feedback, the app may show a short survey from PostHog. Your answers, including anything you type, are sent to PostHog with your random ID. If analytics is off, or the survey does not open, Give feedback shows our email address and offers to open your email app; nothing goes to PostHog without your analytics consent.
 
 ## Feedback by email
 
