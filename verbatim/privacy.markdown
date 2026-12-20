@@ -68,7 +68,18 @@ The first time you open the app, it asks whether you want to share usage analyti
 
 If you opt in, we collect:
 
-- Usage events: when the app is installed, updated, opened, and sent to the background; when you open, start, finish a step of, or complete a journey (with the journey's ID and the step number); and when you tap Give feedback.
+- Usage events:
+  - when the app is installed, updated, opened, and sent to the background, and which screens you open;
+  - when you open, start, finish a step of, or complete a journey (with the journey's ID and the step number);
+  - study sessions: when one starts, finishes, or is left early, how long it took, how many verses it held, and which books, first verse, and Bible version it covered;
+  - each grade you choose: which grade, whether it matched the app's suggestion, how long you took, and the verse reference (such as John 3:16) and Bible version it was for;
+  - recitation scores (word and error counts only, never what you said);
+  - turning the microphone on or off, and microphone permission or errors;
+  - which buttons and cards you use on the dashboard, in the menu, in the verse picker, and in the guide, and the guide steps you reach, skip, or finish;
+  - settings you change, and the Bible versions you download, switch to, or delete;
+  - how long your journey searches are (never what you typed), and the filters and sort you choose;
+  - the ID of an error message the app shows you;
+  - when you tap Give feedback.
 - Device and app information: Android version, device model, device language, app version, and a session ID that groups one visit's events.
 
 Events are tied to a random ID created by the app, not to your name or an account. As with any internet connection, your device's IP address is received by PostHog, which may use it to estimate your approximate location (country and city).
