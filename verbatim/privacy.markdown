@@ -117,7 +117,13 @@ In the online version, also:
 - RevenueCat manages subscriptions on our behalf.
 - Google Play processes your payment and is an independent controller of your purchase data under its own policy.
 
-We do not share your data with anyone else, except where the law requires it.
+We do not share your data with anyone else, except as described under "Legal requests and business transfers".
+
+Within Eudaimonia Labs, only the people who run the app and its servers can see this data, and only to operate, support, and improve the app. In the online version, that includes reading synced review history for support and for analysis of how well the review scheduler works across all users together; we do not use it to profile individuals.
+
+## Legal requests and business transfers
+
+We respond to government requests for data only when we are legally compelled to, and we can only give what we hold, which is little. We do not sell your data. If Eudaimonia Labs is part of a merger, acquisition, or sale of assets, your data could transfer to the new owner. We will tell you in the app before that happens, and before any of your data becomes subject to a different privacy policy.
 
 ## International transfers
 
@@ -151,9 +157,13 @@ You can ask us to access, correct, or delete your personal data, to restrict or 
 
 If you live in California or another state with a consumer privacy law, you have the right to know what personal information we collect, to request its deletion or correction, and not to be discriminated against for using these rights. We do not sell or share personal information for advertising. Email us to make a request.
 
-## Do Not Track
+## Do Not Track and Global Privacy Control
 
-The app is not a browser and does not receive "Do Not Track" signals. Analytics is off unless you opt in.
+The app is not a browser and does not receive "Do Not Track" or Global Privacy Control signals. We do not sell or share personal information for advertising, so there is nothing to opt out of, and analytics is off unless you opt in. This policy page sets no cookies and runs no analytics. It is hosted on GitHub Pages and loads fonts from Google Fonts, so those services see your IP address when you open it.
+
+## Automated decisions
+
+We make no decisions about you by automated means that have legal or similarly significant effects. The app's review scheduler decides when a verse is next due, and its speech recognition suggests a grade. Both run on your device, only shape your own study, and you can override the grade.
 
 ## Changes
 
