@@ -23,7 +23,7 @@ Your study progress, groups, journeys, and settings are stored on your device. Y
 An account is optional. You need one only to subscribe to sync and backup.
 
 - Sign-up: you give us an email address and a password. The app sends a verification code to that email address, and you enter it to confirm the account. Your password is stored only as a salted hash. To stop automated sign-ups, the sign-in screens use Cloudflare Turnstile, which checks that you are a person and may receive your IP address and technical browser details.
-- What sync stores: when you sync, the app uploads your review history. Each entry is the Bible version, book, chapter, verse, the grade you gave, the time you reviewed it, and the journey it belonged to, if any. It does not include the verse text. Other devices signed in to your account download the same history. Your groups, settings, and recordings are not synced.
+- What sync stores: when you sync, the app uploads your review history. Each entry is the Bible version, book, chapter, verse, the grade you gave, the time you reviewed it, the journey it belonged to (if any), and whether the grade came from grading a whole passage at once. It does not include the verse text. Other devices signed in to your account download the same history. Your groups, settings, and recordings are not synced.
 - Account record: we also keep your account ID, email address, the date you signed up, and the status of your subscription.
 
 Our backend runs on Supabase, which stores this data on our behalf in the United States (AWS region us-west-2, Oregon).
