@@ -52,6 +52,12 @@ If you choose to recite a verse aloud, the app asks for microphone permission. Y
 - Speech recognition (English only) runs entirely on your device. The recognition model ships inside the app. Your voice is not sent to us or to anyone else.
 - Recording and playback (used for other languages) saves one recitation as a file in your device's temporary storage. Each new recording replaces the previous one. The file stays on your device, is never uploaded, and the operating system may delete it at any time.
 
+## Permissions
+
+- Internet: to download Bible versions, sync your account, and send crash reports and (if you opt in) analytics.
+- Microphone: only if you choose to recite a verse aloud, as described above.
+- Google Play billing: lets you subscribe to sync through Google Play. The app does not read your payment details.
+
 ## Crash reports
 
 When the app crashes, it sends a crash report to Sentry, our crash reporting provider. This is on by default and has no setting. A report contains the error and its stack trace, the app version, technical device information such as the Android version and device model, and a random identifier that Sentry's software generates when the app is installed. That identifier is not linked to your name or to any account, and it is not shared with our analytics provider. The app does not attach your IP address, request headers, cookies, or user details to a report, and removes email addresses and similar identifiers from error messages. Sentry's servers still see your device's IP address when the report arrives, as with any internet connection. Crash reports contain no screenshots or session recordings.
