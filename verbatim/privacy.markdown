@@ -139,6 +139,14 @@ Verbatim is not directed to children under 13, and we do not knowingly collect t
 
 You can ask us to access, correct, or delete your personal data, to restrict or object to its use, and to give you a portable copy. You can withdraw analytics consent at any time in the app's menu, under Privacy; this does not affect what was collected before. You can delete your account as described under "Deleting your account". To make any other request, email [privacy@intensions.app](mailto:privacy@intensions.app). Because analytics data and crash and error reports are not linked to your name, we may not be able to find the data that came from your device; turning analytics off in the app stops all further analytics collection. You also have the right to complain to your local data protection authority.
 
+### How we handle requests
+
+- Response time: we answer within 45 days. If a request is complex we may take up to 45 more days and will tell you why. If you are in the EEA or the UK, we answer within one month, extended by up to two more months only when the law allows it, and we will tell you why.
+- Identity: we may need to confirm that a request comes from you. For account data, we may ask you to write from the email address on the account. We use what you send only to check it.
+- Authorized agents: someone may make a request for you if they send us your signed permission.
+- Appeal: if we deny or only partly grant a request, you can appeal by replying to our answer. We will review it and respond in writing within 45 days. If you are still not satisfied, you can complain to your local data protection authority or, in the United States, to your state attorney general.
+- Cost: we do not charge for requests.
+
 ## California and other US states
 
 If you live in California or another state with a consumer privacy law, you have the right to know what personal information we collect, to request its deletion or correction, and not to be discriminated against for using these rights. We do not sell or share personal information for advertising. Email us to make a request.
