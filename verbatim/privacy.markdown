@@ -55,6 +55,7 @@ If you choose to recite a verse aloud, the app asks for microphone permission. Y
 ## Permissions
 
 - Internet: to download Bible versions, sync your account, and send analytics and crash reports (only if you opt in).
+- Network state: lets the app see whether you are online and whether you are on Wi-Fi or mobile data.
 - Microphone: only if you choose to recite a verse aloud, as described above.
 - Google Play billing: lets you subscribe to sync through Google Play. The app does not read your payment details.
 
