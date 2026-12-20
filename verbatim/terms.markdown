@@ -22,6 +22,12 @@ Trader information:
 
 How we handle personal data is described in our [Privacy Policy](/verbatim/privacy/).
 
+Accounts, sync, and subscriptions belong to a later version of the app. Sections marked "(online version only)" apply only once that version is available to you.
+
+## Who may use the app
+
+You must be at least 13 years old, or older if your country sets a higher age for using an app like this. If you are under the age of majority where you live, a parent or guardian must agree to these terms for you, and you need their permission to buy a subscription. You must have the legal capacity to agree to these terms.
+
 ## License
 
 We give you a personal, non-exclusive, non-transferable, revocable license to install and use the app on devices you own or control, for your own use. We keep all rights in the app that we do not expressly give you. Do not copy, resell, or reverse engineer the app, except where the law allows it despite this restriction.
@@ -30,17 +36,17 @@ We give you a personal, non-exclusive, non-transferable, revocable license to in
 
 The Bible versions you download are the property of their respective rights holders and are subject to their own licenses. You may use them only for your own personal study and within those licenses. These terms do not grant you any rights in them.
 
-## Accounts
+## Accounts (online version only)
 
 An account is optional and needed only for the paid sync and backup feature. Give a real email address, keep your password secret, and tell us if you think someone else has access to your account. You are responsible for activity under your account. You can delete your account at any time, in the app (menu, account section, Delete account) or by emailing us as described in the [Privacy Policy](/verbatim/privacy/).
 
-## Subscriptions
+## Subscriptions (online version only)
 
 Sync and backup is a subscription sold through Google Play. The price, billing period, and any free trial are shown in Google Play before you buy. Google Play charges you and renews the subscription automatically until you cancel it. Cancel in the Google Play subscriptions screen at any time; the subscription then continues until the end of the period you paid for. Deleting your account does not cancel the subscription. Refunds are handled under Google Play's refund policy. If your subscription ends, you keep using the app on your device, and syncing stops.
 
 ## Your content
 
-Your study progress, groups, journeys, and settings belong to you. Without an account they are stored only on your device, and we do not have access to them, so we cannot recover them if you lose your device, uninstall the app, or clear its data. With a subscription and sync, a copy of your review history is stored on our server, which can restore it to a new device. Even then, syncing is a convenience and not a guarantee, and your groups and settings are not part of it.
+Your study progress, groups, journeys, and settings belong to you. Without an account they are stored only on your device, and we do not have access to them, so we cannot recover them if you lose your device, uninstall the app, or clear its data. In the online version, with a subscription and sync, a copy of your review history is stored on our server, which can restore it to a new device. Even then, syncing is a convenience and not a guarantee, and your groups and settings are not part of it.
 
 ## Acceptable use
 
