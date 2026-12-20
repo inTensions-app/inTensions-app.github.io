@@ -54,13 +54,13 @@ If you choose to recite a verse aloud, the app asks for microphone permission. Y
 
 ## Permissions
 
-- Internet: to download Bible versions, sync your account, and send crash reports and (if you opt in) analytics.
+- Internet: to download Bible versions, sync your account, and send analytics and crash reports (only if you opt in).
 - Microphone: only if you choose to recite a verse aloud, as described above.
 - Google Play billing: lets you subscribe to sync through Google Play. The app does not read your payment details.
 
-## Crash reports
+## Crash and error reports
 
-When the app crashes, it sends a crash report to Sentry, our crash reporting provider. This is on by default and has no setting. A report contains the error and its stack trace, the app version, technical device information such as the Android version and device model, and a random identifier that Sentry's software generates when the app is installed. That identifier is not linked to your name or to any account, and it is not shared with our analytics provider. The app does not attach your IP address, request headers, cookies, or user details to a report, and removes email addresses and similar identifiers from error messages. Sentry's servers still see your device's IP address when the report arrives, as with any internet connection. Crash reports contain no screenshots or session recordings.
+If you opt in to analytics (see below), the app also sends PostHog a report when it crashes or hits an error. Without your opt-in, no report is sent. A report contains the error and its stack trace, the app version, technical device information such as the Android version and device model, and the same random ID as your analytics events. Email addresses, account IDs, and database error details are removed from error messages before they are sent. Reports contain no screenshots or session recordings.
 
 ## Optional analytics
 
@@ -85,15 +85,13 @@ If you email us, we receive your email address and whatever you write. We use it
 
 ## Legal basis (GDPR)
 
-- Analytics: your consent (Article 6(1)(a)).
+- Analytics, crash reports, and error reports: your consent (Article 6(1)(a)).
 - Accounts, sync, and subscriptions: performing our contract with you (Article 6(1)(b)).
-- Crash reports: our legitimate interest in keeping the app working (Article 6(1)(f)).
 - Answering your emails: our legitimate interest in responding to you (Article 6(1)(f)).
 
 ## Who receives data
 
-- PostHog, our analytics provider, processes analytics events on our behalf and stores them in its United States region.
-- Sentry, our crash reporting provider, processes crash reports on our behalf and stores them in the United States.
+- PostHog, our analytics provider, processes analytics events and crash and error reports on our behalf and stores them in its United States region.
 - GitLab serves the Bible text downloads.
 - Supabase hosts accounts and synced review history, and processes them on our behalf.
 - Resend sends the verification and account emails for us, so it receives your email address and the message.
@@ -105,15 +103,15 @@ We do not share your data with anyone else, except where the law requires it.
 
 ## International transfers
 
-We are in the United States, and analytics data and crash reports are stored in the United States. If you are in the EEA, the UK, or Switzerland, your data is transferred to the United States, or to other countries where our processors operate, when you opt in to analytics, when a crash report is sent, and when you create an account. Our data processing agreement with PostHog includes the European Commission's Standard Contractual Clauses (with the UK and Swiss versions), and PostHog participates in the EU-US Data Privacy Framework, including its UK and Swiss extensions. Sentry participates in the same framework, including its UK and Swiss extensions, and its data processing addendum includes the Standard Contractual Clauses. The data processing agreements of Supabase and RevenueCat rely on the Standard Contractual Clauses, with the UK addendum. Resend's agreement includes the Standard Contractual Clauses and the UK addendum, and Resend also participates in the Data Privacy Framework. Cloudflare participates in the Data Privacy Framework, and its data processing addendum includes the Standard Contractual Clauses.
+We are in the United States, and analytics data and crash and error reports are stored in the United States. If you are in the EEA, the UK, or Switzerland, your data is transferred to the United States, or to other countries where our processors operate, when you opt in to analytics and when you create an account. Our data processing agreement with PostHog includes the European Commission's Standard Contractual Clauses (with the UK and Swiss versions), and PostHog participates in the EU-US Data Privacy Framework, including its UK and Swiss extensions. The data processing agreements of Supabase and RevenueCat rely on the Standard Contractual Clauses, with the UK addendum. Resend's agreement includes the Standard Contractual Clauses and the UK addendum, and Resend also participates in the Data Privacy Framework. Cloudflare participates in the Data Privacy Framework, and its data processing addendum includes the Standard Contractual Clauses.
 
 ## Retention
 
-Analytics events are kept for 1 year, then deleted automatically. Crash reports are kept for up to 90 days, then deleted automatically. Account data and synced review history are kept until you delete your account. If your subscription ends, your synced history stays on our server, and you can still download it to your devices, until you delete your account. Emails are kept only as long as needed to answer you. Study data on your device stays until you delete it or uninstall the app.
+Analytics events, including crash and error reports, are kept for 1 year, then deleted automatically. Account data and synced review history are kept until you delete your account. If your subscription ends, your synced history stays on our server, and you can still download it to your devices, until you delete your account. Emails are kept only as long as needed to answer you. Study data on your device stays until you delete it or uninstall the app.
 
 ## Security
 
-Analytics events, crash reports, downloads, and account and sync traffic are sent only over encrypted connections (HTTPS). Access to synced review history is restricted by database rules so that each account can read and write only its own entries. No system is perfectly secure, but we collect very little, so there is little to protect.
+Analytics events, crash and error reports, downloads, and account and sync traffic are sent only over encrypted connections (HTTPS). Access to synced review history is restricted by database rules so that each account can read and write only its own entries. No system is perfectly secure, but we collect very little, so there is little to protect.
 
 ## Children
 
@@ -121,7 +119,7 @@ Verbatim is not directed to children under 13, and we do not knowingly collect t
 
 ## Your rights
 
-You can ask us to access, correct, or delete your personal data, to restrict or object to its use, and to give you a portable copy. You can withdraw analytics consent at any time in the app's menu, under Privacy; this does not affect what was collected before. You can delete your account as described under "Deleting your account". To make any other request, email [privacy@intensions.app](mailto:privacy@intensions.app). Because analytics data and crash reports are not linked to your name, we may not be able to find the data that came from your device; turning analytics off in the app stops all further analytics collection. You also have the right to complain to your local data protection authority.
+You can ask us to access, correct, or delete your personal data, to restrict or object to its use, and to give you a portable copy. You can withdraw analytics consent at any time in the app's menu, under Privacy; this does not affect what was collected before. You can delete your account as described under "Deleting your account". To make any other request, email [privacy@intensions.app](mailto:privacy@intensions.app). Because analytics data and crash and error reports are not linked to your name, we may not be able to find the data that came from your device; turning analytics off in the app stops all further analytics collection. You also have the right to complain to your local data protection authority.
 
 ## California and other US states
 
