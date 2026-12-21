@@ -47,6 +47,7 @@ If you email us, we receive your email address and whatever you write. We use it
 ## Who receives data
 
 - PostHog, our analytics provider, processes analytics events on our behalf and stores them in its United States region.
+- Amazon Web Services (CloudFront) runs the connection that passes events from the app to PostHog.
 - GitLab hosts the Bible version downloads, so it receives your IP address when you update the list or download a version.
 
 We do not share your data with anyone else, except where the law requires it.
