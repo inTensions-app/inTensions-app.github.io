@@ -36,7 +36,7 @@ The Bible versions in the app belong to their rights holders and are subject to 
 
 ## Text you add
 
-If you paste or type in Bible text or anything else, you are responsible for it, and you must have the right to use it. It stays on your device, and we do not see or check it.
+If you paste or type in text or anything else, you are responsible for it, and you must have the right to use it. It stays on your device, and we do not see or check it.
 
 ## Your study data
 
@@ -52,7 +52,7 @@ The app is a study aid. Nothing in it is religious, medical, legal, or other pro
 
 ## Other services and links
 
-The app uses outside services, such as GitLab for Bible downloads, and can open websites in your browser. Their own terms and policies govern your use of them, and we are not responsible for them.
+The app uses outside services, such as GitLab for downloads, and can open websites in your browser. Their own terms and policies govern your use of them, and we are not responsible for them.
 
 ## No warranty
 
