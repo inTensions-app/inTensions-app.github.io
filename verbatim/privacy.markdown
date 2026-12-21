@@ -6,7 +6,7 @@ body_class: verbatim
 privacy_url: /verbatim/privacy/
 ---
 
-Effective date: 2026-12-17
+Effective date: 2026-12-21
 
 Verbatim is a free Android app for memorizing Bible verses. This policy explains what information the app handles, why, and what choices you have. It is short because the app keeps your study on your device.
 
@@ -16,9 +16,9 @@ Verbatim is published by Eudaimonia Labs LLC ("we", "us"), 202 N Cedar Ave STE #
 
 ## Your study stays on your device
 
-Your study progress, groups, settings, and any Bible text you paste in are stored only on your device. There are no accounts, no login, and no server of ours that holds your study. We cannot see it. Uninstalling the app deletes it.
+Your study progress, groups, settings, and any Bible text you paste in are stored only on your device. There are no accounts, no login, and no server of ours that holds your study. We cannot see it. Uninstalling the app deletes it. If you have Android backup turned on, Android may save a copy of the app's data to your Google account; that copy is managed by you and Google, not by us.
 
-The app requests internet access and, only if you choose to recite aloud, the microphone. Speech recognition runs entirely on your device; your voice is never sent anywhere. The app goes online only when you ask it to (to update the list of Bible versions, to download a version, or to open a page in your web browser) and, if you opt in, to send analytics. Pages you open in your browser, including Bible websites and this policy, are governed by those sites' own policies.
+The app asks for internet access and, for reciting aloud, the microphone. You can study without the microphone. Speech recognition runs entirely on your device; your voice is never saved or sent anywhere. The app goes online only when you ask it to (to update the list of Bible versions, to download a version, or to open a page in your web browser) and, if you opt in, to send analytics. Pages you open in your browser, including Bible websites and this policy, are governed by those sites' own policies.
 
 ## Optional analytics
 
@@ -27,11 +27,11 @@ The first time you open the app, it asks whether you want to share usage analyti
 If you opt in, we collect:
 
 - Usage events: which features you use, which screens you view, and when the app opens and closes.
-- Device and app information: such as Android version, device model, and app version.
-- Crash and error reports, with personal details removed.
+- Device and app information, such as Android version, device model, and app version.
+- Crash and error reports: what went wrong and where in the app's code. They are built to leave out email addresses and text you entered.
 - Your answers to in-app surveys, if you choose to answer one.
 
-Events are tied to a random ID created by the app, not to your name. As with any internet connection, your device's IP address is received by PostHog, which may use it to estimate your approximate location (country and city).
+Usage events never include text you type, paste, or say. Events are tied to a random ID created by the app, not to your name. As with any internet connection, your device's IP address is received by the services below, and PostHog may use it to estimate your approximate location (country and city).
 
 We use this only to understand which features are used and to fix and improve the app. We do not record your screen. We do not use your device's location services. We have no ads, and we do not sell your data or share it with advertisers.
 
