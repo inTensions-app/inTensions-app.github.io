@@ -67,7 +67,7 @@ If you choose to recite a verse aloud, the app asks for microphone permission. Y
 
 ## Crash and error reports
 
-If you opt in to analytics (see below), the app also sends PostHog a report when it crashes or hits an error. Without your opt-in, no report is sent. A report contains the error and its stack trace, the app version, technical device information such as the Android version and device model, and the same random ID as your analytics events. Email addresses, account IDs, and database error details are removed from error messages before they are sent. Reports contain no screenshots or session recordings.
+If you opt in to analytics (see below), the app also sends PostHog a report when it crashes or hits an error. Without your opt-in, no report is sent. A report contains the error and its stack trace, the app version, technical device information such as the Android version and device model, and the same random ID as your analytics events. A report keeps the error type and message. SQL statements, the values passed to them, email addresses, and account IDs are removed from the message before it is sent. Reports contain no screenshots or session recordings.
 
 ## Optional analytics
 
