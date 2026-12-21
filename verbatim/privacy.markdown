@@ -45,7 +45,7 @@ Deleting your account removes your account record and your synced review history
 
 ## Bible texts
 
-The King James Version ships inside the app. Other Bible versions are downloaded when you choose them. The app requests them from our package registry on GitLab (gitlab.com). Like any web request, this lets GitLab see your device's IP address and which file you asked for. We do not send your study data with the request. Links you tap, such as the link to this policy, open in your web browser.
+The King James Version ships inside the app. Other Bible versions are downloaded when you choose them. The app also fetches the current list of available versions when you open the version picker or start studying. It requests the list and the downloads from our package registry on GitLab (gitlab.com), whether or not you opted in to analytics. Like any web request, this lets GitLab see your device's IP address and which file you asked for. We do not send your study data with the request. Links you tap, such as the link to this policy, open in your web browser.
 
 ## Microphone and speech recognition
 
@@ -56,7 +56,7 @@ If you choose to recite a verse aloud, the app asks for microphone permission. Y
 
 ## Permissions
 
-- Internet: to download Bible versions and, only if you opt in, send analytics and crash reports. The online version also uses it for accounts and sync.
+- Internet: to download Bible versions and their list, and, only if you opt in, send analytics and crash reports. The online version also uses it for accounts and sync.
 - Network state: lets the app see whether you are online and whether you are on Wi-Fi or mobile data.
 - Microphone: only if you choose to recite a verse aloud, as described above.
 - Google Play billing: the app declares this permission, which the online version uses to let you subscribe to sync through Google Play. The app does not read your payment details.
