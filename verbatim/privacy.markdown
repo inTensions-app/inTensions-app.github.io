@@ -18,7 +18,7 @@ Verbatim is published by Eudaimonia Labs LLC ("we", "us"), 202 N Cedar Ave STE #
 
 ## Your study data stays on your device
 
-Your study progress, groups, journeys, and settings are stored on your device. You do not need an account to use the app, and without one no server of ours holds your study data and we cannot see it. Uninstalling the app deletes the copy on your device. In the online version, if you create an account and use sync, a copy of your review history is also stored on our server, as described below.
+Your study progress, groups, journeys, settings, and any Bible text you paste in are stored on your device. You do not need an account to use the app, and without one no server of ours holds your study data and we cannot see it. Uninstalling the app deletes the copy on your device. In the online version, if you create an account and use sync, a copy of your review history is also stored on our server, as described below.
 
 ## Accounts and sync (online version only)
 
@@ -46,6 +46,10 @@ Deleting your account removes your account record and your synced review history
 ## Bible texts
 
 The King James Version ships inside the app. Other Bible versions are downloaded when you choose them. The app also fetches the current list of available versions when you open the version picker or start studying. It requests the list and the downloads from our package registry on GitLab (gitlab.com), whether or not you opted in to analytics. Like any web request, this lets GitLab see your device's IP address and which file you asked for. We do not send your study data with the request. Links you tap, such as the link to this policy, open in your web browser.
+
+## Your own Bible text
+
+For a Bible version the app does not include, you can paste a passage you copied from Bible Gateway (biblegateway.com). The app's button for this opens Bible Gateway in your web browser, so Bible Gateway sees that visit under its own policy; the app sends it nothing. The text you paste is stored only on your device. It is never uploaded, not even if you opt in to analytics and, in the online version, not by sync. Uninstalling the app deletes it.
 
 ## Microphone and speech recognition
 
