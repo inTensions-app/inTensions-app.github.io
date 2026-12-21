@@ -92,7 +92,7 @@ If you opt in, we collect:
   - how long your journey searches are (never what you typed), and the filters and sort you choose;
   - the ID of an error message the app shows you;
   - when you tap Give feedback.
-- Device and app information: Android version, device make and model, device language and time zone, screen size, mobile carrier name, whether you are on Wi-Fi or mobile data, app version, and a session ID that groups one visit's events.
+- Device and app information: Android version, device make and model, device language and time zone, screen size, mobile carrier name, whether you are on Wi-Fi, mobile data, or Bluetooth, app version, whether the app was installed from outside Google Play, whether the device is an emulator, and a session ID that groups one visit's events.
 
 Events are tied to a random ID created by the app, not to your name or an account. As with any internet connection, your device's IP address is received by PostHog, which may use it to estimate your approximate location (country and city).
 
