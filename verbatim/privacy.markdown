@@ -16,7 +16,7 @@ Verbatim is published by Eudaimonia Labs LLC ("we", "us"), 202 N Cedar Ave STE #
 
 ## Your study stays on your device
 
-Your study progress, groups, settings, and any Bible text you paste in are stored only on your device. There are no accounts, no login, and no server of ours that holds your study. We cannot see it. Uninstalling the app deletes it. If you have Android backup turned on, Android may save a copy of the app's data to your Google account; that copy is managed by you and Google, not by us.
+Your study progress, groups, settings, and any Bible text you paste in are stored only on your device. There are no accounts, no login, and no server of ours that holds your study. We cannot see it. Uninstalling the app deletes it. If you save a backup file, it goes only where you choose, and we never receive it. If you have Android backup turned on, Android may save a copy of the app's data to your Google account; that copy is managed by you and Google, not by us.
 
 The app asks for internet access and, for reciting aloud, the microphone. You can study without the microphone. Speech recognition runs entirely on your device; your voice is never saved or sent anywhere. The app goes online only when you ask it to (to update the list of Bible versions, to download a version, or to open a page in your web browser) and, if you opt in, to send analytics. Pages you open in your browser, including Bible websites and this policy, are governed by those sites' own policies.
 

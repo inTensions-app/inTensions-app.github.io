@@ -40,7 +40,7 @@ If you paste or type in Bible text or anything else, you are responsible for it,
 
 ## Your study data
 
-Your study progress, groups, and settings belong to you. They are stored only on your device, and we do not have access to them. The app has no backup of its own, so we cannot recover your data if it is lost, for example because you lose your device, uninstall the app, or clear its data, or because of a bug or an update.
+Your study progress, groups, and settings belong to you. They are stored only on your device, and we do not have access to them. We keep no copy of them, so we cannot recover your data if it is lost, for example because you lose your device, uninstall the app, or clear its data, or because of a bug or an update. The app can save a backup file to a place you choose; keeping that file safe is up to you, and we do not promise that a backup will restore.
 
 ## Acceptable use
 
