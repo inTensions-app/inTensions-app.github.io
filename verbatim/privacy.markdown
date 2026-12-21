@@ -84,6 +84,10 @@ If you opt in, we collect:
   - turning the microphone on or off, and microphone permission or errors;
   - which buttons and cards you use on the dashboard, in the menu, in the verse picker, and in the guide, and the guide steps you reach, skip, or finish;
   - settings you change, and the Bible versions you download, switch to, or delete;
+  - when you add your own Bible version or save pasted text into it: which version, and how many verses were saved, left out, or flagged for a check (never the text);
+  - when you make a study group from the verse picker: how many books it has and which version (never its name);
+  - when you finish a whole-passage recitation: how many verses got each grade;
+  - when you switch analytics on;
   - when a review-schedule optimization runs: whether it was manual or automatic, the result, how many reviews it used, and how long it took;
   - how long your journey searches are (never what you typed), and the filters and sort you choose;
   - the ID of an error message the app shows you;
