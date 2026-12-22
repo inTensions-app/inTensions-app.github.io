@@ -6,7 +6,7 @@ body_class: verbatim
 privacy_url: /verbatim/privacy/
 ---
 
-Effective date: 2026-12-21
+Effective date: 2026-12-22
 
 ## Who we are
 
@@ -27,7 +27,7 @@ We collect the following only if you opt in to analytics when the app asks (you 
 - Crash and error reports
 - Your answers to in-app surveys, if you choose to answer one
 
-Usage events never include text you type, paste, or say. Events are tied to a random ID created by the app, not to your name. Your device's IP address is received by the services below and may be used to estimate your approximate location (country and city).
+Usage events never include text you enter into the app except for reporting minimal single-word speech recognition errors. Events are tied to a random ID created by the app, not to your name. Your device's IP address is received by the services below and may be used to estimate your approximate location (country and city).
 
 If you email us, we receive your email address and what you write.
 
