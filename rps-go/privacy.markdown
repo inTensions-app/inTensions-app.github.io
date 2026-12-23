@@ -16,14 +16,14 @@ RPS-Go is published by Eudaimonia Labs LLC ("we", "us"), 202 N Cedar Ave STE #1,
 
 Your settings are stored only on your device, or in your browser if you play there. There are no accounts, and no server of ours holds your data. If you have Android backup turned on, Android may save a copy of the app's data to your Google account; that copy is managed by you and Google, not by us.
 
-You play against the computer, and the computer's turns are worked out on your device. Pages you open from the app are governed by those sites' own policies.
+Pages you open from the app are governed by those sites' own policies.
 
 ## What we collect
 
 We collect the following only if you opt in when the app asks (you can change this at any time in Settings, under Privacy):
 
 - Usage events
-- Device, browser and app information
+- Device, browser, and/or app information
 - Crash and error reports
 - Your answers to in-app surveys, if you choose to answer one
 
@@ -49,11 +49,11 @@ Analytics data is transferred to the United States under our data processing agr
 
 ## Retention and security
 
-Analytics events are deleted automatically after 1 year. Emails are kept only as long as needed to answer you. Data on your device stays until you delete it, uninstall the app, or clear your browser's data for the site. Data leaves the app only over encrypted connections (HTTPS).
+Analytics events are deleted automatically after 1 year. Data on your device stays until you delete it, uninstall the app, or clear your browser's data for the site. Data leaves the app only over encrypted connections (HTTPS).
 
 ## Your rights
 
-You can ask us to access, correct, delete, restrict, or object to the use of your personal data, or to give you a portable copy, by emailing [privacy@intensions.app](mailto:privacy@intensions.app). Analytics data is not linked to your name, so we may not be able to find the events from your device. Withdrawing consent stops further collection and does not affect what was collected before. You may also complain to your local data protection authority.
+You can ask us to access, correct, delete, restrict, or object to the use of your personal data, or to give you a portable copy, by emailing [privacy@intensions.app](mailto:privacy@intensions.app). Analytics data are not linked to your name, so we may not be able to find the events from your device. Withdrawing consent stops further collection and does not affect what was collected before. You may also complain to your local data protection authority.
 
 ## Children
 
