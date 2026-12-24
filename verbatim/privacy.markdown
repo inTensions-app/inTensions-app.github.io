@@ -6,7 +6,7 @@ body_class: verbatim
 privacy_url: /verbatim/privacy/
 ---
 
-Effective date: 2026-12-22
+Effective date: 2026-12-24
 
 ## Who we are
 
@@ -43,13 +43,13 @@ Emails: our legitimate interest in answering you (Article 6(1)(f)).
 
 - PostHog, our analytics provider, processes analytics on our behalf and stores it in the United States.
 - Amazon Web Services (CloudFront) passes analytics from the app to PostHog.
-- GitLab hosts our downloadable files, so it receives your IP address when you update or download a version.
+- GitLab hosts our downloadable files and reports, so it receives your IP address when you update or download a version.
 
 Analytics data is transferred to the United States under our data processing agreement with PostHog, which includes the European Commission's Standard Contractual Clauses (with the UK and Swiss versions), and under PostHog's participation in the EU-US Data Privacy Framework and its UK and Swiss extensions.
 
 ## Retention and security
 
-Analytics events are deleted automatically after 1 year. Emails are kept only as long as needed to answer you. Data on your device stays until you delete it or uninstall the app. Data leaves the app only over encrypted connections (HTTPS).
+Analytics events are deleted automatically after 1 year. Emails and reports are kept only as long as necessary to respond and address any issues. Data on your device stays until you delete it or uninstall the app. Data leaves the app only over encrypted connections (HTTPS).
 
 ## Your rights
 
