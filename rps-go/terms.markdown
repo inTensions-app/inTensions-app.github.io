@@ -10,7 +10,7 @@ Effective date: 2026-12-23
 
 ## Who we are, and accepting these terms
 
-RPS-Go ("the app") is a free board game for Android and web browsers, offered by Eudaimonia Labs LLC ("we", "us"). By installing, opening or using the app, you agree to these terms. If you do not agree, do not use the app.
+RPS-Go ("the app") is a free board game for Android and web browsers, with optional purchases, offered by Eudaimonia Labs LLC ("we", "us"). By installing, opening or using the app, you agree to these terms. If you do not agree, do not use the app.
 
 Trader information:
 
@@ -28,15 +28,31 @@ You must be at least 13 years old, or older if your country sets a higher age fo
 
 ## License
 
-We give you a personal, non-exclusive, non-transferable, revocable license to install and use the app, free of charge, on devices you own or control, for your own use. We keep all rights in the app that we do not expressly give you. Do not copy, resell, or reverse engineer the app, except where the law allows it despite this restriction.
+We give you a personal, non-exclusive, non-transferable, revocable license to install and use the app, free of charge, and anything you buy in it, on devices you own or control, for your own use. We keep all rights in the app that we do not expressly give you. Do not copy, resell, or reverse engineer the app, except where the law allows it despite this restriction.
 
-## Your settings
+## Your account
 
-Your settings are stored only on your device or in your browser, and we do not have access to them. We keep no copy, so we cannot recover them if they are lost, for example because you uninstall the app or clear its data, or because of a bug or an update.
+You can play online as a guest. Rated games, purchases, and sending your data to sync need an account with an email address. Keep your email secure, since anyone who can read it can sign in to your account. A guest account cannot be recovered once you sign out, uninstall the app, or clear its data.
+
+## Your data
+
+Your settings and games are stored on your device or in your browser. We have a copy only of what you sync and of your online games. We cannot recover anything else if it is lost, for example because you uninstall the app or clear its data, or because of a bug or an update.
 
 ## Acceptable use
 
 Use the app lawfully. Do not interfere with or attack the app or the services it uses, do not misuse the survey or feedback features (for example by spamming us), and do not use the app to break the law or violate others' rights.
+
+In rated games, choose your own moves without help from a program or another person, and do not lose on purpose.
+
+## Purchases
+
+Purchases in the Android app are made through Google Play.
+
+For purchases on the web: Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.
+
+The yearly Supporter subscription renews every year, and you are charged again, until you cancel. You can cancel at any time with "Manage subscription" in the app's shop, and you keep what it includes until the end of the period you paid for. One-time purchases do not renew.
+
+Refunds follow the policy of [Google Play](https://support.google.com/googleplay/answer/2479637) or [Paddle](https://www.paddle.com/legal/refund-policy), whichever you bought through, and your rights under the law.
 
 ## Other services and links
 
@@ -50,7 +66,7 @@ Nothing in these terms limits rights you have under mandatory consumer law that 
 
 ## Limitation of liability
 
-To the fullest extent the law allows, we are not liable for any indirect, incidental, special, consequential, or punitive damages, or for lost data or lost profits, arising from your use of the app. Because the app is free, our total liability for any claim is limited to US$100. This does not limit liability that cannot be limited by law, such as liability for intent, gross negligence, or death or personal injury caused by our negligence, or mandatory consumer rights.
+To the fullest extent the law allows, we are not liable for any indirect, incidental, special, consequential, or punitive damages, or for lost data or lost profits, arising from your use of the app. Our total liability for any claim is limited to US$100 or what you paid for purchases in the app in the 12 months before the claim, whichever is more. This does not limit liability that cannot be limited by law, such as liability for intent, gross negligence, or death or personal injury caused by our negligence, or mandatory consumer rights.
 
 ## Indemnity
 
@@ -58,7 +74,7 @@ To the extent the law allows, you agree to cover our losses and costs, including
 
 ## Termination
 
-You can stop using the app at any time by uninstalling it or closing the page. We may stop offering the app at any time. Sections that by their nature should survive (such as no warranty, limitation of liability, and indemnity) will survive.
+You can stop using the app at any time by uninstalling it or closing the page, and you can [delete your account](/rps-go/privacy/#deleting-your-account) at any time. We may suspend or close an account that breaks these terms. We may stop offering the app at any time. Sections that by their nature should survive (such as no warranty, limitation of liability, and indemnity) will survive.
 
 ## Changes
 
