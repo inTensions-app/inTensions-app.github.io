@@ -26,11 +26,12 @@ If you opt in, we collect:
 
 - Usage events: which features you use, which screens you view, and when the app opens and closes.
 - Device and app information: Android version, device model, and app version.
+- Crash and error reports.
 - Your answers to in-app surveys, if you choose to answer one.
 
 Events are tied to a random ID created by the app, not to your name or an account. As with any internet connection, your device's IP address is received by the services below, and PostHog may use it to estimate your approximate location (country and city).
 
-We use this only to understand which features are used and to improve the app. We do not record your screen. We do not use your device's location services. We have no crash reporter and no ads, and we do not sell your data or share it with advertisers.
+We use this only to understand which features are used and to improve the app. We do not record your screen. We do not use your device's location services. We have no ads, and we do not sell your data or share it with advertisers.
 
 ## Feedback by email
 
