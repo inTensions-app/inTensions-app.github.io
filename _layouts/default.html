@@ -1,0 +1,49 @@
+{%- assign app = site.data.apps[page.app] -%}
+{%- assign version = site.time | date: "%s" -%}
+<!DOCTYPE html>
+<html lang="en" class="{{ page.app | default: 'company' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if app and page.title %}
+  {%- assign title = page.title | append: " | " | append: app.name %}
+  {%- elsif app %}
+  {%- assign title = app.name | append: " | " | append: site.title %}
+  {%- else %}
+  {%- assign title = page.title | default: site.title %}
+  {%- endif %}
+  {%- assign description = app.description | default: site.description %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ page.app | default: 'eudaimonia-labs' | prepend: '/assets/images/' | append: '-card.png' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/images/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css?{{ version }}">
+  {%- if app %}
+  <link rel="stylesheet" href="/assets/css/{{ page.app }}.css?{{ version }}">
+  {%- else %}
+  {%- for each in site.data.apps %}
+  <link rel="stylesheet" href="/assets/css/{{ each[0] }}.css?{{ version }}">
+  {%- endfor %}
+  {%- endif %}
+  <script src="/assets/logo-motion.js?{{ version }}" defer></script>
+  {%- if page.url == "/" %}
+  <script src="/assets/cards.js?{{ version }}" defer></script>
+  {%- endif %}
+</head>
+<body{% if app and page.title == nil %} class="app-page"{% endif %}>
+{% unless page.url == "/" %}{% include bar.html %}{% endunless %}
+<main>
+{{ content }}
+</main>
+{% include footer.html %}
+</body>
+</html>

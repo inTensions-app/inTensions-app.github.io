@@ -1,0 +1,13 @@
+{%- comment -%} The stones of RPS-Go, in units of a hundredth of a point's width: rock is a circle, paper a square, scissors an X. {%- endcomment -%}
+<svg class="stones" width="0" height="0" aria-hidden="true">
+  <defs>
+    {%- assign sides = "dark light" | split: " " %}
+    {%- for side in sides %}
+    <radialGradient id="stone-{{ side }}" cx="0.3" cy="0.25" r="0.9"><stop class="{{ side }}-shine"/><stop offset="1" class="{{ side }}-fill"/></radialGradient>
+    <g id="{{ side }}"><circle r="44" fill="url(#stone-{{ side }})" class="{{ side }}-edge" stroke-width="3.5"/></g>
+    <g id="{{ side }}-rock"><use href="#{{ side }}"/><circle r="22.4" class="mark {{ side }}-mark"/></g>
+    <g id="{{ side }}-paper"><use href="#{{ side }}"/><path d="M-18-18H18V18H-18Z" class="mark {{ side }}-mark"/></g>
+    <g id="{{ side }}-scissors"><use href="#{{ side }}"/><path d="M-18-18 18 18M18-18-18 18" class="mark {{ side }}-mark"/></g>
+    {%- endfor %}
+  </defs>
+</svg>

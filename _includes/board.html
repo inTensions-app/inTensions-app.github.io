@@ -1,0 +1,28 @@
+{%- comment -%}
+  A small board of RPS-Go that plays one turn when it is pressed and takes it back when it is pressed again.
+  stones: those the turn leaves alone, each as "name column row", separated by commas.
+  turn: the turn it plays, "place", "surround" or "step", as in the app's own diagrams.
+{%- endcomment -%}
+<label class="lesson-board">
+  <input class="visually-hidden" type="checkbox" aria-label="Play the turn">
+  <svg class="board" viewBox="0 0 500 500" aria-hidden="true">
+    <path class="lines" d="{% for i in (0..4) %}M50 {{ i | times: 100 | plus: 50 }}H450M{{ i | times: 100 | plus: 50 }} 50V450{% endfor %}"/>
+    <circle class="dot" cx="250" cy="250" r="8"/>
+    {%- assign stones = include.stones | split: "," %}
+    {%- for stone in stones %}
+    {%- assign parts = stone | split: " " %}
+    <use href="#{{ parts[0] }}" x="{{ parts[1] | times: 100 | plus: 50 }}" y="{{ parts[2] | times: 100 | plus: 50 }}"/>
+    {%- endfor %}
+    {%- case include.turn %}
+    {%- when "place" %}
+    <g class="placed" style="--x: 250px; --y: 250px"><use href="#dark-rock"/><circle class="last" r="44"/></g>
+    {%- when "surround" %}
+    <g class="captured"><use href="#light-rock" x="250" y="250"/><use href="#light-paper" x="350" y="250"/></g>
+    <g class="placed" style="--x: 350px; --y: 350px"><use href="#dark-paper"/><circle class="last" r="44"/></g>
+    {%- when "step" %}
+    <use class="captured" href="#light-scissors" x="250" y="250"/>
+    <g class="mover"><use href="#dark-rock" x="150" y="250"/><circle class="last" cx="150" cy="250" r="44"/></g>
+    <path class="selected" d="M104 204H196V296H104Z"/>
+    {%- endcase %}
+  </svg>
+</label>

@@ -1,0 +1,41 @@
+# What the pages say about each app. The key is the app's folder on the site and the class its styles hang on.
+# store: the app's page in the store. Without one, the site says "Coming Soon".
+# feedback: the address the app itself sends feedback to.
+# documents: every legal document of the app. They stand at the foot of each of its pages.
+
+intensions:
+  name: inTensions
+  description: A minimalist task manager and habit tracker that asks what matters most.
+  store: https://play.google.com/store/apps/details?id=com.eudaimonialabs.inTensions
+  feedback: intensions@intensions.app
+  documents_heading: Privacy and legal stuff
+  documents:
+    - title: Privacy Policy
+      url: /intensions/privacy/
+    - title: Terms of Service
+      url: /intensions/terms/
+
+verbatim:
+  name: Verbatim
+  description: Memorize what matters. Bible memorization through spaced repetition and offline voice recognition.
+  feedback: verbatim@intensions.app
+  documents_heading: Privacy
+  documents:
+    - title: Privacy Policy
+      url: /verbatim/privacy/
+    - title: Terms of Service
+      url: /verbatim/terms/
+
+rps-go:
+  name: RPS-Go
+  description: A Baduk game with rock, paper, scissors mechanics!
+  feedback: rpsgo@intensions.app
+  documents:
+    - title: Privacy Policy
+      url: /rps-go/privacy/
+    - title: Terms of Service
+      url: /rps-go/terms/
+    - title: Purchases
+      url: /rps-go/terms/#purchases
+    - title: Deleting your account
+      url: /rps-go/privacy/#deleting-your-account

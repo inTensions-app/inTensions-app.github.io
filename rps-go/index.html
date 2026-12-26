@@ -1,0 +1,50 @@
+---
+permalink: /rps-go/
+---
+{% assign app = site.data.apps["rps-go"] %}
+{% include stones.html %}
+
+<div class="title-screen">
+  <div class="poster">
+    <svg class="marks" viewBox="0 0 206 204" aria-hidden="true"><circle cx="103" cy="50" r="39"/><path d="M18.6 122.6H81.4V185.4H18.6Z"/><path d="M124.6 122.6 187.4 185.4M187.4 122.6 124.6 185.4"/></svg>
+    <h1>RPS-Go</h1>
+    <p>Rock, Paper, Scissors... Go!</p>
+  </div>
+  <div class="bands">
+    <p class="band band-strong">Coming Soon</p>
+    <a class="band" href="#learn-to-play">Learn to play</a>
+    {%- for document in app.documents limit: 2 %}
+    <a class="band" href="{{ document.url }}">{{ document.title }}</a>
+    {%- endfor %}
+  </div>
+</div>
+
+<section class="learn" id="learn-to-play">
+  <h2>Learn to play</h2>
+  <p class="lead">Just like Go, players take turns placing stones on the board, but in this game, watch out! Stones can move to capture! Rock beats Scissors, Paper beats Rock, Scissors beat Paper!</p>
+  <ul class="legend">
+  {%- assign types = "rock paper scissors" | split: " " %}
+  {%- for type in types %}
+    <li><svg viewBox="-46 -46 196 92" aria-hidden="true"><use href="#dark-{{ type }}"/><use href="#light-{{ type }}" x="104"/></svg>{{ type }}</li>
+  {%- endfor %}
+  </ul>
+  <div class="lessons">
+    <div>
+      <h3>Place a stone</h3>
+      <p>Choose rock, paper or scissors from your stones. Then tap an empty point.</p>
+      {% include board.html turn="place" stones="light-paper 2 1" %}
+    </div>
+    <div>
+      <h3>Surround to capture</h3>
+      <p>Stones of one color joined along the lines (not diagonally) are a group, whatever their types. An empty point next to a group is an open point. Fill the last one to capture the whole group.</p>
+      {% include board.html turn="surround" stones="dark-scissors 2 1,dark-rock 3 1,dark-paper 1 2,dark-scissors 4 2,dark-rock 2 3" %}
+    </div>
+    <div>
+      <h3>Step onto a stone you beat</h3>
+      <p>Capture an enemy stone with a stone that beats it, one step along a line. Your stone takes its place. Stones may not move to an empty point.</p>
+      {% include board.html turn="step" stones="" %}
+    </div>
+  </div>
+  <h3>Who wins</h3>
+  <p>The player with the most stones left on the board at the end of the game wins!</p>
+</section>

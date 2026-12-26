@@ -1,0 +1,134 @@
+/* Verbatim: its light and its dark theme, whichever the system uses. */
+
+.verbatim, .card-verbatim {
+  --ground: #E4DCCB;
+  --tile: #EFE9E0;
+  --ink: #2B2118;
+  --muted: #685F53;
+  --line: #847B6E;
+  --line-faint: #B0A899;
+  --azure: #4A636E;
+  --rubric: #A6412C;
+  --verdigris: #576645;
+  --verdigris-fill: #60704C;
+  --on-fill: #F2EBD9;
+  --gold: #D4AF37;
+  --empty: #F8F5EF;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 2px 6px 2px rgb(0 0 0 / .15);
+  --icon-shape: 50%;
+}
+
+.verbatim .app-page, .card-verbatim { view-transition-name: verbatim; }
+
+.verbatim { color-scheme: light dark; }
+
+@media (prefers-color-scheme: dark) {
+  .verbatim, .card-verbatim {
+    --ground: #1B1A19;
+    --tile: #242321;
+    --ink: #EAE6E0;
+    --muted: #9A9792;
+    --line: #63615E;
+    --line-faint: #42403E;
+    --azure: #749BAB;
+    --rubric: #FC6343;
+    --verdigris: #879E6C;
+    --verdigris-fill: #667852;
+    --on-fill: #FBF8F2;
+    --empty: #2C2B29;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 1px 3px 1px rgb(0 0 0 / .15);
+  }
+}
+
+.ver { color: var(--rubric); }
+.batim { color: var(--azure); }
+
+.verbatim body { font: 400 1rem/1.4 "Roboto", sans-serif; }
+
+.verbatim .bar { position: relative; }
+.verbatim .bar-title { position: absolute; left: 50%; translate: -50%; font-size: 1.375rem; font-weight: 700; }
+.verbatim .app-title { position: absolute; top: 0; left: 50%; translate: -50%; font-size: 1.375rem; line-height: 56px; }
+.verbatim main { width: 100%; max-width: 448px; margin: 0 auto; padding: 16px 16px 0; }
+.verbatim main:has(.document) { max-width: 47rem; }
+
+.soon { width: fit-content; margin: 0 auto 24px; padding: 11px 24px; border: 1px solid var(--line); border-radius: 24px; color: var(--muted); font-size: .9375rem; font-weight: 500; line-height: 1.25; }
+
+.tile { margin-bottom: 20px; padding: 16px; background: var(--tile); border-radius: 20px; box-shadow: var(--shadow); }
+.tile h2, .tile h3 { font-size: 1.0625rem; line-height: 1.35; }
+.tile p { color: var(--muted); font-size: .875rem; line-height: 1.45; letter-spacing: .01em; }
+.tile b { color: var(--verdigris); font-weight: 400; }
+.tile .label { margin-bottom: 12px; font-size: .8125rem; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
+.tile .caption { margin: 12px 0 8px; text-align: center; }
+
+.level { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: center; }
+.level h2 { color: var(--verdigris); }
+.badge { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--verdigris-fill); color: var(--on-fill); }
+.badge .icon { width: 28px; height: 28px; }
+.gauge { height: 10px; border-radius: 3px; background: var(--empty); overflow: hidden; }
+.gauge i { display: block; height: 100%; background: var(--verdigris); transform-origin: left; }
+
+.history { display: block; width: 100%; height: auto; }
+.day-0 { fill: var(--empty); }
+.day-1 { fill: color-mix(in srgb, var(--verdigris) 30%, var(--tile)); }
+.day-2 { fill: color-mix(in srgb, var(--verdigris) 55%, var(--tile)); }
+.day-3 { fill: color-mix(in srgb, var(--verdigris) 78%, var(--tile)); }
+.day-4 { fill: var(--verdigris); }
+.day-5 { fill: var(--gold); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .history rect:not(.day-0) { animation: study .5s calc(var(--week) * 26ms + .1s) backwards; }
+  .gauge i { animation: fill .9s .35s var(--settle) backwards; }
+}
+@keyframes study { from { opacity: 0; } }
+@keyframes fill { from { transform: scaleX(0); } }
+
+.journeys li + li { border-top: 1px solid var(--line-faint); }
+.journeys li { padding: 10px 0; }
+.journeys li:last-child { padding-bottom: 0; }
+.journeys p { margin-top: 2px; }
+
+/* Words come back one by one, as they do when the verse is recited. */
+
+.verse { display: block; font-size: 1.125rem; line-height: 1.6; }
+.verse-number { margin-right: 1px; color: var(--muted); font-size: .6875rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .word { animation: settle .35s; }
+  .card-verbatim:is(:hover, :focus-within, .active) .word, .recite input:checked + .verse .word {
+    animation: forget .18s forwards, recite .16s calc(var(--word) * var(--pace) + .25s) forwards;
+  }
+  .card-verbatim { --pace: 80ms; }
+  .recite { --pace: 150ms; }
+}
+@keyframes forget { to { opacity: 0; } }
+@keyframes recite { from { opacity: 0; color: var(--azure); } to { opacity: 1; color: var(--azure); } }
+@keyframes settle { from { opacity: .35; } }
+
+.recite label { display: block; border-radius: 10px; cursor: pointer; }
+.recite input:focus-visible + .verse { outline: 2px solid var(--azure); outline-offset: 6px; border-radius: 6px; }
+
+.verbatim .documents { max-width: 416px; margin: 0 auto 24px; padding: 16px; background: var(--tile); border-radius: 20px; box-shadow: var(--shadow); text-align: left; }
+.verbatim .documents h2 { color: var(--ink); font-size: .8125rem; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
+.verbatim .documents li + li { border-top: 1px solid var(--line-faint); }
+.verbatim .documents a { display: block; padding: 12px 0; color: var(--ink); font-weight: 700; text-decoration: none; transition: color .15s; }
+.verbatim .documents li:last-child a { padding-bottom: 0; }
+.verbatim .documents a:hover, .verbatim .documents [aria-current] { color: var(--azure); }
+.verbatim .foot { padding: 4px 16px 32px; color: var(--muted); font-size: .875rem; }
+.verbatim .foot > p a { color: var(--azure); }
+
+.verbatim .document { max-width: none; margin-bottom: 24px; padding: 24px 24px 16px; background: var(--tile); border-radius: 20px; box-shadow: var(--shadow); }
+.verbatim .document a { color: var(--azure); }
+
+/* Its card. */
+
+.card-verbatim { padding: 28px 24px 20px; background: var(--tile); border-radius: 20px; font-family: "Roboto", sans-serif; }
+.card-verbatim h2 { font-size: 1.75rem; text-align: center; }
+.card-verbatim .card-description { margin-top: 8px; color: var(--muted); font-size: .9375rem; line-height: 1.5; text-align: center; }
+.card-verbatim .detail { margin: auto 0; padding: 20px 0; }
+.card-verbatim .verse { text-align: center; }
+.card-verbatim .card-actions { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.card-verbatim .card-actions > * { padding: 11px 20px; border: 1px solid transparent; border-radius: 24px; font-size: .9375rem; font-weight: 500; line-height: 1.35; text-decoration: none; }
+.card-verbatim .card-soon { border-color: var(--line); color: var(--muted); }
+.card-verbatim .card-more { color: var(--azure); transition: background-color .15s; }
+.card-verbatim:hover .card-more { background: color-mix(in srgb, var(--azure) 12%, transparent); }
+.card-verbatim:active .card-more { background: color-mix(in srgb, var(--azure) 22%, transparent); }

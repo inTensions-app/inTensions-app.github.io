@@ -1,9 +1,7 @@
 ---
-layout: page-with-landing-title
+layout: document
 title: Privacy Policy
 permalink: /rps-go/privacy/
-body_class: eudaimonia
-privacy_url: /rps-go/privacy/
 ---
 
 Effective date: 2026-12-23

@@ -1,9 +1,7 @@
 ---
-layout: page-with-landing-title
+layout: document
 title: Privacy Policy
 permalink: /verbatim/privacy/
-body_class: verbatim
-privacy_url: /verbatim/privacy/
 ---
 
 Effective date: 2026-12-24

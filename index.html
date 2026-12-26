@@ -1,0 +1,24 @@
+---
+---
+
+<div class="intro">
+  <h1 class="logo">{% include logo/logo-dark.svg %}</h1>
+  <p class="tagline">Made for your flourishing</p>
+  <p class="statement">No ads. No AI. No nonsense. Just tools for your benefit.<br> Offline-first, privacy-first, and human-first.</p>
+</div>
+
+<div class="cards">
+{% for each in site.data.apps %}
+{% assign id = each[0] %}
+{% assign card = each[1] %}
+<section class="card card-{{ id }}">
+  <h2>{% include wordmark.html app=card %}</h2>
+  <p class="card-description">{{ card.description }}</p>
+  {% include cards/{{ id }}.html %}
+  <div class="card-actions">
+    {% if card.store %}<a class="card-store" href="{{ card.store }}">Get it on Google Play</a>{% else %}<span class="card-store card-soon">Coming Soon</span>{% endif %}
+    <a class="card-more" href="/{{ id }}/">Learn more<span class="visually-hidden"> about {{ card.name }}</span></a>
+  </div>
+</section>
+{% endfor %}
+</div>

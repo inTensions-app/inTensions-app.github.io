@@ -1,0 +1,21 @@
+---
+permalink: /intensions/
+---
+{% assign app = site.data.apps.intensions %}
+
+<h1 class="app-title">inTensions</h1>
+
+<ul class="items">
+  <li><a class="item item-store" href="{{ app.store }}">Get it on Google Play</a></li>
+  <li><a class="item habit" href="{{ app.store }}">Do what matters <small>Last done: Just now<br> (Averaging every day)</small></a></li>
+  <li><a class="item" href="{{ app.store }}">When your todos are longer than today <small>Added today</small></a></li>
+  <li><a class="item overdue" href="{{ app.store }}">Take the paralysis out of analysis <small>a long time overdue</small></a></li>
+  <li><a class="item habit" href="{{ app.store }}">No ads, no AI, no nonsense <small>Last done: Earlier today<br> (Averaging every day)</small></a></li>
+</ul>
+
+<details class="snoozed" open>
+  <summary><h2>Snoozed</h2>{% include icons/expand-more.svg %}</summary>
+  <ul class="items">
+    <li><a class="item" href="{{ app.store }}">Worry about tomorrow <small>Snoozed until tomorrow</small></a></li>
+  </ul>
+</details>

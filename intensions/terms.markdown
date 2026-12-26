@@ -1,9 +1,7 @@
 ---
-layout: page-with-landing-title
+layout: document
 title: Terms of Service
 permalink: /intensions/terms/
-body_class: intensions
-privacy_url: /intensions/privacy/
 ---
 
 Effective date: 2026-12-16

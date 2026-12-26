@@ -1,0 +1,12 @@
+{% include stones.html %}
+<div class="detail">
+  <svg class="board" viewBox="0 0 700 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path class="lines" d="M-300 50H1000M-300 150H1000{% for i in (0..12) %}M{{ i | times: 100 | minus: 250 }}-50V250{% endfor %}"/>
+    <use href="#light-paper" x="150" y="50"/>
+    <use href="#dark-paper" x="250" y="150"/>
+    <use href="#light-scissors" x="350" y="50"/>
+    <use href="#light-rock" x="450" y="150"/>
+    <use href="#dark-scissors" x="550" y="150"/>
+    <g class="mover"><use href="#dark-rock" x="250" y="50"/><circle class="last" cx="250" cy="50" r="44"/></g>
+  </svg>
+</div>
