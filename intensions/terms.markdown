@@ -26,11 +26,21 @@ We give you a personal, non-exclusive, non-transferable, revocable license to in
 
 ## Your content
 
-Your tasks and settings belong to you. They are stored only on your device, and we do not have access to them. Because of that, we cannot recover them if you lose your device, uninstall the app, or clear its data. Back up your content yourself, for example with the app's export feature.
+Your tasks and settings belong to you. They are stored only on your device, and we do not have access to them. We keep no copy of them, so we cannot recover them if they are lost, for example because you lose your device, uninstall the app, or clear its data, or because of a bug or an update. The app can export them to a file in a place you choose; keeping that file safe is up to you, and we do not promise that an import will restore them.
+
+You are responsible for the text you add to the app, and you must have the right to use it.
 
 ## Acceptable use
 
 Use the app lawfully. Do not interfere with or attack the app or the services it uses, do not misuse the survey or feedback features (for example by spamming us), and do not use the app to break the law or violate others' rights.
+
+## Not advice
+
+The app is a to-do list. Nothing in it is medical, legal, or other professional advice.
+
+## Other services and links
+
+The app uses outside services, such as PostHog for analytics and surveys, and can open websites in your browser. Their own terms and policies govern your use of them, and we are not responsible for them.
 
 ## No warranty
 
@@ -44,9 +54,13 @@ Nothing in these terms limits rights you have under mandatory consumer law that 
 
 To the fullest extent the law allows, we are not liable for any indirect, incidental, special, consequential, or punitive damages, or for lost data, missed tasks, or lost profits, arising from your use of the app. Because the app is free, our total liability for any claim is limited to US$100. This does not limit liability that cannot be limited by law, such as liability for intent, gross negligence, or death or personal injury caused by our negligence, or mandatory consumer rights.
 
+## Indemnity
+
+To the extent the law allows, you agree to cover our losses and costs, including reasonable legal fees, from any claim by someone else that arises from text you add to the app, or from your breaking these terms or the law.
+
 ## Termination
 
-You can stop using the app at any time by uninstalling it. We may stop offering the app at any time. Sections that by their nature should survive (such as no warranty and limitation of liability) will survive.
+You can stop using the app at any time by uninstalling it. We may stop offering the app at any time. Sections that by their nature should survive (such as no warranty, limitation of liability, and indemnity) will survive.
 
 ## Changes
 
