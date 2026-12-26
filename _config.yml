@@ -3,9 +3,12 @@ title: Eudaimonia Labs
 email: hello@intensions.app
 description: Made for your flourishing.
 url: "https://eudaimonialabs.org"
+baseurl: ""
 
 # Build settings. The site brings its own layouts and styles; without this line GitHub Pages adds a theme.
 theme: null
+plugins:
+  - jekyll-feed
 
 defaults:
   - scope: { path: "" }
