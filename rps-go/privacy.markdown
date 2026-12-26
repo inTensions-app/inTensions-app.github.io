@@ -50,7 +50,7 @@ Accounts, sync, online play, and purchases: our contract with you (Article 6(1)(
 
 Emails: our legitimate interest in answering you (Article 6(1)(f)).
 
-Protecting sign-in and scanning QR codes: our legitimate interest in a secure, working app (Article 6(1)(f)).
+Protecting sign-in: our legitimate interest in a secure, working app (Article 6(1)(f)).
 
 ## Who receives data
 
@@ -59,7 +59,6 @@ Protecting sign-in and scanning QR codes: our legitimate interest in a secure, w
 - Cloudflare (Turnstile) receives your IP address and browser information when you sign in or start as a guest, to check that you are not a robot.
 - RevenueCat receives device information, your account ID, your purchases, and on the web your email address when you use the shop.
 - Google Play (Android) and Paddle (web) take payments under their own policies.
-- Google (ML Kit) receives device and app information, but not the picture, when you scan a QR code on Android.
 - PostHog, our analytics provider, processes analytics on our behalf and stores it in the United States.
 - Amazon Web Services (CloudFront) passes analytics from the app to PostHog.
 - The store or website you get the app from, such as Google Play or itch.io, handles your data under its own policy.
