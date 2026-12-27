@@ -15,8 +15,11 @@
 :root[data-theme="light"]:has(#theme:checked) { color-scheme: dark; }
 :root[data-theme="dark"]:has(#theme:checked) { color-scheme: light; }
 
-html { scroll-padding-top: 64px; }
+/* The gutter stays on a page too short to scroll, so that the corner is the same there. */
+html { scroll-padding-top: 64px; scrollbar-gutter: stable; }
 .bar { position: sticky; top: 0; z-index: 10; background: var(--ground); }
+/* Its place in the bar stays free: the button stands in the window's corner, at the same spot on every page. */
+.bar, .company .bar { padding-right: 60px; }
 
-.theme { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; cursor: pointer; }
+.theme { position: fixed; top: 4px; right: 4px; view-transition-name: theme; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; }
 .theme:has(:focus-visible) { outline: 2px solid currentColor; }

@@ -137,7 +137,7 @@ a { color: inherit; }
   ::view-transition-old(.app) { animation-duration: .1s; }
   ::view-transition-new(.app) { animation-delay: .08s; animation-duration: .24s; animation-fill-mode: both; }
   ::view-transition-group(.opening) { z-index: 1; background: var(--opening, var(--ground)); overflow: clip; }
-  ::view-transition-group(icon) { z-index: 2; }
+  ::view-transition-group(icon), ::view-transition-group(theme) { z-index: 2; }
 }
 
 .bar-home svg { view-transition-name: icon; }
