@@ -48,7 +48,7 @@ Purchases in the Android app are made through Google Play.
 
 For purchases on the web: Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.
 
-The yearly Supporter subscription renews every year, and you are charged again, until you cancel. You can cancel at any time with "Manage subscription" in the app's shop, and you keep what it includes until the end of the period you paid for. One-time purchases do not renew.
+The yearly Supporter subscription renews every year, and you are charged again, until you cancel. You can cancel at any time with "Manage subscription" in the app's shop, and you keep what it includes until the end of the period you paid for. One-time purchases do not renew, and last as long as we offer what they include. If you buy the one-time Supporter purchase while subscribed, we stop the yearly subscription from renewing; where we cannot, the app tells you to cancel it yourself. Buying it does not refund the subscription.
 
 Refunds follow the policy of [Google Play](https://support.google.com/googleplay/answer/2479637) or [Paddle](https://www.paddle.com/legal/refund-policy), whichever you bought through, and your rights under the law.
 
@@ -72,7 +72,7 @@ To the extent the law allows, you agree to cover our losses and costs, including
 
 ## Termination
 
-You can stop using the app at any time by uninstalling it or closing the page, and you can [delete your account](/rps-go/privacy/#deleting-your-account) at any time. We may suspend or close an account that breaks these terms. We may stop offering the app at any time. Sections that by their nature should survive (such as no warranty, limitation of liability, and indemnity) will survive.
+You can stop using the app at any time by uninstalling it or closing the page, and you can [delete your account](/rps-go/privacy/#deleting-your-account) at any time. Uninstalling does not cancel a subscription. We may suspend or close an account that breaks these terms. We may stop offering the app at any time. Sections that by their nature should survive (such as no warranty, limitation of liability, and indemnity) will survive.
 
 ## Changes
 

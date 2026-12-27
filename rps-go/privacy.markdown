@@ -14,6 +14,8 @@ RPS-Go is published by Eudaimonia Labs LLC ("we", "us"), 202 N Cedar Ave STE #1,
 
 Your settings and games are stored on your device, or in your browser if you play there. If you have no account and have not played online, no server of ours holds your data. If you have Android backup turned on, Android may save a copy of the app's data to your Google account; that copy is managed by you and Google, not by us.
 
+The camera is used only to scan QR codes; what it sees is not saved or sent.
+
 Pages you open from the app are governed by those sites' own policies.
 
 ## What we collect
@@ -27,7 +29,7 @@ You need an account only to sync, buy, or play online. A guest account, for play
 - What you bought in the app, but not your payment details
 - Your IP address and device or browser type
 
-Other players can see your player name, your ratings, whether you are a supporter, and the games you play with them.
+Other players can see your player name, your ratings, whether you are a supporter, and the games you play with them. In a game, your opponent also learns which paid board look you play with.
 
 We collect the following only if you opt in when the app asks (you can change this at any time in Settings, under Privacy):
 
@@ -73,11 +75,11 @@ Account data is kept until the account is deleted. Analytics events are deleted 
 
 ## Deleting your account
 
-In RPS-Go, open Settings, then Account, then "Delete account". Without the app, email [privacy@intensions.app](mailto:privacy@intensions.app) from your account's address and ask us to delete it. If you are a guest, give your player name.
+In RPS-Go, open Settings, then Account, then "Delete account". Without the app, see [Delete your account](/delete-account/).
 
-This deletes your account in every Eudaimonia Labs app, with your email address, player name, ratings, purchase records, and synced data. A Google Play subscription is canceled for you. Cancel one bought on the web first, or it will keep charging you.
+This deletes your account in every Eudaimonia Labs app, with your email address, player name, ratings, purchase records, and synced data. When you delete it in the app, a Google Play subscription is canceled for you, and you are told if you must cancel one elsewhere.
 
-Online games stay, no longer linked to you. Copies of games that other players saved may still show your player name. Our backups keep deleted data until they are replaced. Data on your device stays there.
+Online games stay, no longer linked to you. Copies of games that other players saved may still show your player name. Our backups keep deleted data until newer ones replace them. Data on your device stays there.
 
 ## Your rights
 
