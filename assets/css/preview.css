@@ -10,6 +10,7 @@
 }
 
 .company .bar { justify-content: flex-end; color: var(--ink); }
+.bar-home { margin-right: auto; }
 .bar-feedback { margin-left: 0; }
 
 .logo [fill="#FBF8F2"] { fill: var(--crossing); }
@@ -29,8 +30,13 @@
 .card-actions > * { white-space: nowrap; }
 :is(.card-intensions, .card-verbatim):is(.room-app, .row, .tool) .card-actions { flex-wrap: wrap; justify-content: start; gap: 8px 24px; }
 :is(.card-intensions, .card-verbatim):is(.room-app, .row, .tool) .card-more { padding-inline: 0; background: none; }
-:is(.card-intensions, .card-verbatim):is(.room-app, .row, .tool):hover .card-more { text-decoration: underline; text-underline-offset: 4px; }
+:is(.card-intensions, .card-verbatim):is(.room-app, .row, .tool):hover .card-more.card-more { background: none; text-decoration: underline; text-underline-offset: 4px; }
 .card-rps-go:is(.room-app, .row, .tool) { background: var(--poster); color: var(--on-poster); }
 .card-intensions:is(.room-app, .row, .tool) { border-radius: 0; }
-.card-verbatim h2 { font-weight: 500; }
-.card-verbatim h2 span { font-size: 1.8em; font-weight: 700; }
+/* The badge brings its clear space along: its edge, not the picture's, stands in line with the text. */
+.card-actions .stores { margin-left: -11px; }
+
+/* A long name: its first word is as large as the other names. */
+:is(.room-app, .row, .tool) h2 { font-size: var(--name); white-space: nowrap; }
+.card-verbatim:is(.room-app, .row, .tool) h2 { font-size: calc(var(--name) * .5); font-weight: 500; }
+.card-verbatim h2 span { font-size: 2em; font-weight: 700; }

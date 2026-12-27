@@ -1,5 +1,6 @@
 /* The two movements of the small icon, at its real size, as it stands on the bars of the four parts of the site. */
 
+.company .candidate .bar-home { margin: 0; }
 .company main { display: grid; align-content: center; justify-content: center; gap: 48px; }
 .candidate { display: flex; align-items: center; }
 .candidate h2 { width: 40px; font-size: 1.125rem; font-weight: 400; }

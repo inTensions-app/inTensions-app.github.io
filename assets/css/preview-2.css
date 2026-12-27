@@ -15,20 +15,23 @@
 
 /* The tools: strips that run off the right side, and come all the way across when pointed at. */
 
-.row { display: grid; grid-template-columns: 15rem minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; min-height: 128px; padding: 20px var(--edge) 20px calc(var(--edge) + 28px); overflow: visible; text-align: left; isolation: isolate; }
+.row { --name: 2rem; display: grid; grid-template-columns: 17rem minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; min-height: 128px; padding: 20px var(--edge) 20px calc(var(--edge) + 28px); overflow: visible; text-align: left; isolation: isolate; }
 .row.row { background: none; }
 .row::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 var(--edge); background: var(--ground); transition: left .35s var(--settle); }
 .row:is(:hover, :focus-within)::before { left: 0; }
 .row.card-verbatim::before { background: var(--tile); }
 .row.card-rps-go::before { background: var(--poster); }
-.row h2 { padding: 0; font-size: 2rem; line-height: 1.1; text-align: left; }
+.row h2 { padding: 0; line-height: 1.1; text-align: left; }
 .row .card-description { max-width: 32rem; margin: 0; padding: 0; font-size: 1rem; line-height: 1.45; text-align: left; text-wrap: balance; }
 .row .card-actions { display: flex; flex-direction: row-reverse; gap: 8px; margin: 0; }
 .row.card-rps-go .card-actions { gap: 3px; }
-.row.card-rps-go .card-actions > * { padding: 4px 20px; border: 0; }
+.row.card-rps-go .card-actions > * { padding: 4px 16px; border: 0; font-size: 1.0625rem; }
 
+@media (min-width: 1101px) {
+  .row .stores { margin: 0 -11px 0 0; }
+}
 @media (max-width: 1100px) {
-  .row { grid-template-columns: 11rem minmax(0, 1fr); padding-block: 28px; }
+  .row { grid-template-columns: 17rem minmax(0, 1fr); padding-block: 28px; }
   .row .card-actions { grid-column: 2; flex-direction: row; justify-content: start; flex-wrap: wrap; }
 }
 @media (max-width: 640px) {

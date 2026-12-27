@@ -14,7 +14,7 @@
 <section class="card card-{{ id }}">
   <h2>{% include wordmark.html app=card %}</h2>
   <p class="card-description">{{ card.description }}</p>
-  {% include cards/{{ id }}.html %}
+  {% include cards/{{ id }}.html view="0 -25 700 250" %}
   {% include card-actions.html id=id app=card %}
 </section>
 {% endfor %}

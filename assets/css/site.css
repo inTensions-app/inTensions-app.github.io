@@ -149,6 +149,7 @@ a { color: inherit; }
 .card-actions { margin-top: auto; }
 .card-store { position: relative; z-index: 1; }
 .card-soon { z-index: auto; }
+.card-actions .stores.stores a { padding: 0; }
 .card-more::after { content: ""; position: absolute; inset: 0; }
 .card-more:focus-visible { outline: none; }
 .card:has(.card-more:focus-visible) { outline: 2px solid #F5F0E8; outline-offset: 4px; }
