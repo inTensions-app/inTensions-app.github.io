@@ -1,0 +1,14 @@
+---
+permalink: /pricing/
+title: Prices
+---
+
+<div class="price-page">
+<h1>Prices</h1>
+<div class="cards">
+{% for each in site.data.apps %}
+{% assign id = each[0] %}
+{% include prices.html app=id card=true %}
+{% endfor %}
+</div>
+</div>

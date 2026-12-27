@@ -1,0 +1,21 @@
+{%- comment %} app: the app's key in _data/prices.yml. card: draw it with its name, as a card of /pricing/. {% endcomment %}
+{%- assign sold = site.data.prices[include.app] %}
+{%- assign app_data = site.data.apps[include.app] %}
+<section class="prices prices-{{ include.app }}{% if include.app == "verbatim" %}{% unless include.card %} tile{% endunless %}{% endif %}{% if include.card %} price-card card-{{ include.app }}{% endif %}">
+  {%- if include.card %}
+  <h2 class="price-name"><a href="/{{ include.app }}/">{% include wordmark.html app=app_data %}</a></h2>
+  {%- else %}
+  <h2 class="price-heading">Prices</h2>
+  {%- endif %}
+  <p class="price-soon">Coming Soon</p>
+  {%- for group in sold.groups %}
+  <p class="price-gets">{{ group.gets }}</p>
+  <dl>
+    {%- for row in group.rows %}
+    <div><dt>{{ row.name }}{% if row.note %} <small>{{ row.note }}</small>{% endif %}</dt><dd>{{ row.price }}</dd></div>
+    {%- endfor %}
+  </dl>
+  {%- endfor %}
+  <p class="price-note">Everything else is free.</p>
+  <p class="price-note">US dollars. Subscriptions renew until you cancel.{% if sold.note %} {{ sold.note }}{% endif %}</p>
+</section>

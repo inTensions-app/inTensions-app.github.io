@@ -1,0 +1,29 @@
+# What is sold, in US dollars. _includes/prices.html draws it on the app's page and on /pricing/.
+# The keys are the apps' folders, as in apps.yml. note: a line under the group, or beside one price.
+
+intensions:
+  groups:
+    - gets: Sync between your devices.
+      rows:
+        - { name: Monthly, note: Google Play only, price: "$2.99" }
+        - { name: Yearly, price: "$19.99" }
+        - { name: Lifetime, price: "$59.99" }
+
+verbatim:
+  note: Sold on Google Play.
+  groups:
+    - gets: Sync between your devices.
+      rows:
+        - { name: Monthly, price: "$5.99" }
+        - { name: Yearly, price: "$39.99" }
+        - { name: Lifetime, price: "$119.99" }
+
+rps-go:
+  groups:
+    - gets: "Supporter: every theme pack while your support lasts, and a check mark beside your name online."
+      rows:
+        - { name: Yearly, price: "$9.99" }
+        - { name: Lifetime, price: "$29.99" }
+    - gets: "Theme packs, yours to keep: Workshop (Blueprint, Chalkboard, Terracotta) and Garden (Meadow, Blossom, Pond)."
+      rows:
+        - { name: One pack, price: "$1.99" }
