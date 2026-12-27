@@ -87,11 +87,10 @@ a { color: inherit; }
 .company {
   --ground: #042A2B;
   --ink: #F5F0E8;
-  color-scheme: dark;
 }
 
 .company body { font: 400 1rem/1.6 "Atkinson Hyperlegible Next", sans-serif; }
-.company .bar { padding: 12px; }
+.company .bar { padding: 4px 12px; }
 .company .foot { color: #B9BFB9; font-size: .9375rem; }
 .company .foot a { color: var(--ink); text-decoration: none; }
 .company .foot a:hover { color: #D4AF37; }

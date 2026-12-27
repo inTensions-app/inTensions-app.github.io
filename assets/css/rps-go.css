@@ -1,56 +1,30 @@
-/* RPS-Go: Light wood, or Night when the system is dark. */
+/* RPS-Go: Light wood and Night, each color written once as light-dark(light, dark). */
 
 .rps-go, .card-rps-go {
-  --ground: #FBF3E4;
-  --ink: #23262B;
-  --accent: #7A4A1C;
-  --poster: #7A4A1C;
-  --on-poster: #FBF3E4;
+  --ground: light-dark(#FBF3E4, #101227);
+  --ink: light-dark(#23262B, #D5DAFA);
+  --accent: light-dark(#7A4A1C, #98A3FF);
+  --poster: light-dark(#7A4A1C, #0B0D1E);
+  --on-poster: light-dark(#FBF3E4, #FF7AB6);
   --opening: var(--poster);
-  --board: #ECBF87;
-  --on-board: #23262B;
-  --line: #5B3A1A;
-  --highlight: #0B4FA8;
-  --strong: #E6E0D3;
-  --on-strong: #23262B;
-  --dark-fill: #23262B;
-  --dark-shine: #50565F;
-  --dark-edge: #7D8692;
-  --dark-mark: #F6F3EC;
-  --light-fill: #E6E0D3;
+  --board: light-dark(#ECBF87, #1B1F42);
+  --on-board: light-dark(#23262B, #D5DAFA);
+  --line: light-dark(#5B3A1A, #626BB4);
+  --highlight: light-dark(#0B4FA8, #FFE45C);
+  --strong: light-dark(#E6E0D3, #D5DAFA);
+  --on-strong: light-dark(#23262B, #2A3FD0);
+  --dark-fill: light-dark(#23262B, #0B0D1E);
+  --dark-shine: light-dark(#50565F, #343A6B);
+  --dark-edge: light-dark(#7D8692, #98A3FF);
+  --dark-mark: light-dark(#F6F3EC, #FF7AB6);
+  --light-fill: light-dark(#E6E0D3, #D5DAFA);
   --light-shine: #FFFFFF;
-  --light-edge: #6B5540;
-  --light-mark: #23262B;
+  --light-edge: light-dark(#6B5540, #E9ECFF);
+  --light-mark: light-dark(#23262B, #2A3FD0);
   --slide: .35s cubic-bezier(.42, 0, .58, 1);
 }
 
 .rps-go .app-page, .card-rps-go { view-transition-name: rps-go; }
-
-.rps-go { color-scheme: light dark; }
-
-@media (prefers-color-scheme: dark) {
-  .rps-go, .card-rps-go {
-    --ground: #101227;
-    --ink: #D5DAFA;
-    --accent: #98A3FF;
-    --poster: #0B0D1E;
-    --on-poster: #FF7AB6;
-    --board: #1B1F42;
-    --on-board: #D5DAFA;
-    --line: #626BB4;
-    --highlight: #FFE45C;
-    --strong: #D5DAFA;
-    --on-strong: #2A3FD0;
-    --dark-fill: #0B0D1E;
-    --dark-shine: #343A6B;
-    --dark-edge: #98A3FF;
-    --dark-mark: #FF7AB6;
-    --light-fill: #D5DAFA;
-    --light-shine: #FFFFFF;
-    --light-edge: #E9ECFF;
-    --light-mark: #2A3FD0;
-  }
-}
 
 .rps-go body { font: 500 1rem/1.4 "Archivo", sans-serif; }
 .rps-go h1, .rps-go h2, .rps-go h3, .rps-go .bar-title { font-weight: 900; line-height: 1.15; }
@@ -105,9 +79,8 @@ a.band:focus-visible { outline: 4px solid var(--on-board); outline-offset: -4px;
 
 /* The start screen: the marks over the bands, or beside them on a wide screen. */
 
-.title-screen { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; margin-top: -56px; background: var(--poster); }
-.rps-go .bar:has(+ main .title-screen) { position: relative; z-index: 1; background: none; }
-.poster { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 64px 24px 24px; color: var(--on-poster); text-align: center; }
+.title-screen { display: flex; flex-direction: column; min-height: calc(100vh - 56px); min-height: calc(100dvh - 56px); background: var(--poster); }
+.poster { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 24px 24px; color: var(--on-poster); text-align: center; }
 .poster .marks { width: clamp(120px, 32vh, 330px); max-width: 70%; fill: none; stroke: currentColor; stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
 .poster h1 { margin-top: 16px; font-size: 2.75rem; }
 .poster p { margin-top: 4px; font-weight: 900; line-height: 1.15; }
@@ -118,7 +91,6 @@ a.band:focus-visible { outline: 4px solid var(--on-board); outline-offset: -4px;
   .bands { display: flex; flex-direction: column; }
   .bands .band { flex: 1; font-size: clamp(1.375rem, 3vw, 2.75rem); }
   .bands .band:first-child { border-top: 0; }
-  .bar:has(+ main .title-screen) .bar-feedback { color: var(--on-strong); }
 }
 
 /* Learn to play. */
