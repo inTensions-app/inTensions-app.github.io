@@ -44,6 +44,9 @@
 /* An app's room. All of it leads to the app's page, except the badge of the store. */
 
 .room-app { view-transition-class: app; position: relative; overflow: hidden; background: var(--ground); color: var(--ink); cursor: pointer; }
+/* More than a screen of the app's color: its content is all in view, and then nothing but its color, although
+   the scrolling stops a little off. */
+.room-app { min-height: 130vh; min-height: 130svh; padding-block: 27vh; padding-block: 27svh; }
 .room-app:has(.card-more:focus-visible) { outline: 3px solid; outline-offset: -6px; }
 .room-app > .caption { grid-row: 2; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 1.2fr) auto; gap: 12px clamp(24px, 4vw, 64px); align-items: end; }
 /* The link covers the room: its row lies over whatever the drawing positions or moves, the badge over the link. */
@@ -67,7 +70,7 @@
 
 .card-intensions { font-family: "Atkinson Hyperlegible Next", sans-serif; }
 .card-intensions .card-actions { font-weight: 700; }
-.card-intensions .detail { align-self: center; font-size: clamp(1.5rem, 7.4vw, 7.5rem); font-weight: 700; line-height: 1.7; text-align: center; }
+.card-intensions .detail { align-self: center; font-size: clamp(1.5rem, min(7.4vw, 13svh), 7.5rem); font-weight: 700; line-height: 1.7; text-align: center; }
 .card-intensions .detail p { border-radius: .14em; transition: transform .45s var(--settle), background-color .2s, color .2s; }
 .card-intensions .worry { color: var(--faded); }
 .card-intensions .matters { position: relative; color: var(--accent); background: var(--ground); }
@@ -88,16 +91,17 @@
 .card-verbatim .card-actions { font-size: .9375rem; font-weight: 500; }
 .card-verbatim .card-more { color: var(--azure); }
 .card-verbatim .detail { align-self: center; }
-.card-verbatim .verse { max-width: 17em; font-size: clamp(2rem, 6vw, 6rem); line-height: 1.25; letter-spacing: -.015em; }
+.card-verbatim .verse { max-width: 17em; font-size: clamp(2rem, min(6vw, 10svh), 6rem); line-height: 1.25; letter-spacing: -.015em; }
 .card-verbatim .verse-number { font-size: .3em; vertical-align: .9em; }
 
-/* RPS-Go: a rock takes the scissors. The board fills the room, its actions are bands. */
+/* RPS-Go: a rock takes the scissors. The board fills the room, its actions are a band across it. */
 
-.card-rps-go.room-app { padding: 0; background: var(--poster); color: var(--on-poster); font-family: "Archivo", sans-serif; font-weight: 500; }
+.card-rps-go.room-app { padding-inline: 0; background: var(--board); color: var(--on-poster); font-family: "Archivo", sans-serif; font-weight: 500; }
 .card-rps-go h2 { font-weight: 900; }
 .card-rps-go .detail { position: relative; }
-.card-rps-go .board { position: absolute; inset: 0; height: 100%; }
-.card-rps-go > .caption { padding: clamp(20px, 2.4vw, 36px) clamp(20px, 4vw, 56px); align-items: center; }
+/* The pieces stand in their share of the room; the lines run on to its edges. */
+.card-rps-go .board { position: absolute; inset: 0; height: 100%; overflow: visible; }
+.card-rps-go > .caption { padding: clamp(20px, 2.4vw, 36px) clamp(20px, 4vw, 56px); align-items: center; background: var(--poster); }
 .card-rps-go .card-actions { align-items: stretch; gap: 3px; }
 .card-rps-go .card-actions > * { display: flex; align-items: center; min-height: 52px; padding: 4px 20px; font-size: 1.25rem; font-weight: 900; line-height: 1.15; }
 .card-rps-go .card-more { background: var(--board); color: var(--on-board); text-decoration: none; transition: padding .12s linear; }
@@ -112,7 +116,7 @@
 @media (max-width: 900px) {
   .room-app > .caption { grid-template-columns: minmax(0, 1fr); }
   .room-app .card-actions { margin-top: 8px; }
-  .card-rps-go > .caption { padding-bottom: 0; }
+  .card-rps-go > .caption { padding-bottom: 3px; }
   .card-rps-go .card-actions { flex-direction: column; align-items: stretch; margin: 8px calc(-1 * clamp(20px, 4vw, 56px)) 0; }
   .card-rps-go .card-actions > * { padding-inline: clamp(20px, 4vw, 56px); }
 }
