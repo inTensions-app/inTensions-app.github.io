@@ -1,19 +1,19 @@
-/* inTensions: two themes of the app, its default "Classic" for light and "Green" for dark. None of its themes has a
+/* inTensions: two themes of the app, its default "Classic" for light and "Slate" for dark. None of its themes has a
    light ground. The faded text and the buttons of Classic are adjusted to a contrast of 4.5. */
 
 .intensions, .card-intensions {
-  --ground: light-dark(#466365, #0D1B0F);
-  --ink: light-dark(#F7FFF7, #E8F5E9);
-  --primary: light-dark(#648E90, #1E3A20);
-  --accent: light-dark(#F9E1C8, #A8DAAD);
-  --faded: light-dark(#CFDCD6, #909E92);
-  --accent-faded: light-dark(#EAD7C0, #6E9372);
-  --overdue: light-dark(#F7D1D1, #9E8B86);
+  --ground: light-dark(#466365, #0F1419);
+  --ink: light-dark(#F7FFF7, #E6EDF3);
+  --primary: light-dark(#648E90, #1E2328);
+  --accent: light-dark(#F9E1C8, #8B949E);
+  --faded: light-dark(#CFDCD6, #90969C);
+  --accent-faded: light-dark(#EAD7C0, #8B949E);
+  --overdue: light-dark(#F7D1D1, #9F8887);
   /* A button or a selected item: the primary color, dark enough to read on. */
-  --selected: light-dark(#56797B, #1E3A20);
-  --selected-hover: light-dark(#4F7072, #2A4B2C);
-  --line: light-dark(#C3D0CB, #A7B4A8);
-  --border: light-dark(#69827F, #39473B);
+  --selected: light-dark(#56797B, #1E2328);
+  --selected-hover: light-dark(#4F7072, #2E3338);
+  --line: light-dark(#C3D0CB, #A5ACB2);
+  --border: light-dark(#69827F, #3A3F45);
   --icon-shape: 12px;
 }
 
