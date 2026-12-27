@@ -1,2 +1,4 @@
-{%- comment -%} A row of inTensions' list. item: its name, its note and its kind, "habit" or "overdue", if any. {%- endcomment -%}
-<p class="item{% if include.item.kind %} {{ include.item.kind }}{% endif %}">{{ include.item.name }} <small>{{ include.item.note }}</small></p>
+{%- comment -%} A row of inTensions' list at the start. item: see intensions/index.html. {%- endcomment -%}
+{%- assign item = include.item %}
+<li><p class="item{% if item.habit %} habit{% endif %}{% if item.priority == nil or item.snoozed %} faded{% endif %}{% if item.due < 0 %} overdue{% endif %}"
+{%- if item.habit %} data-habit{% endif %}{% if item.priority != nil %} data-priority="{{ item.priority }}"{% endif %}{% if item.done != nil %} data-done="{{ item.done }}"{% endif %}{% if item.due %} data-due="{{ item.due }}"{% endif %}{% if item.snoozed %} data-snoozed{% endif %}><span>{{ item.name }}</span> <small>{{ item.note }}</small></p></li>
