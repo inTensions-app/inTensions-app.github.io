@@ -126,6 +126,8 @@ a { color: inherit; }
 
 /* From one page to the next: an app's room opens into its page. */
 
+.app-page { view-transition-class: app opening; }
+
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 
