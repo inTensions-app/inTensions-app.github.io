@@ -1,9 +1,13 @@
 <header class="bar">
+  {%- unless page.url == "/" or page.home %}
   <a class="bar-home" href="/">{% include icon/turn.html %}</a>
+  {%- endunless %}
+  <label class="theme" title="Light or dark">
+    <input class="visually-hidden" type="checkbox" id="theme" autocomplete="off" aria-label="Switch between light and dark">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16Z"/></svg>
+  </label>
   {%- if app and page.title %}
   <a class="bar-title" href="/{{ page.app }}/">{% include wordmark.html app=app %}</a>
   {%- endif %}
-  {%- if app %}
-  <a class="bar-feedback" href="mailto:{{ app.feedback }}" aria-label="Give feedback" title="Give feedback">{% include icons/feedback.svg %}</a>
-  {%- endif %}
+  <a class="bar-feedback" href="mailto:{{ app.feedback | default: site.email }}" aria-label="Give feedback" title="Give feedback">{% include icons/feedback.svg %}</a>
 </header>

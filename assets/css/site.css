@@ -84,6 +84,17 @@ a { color: inherit; }
 .foot a { display: inline-block; padding: 6px 4px; }
 .foot p { margin-top: 4px; }
 
+/* The Privacy Policy and the Terms, the first two documents of every app, stand side by side. */
+
+.documents ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 12px; max-width: 416px; margin: 0 auto; }
+.documents li:nth-child(n+3) { grid-column: 1 / -1; }
+
+/* The badges of the stores, from _includes/store-badge.html. */
+
+.stores { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+.stores a { display: block; padding: 0; border: 0; border-radius: 8px; line-height: 0; }
+.stores img { max-width: 100%; height: auto; }
+
 /* A legal document. */
 
 .document { width: 100%; max-width: 44rem; margin: 0 auto; padding: 24px 20px 0; line-height: 1.6; }
@@ -98,11 +109,10 @@ a { color: inherit; }
 .company {
   --ground: #042A2B;
   --ink: #F5F0E8;
-  color-scheme: dark;
 }
 
 .company body { font: 400 1rem/1.6 "Atkinson Hyperlegible Next", sans-serif; }
-.company .bar { padding: 12px; }
+.company .bar { padding: 4px 12px; }
 .company .foot { color: #B9BFB9; font-size: .9375rem; }
 .company .foot a { color: var(--ink); text-decoration: none; }
 .company .foot a:hover { color: #D4AF37; }

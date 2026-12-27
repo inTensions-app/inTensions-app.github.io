@@ -26,7 +26,18 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/images/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <script>
+    // Carries the choice of light or dark from page to page. Nothing is stored before the button is pressed.
+    {
+      const root = document.documentElement;
+      const restore = () => { root.dataset.theme = localStorage.theme ?? ""; };
+      restore();
+      addEventListener("change", (e) => { if (e.target.id === "theme") localStorage.theme = getComputedStyle(root).colorScheme; });
+      addEventListener("pageshow", (e) => { if (e.persisted) { restore(); document.getElementById("theme").checked = false; } });
+    }
+  </script>
   <link rel="stylesheet" href="/assets/css/site.css?{{ version }}">
+  <link rel="stylesheet" href="/assets/css/theme.css?{{ version }}">
   {%- if app %}
   <link rel="stylesheet" href="/assets/css/{{ page.app }}.css?{{ version }}">
   {%- else %}
@@ -45,7 +56,7 @@
   {%- endif %}
 </head>
 <body{% if app and page.title == nil %} class="app-page"{% endif %}>
-{% unless page.url == "/" or page.preview %}{% include bar.html %}{% endunless %}
+{% include bar.html %}
 <main>
 {{ content }}
 </main>
