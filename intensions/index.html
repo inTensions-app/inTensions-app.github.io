@@ -1,8 +1,8 @@
 ---
 permalink: /intensions/
 bar: bar-list.html
-# The items, as in the app. kind: "habit" or "overdue". above and below: what follows if the new item is more, or
-# less, important than this one, another question or the new item's place.
+# kind: "habit" or "overdue". above and below: where the answer leads if the new item matters more, or less, than
+# this one: to another question, or to the new item's place in the list.
 new: { name: Call an old friend, note: just added }
 prioritized:
   - name: Do what matters
@@ -28,15 +28,14 @@ prioritized:
     kind: habit
     above: place-4
     below: place-5
-# The questions in the order they can follow each other, so that the keyboard goes from one to the next.
+# Every question stands after the one that leads to it, so the Tab key reaches it.
 questions: [2, 0, 1, 3, 4]
 snoozed: { name: Worry about tomorrow, note: Snoozed until tomorrow }
 unsnoozed: { name: Worry about tomorrow, note: On list for about a year }
 ---
 {% comment %}
-  The home screen of the app with one item that has no place yet. Prioritizing it goes as in the app: it is compared
-  with the middle one of the items it can still stand beside, until one place is left. There is no script: every
-  answer is a radio button, and intensions.css shows what follows from it.
+  The app's home screen with one unprioritized item. "Prioritize" places it by binary search, as the app does.
+  There is no script: each answer is a radio button, and intensions.css opens the question or the place it names.
 {% endcomment %}
 
 <h1 class="app-title">inTensions</h1>

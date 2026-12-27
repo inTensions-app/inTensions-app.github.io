@@ -1,6 +1,5 @@
-/* inTensions. The app has no theme on a light ground: the light look is Classic, the one it starts with, and the
-   dark look is Green. Where the app's own colors are too faint to read on a page (4.5 to 1), they are moved toward the
-   ink or away from it only as far as it takes. */
+/* inTensions: two themes of the app, its default "Classic" for light and "Green" for dark. None of its themes has a
+   light ground. The faded text and the buttons of Classic are adjusted to a contrast of 4.5. */
 
 .intensions, .card-intensions {
   --ground: light-dark(#466365, #0D1B0F);
@@ -26,7 +25,7 @@
 .bar-undo { display: grid; place-items: center; width: 48px; height: 48px; margin-left: auto; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
 .bar-undo + .bar-feedback { margin-left: 0; }
 .bar-undo:hover { background: var(--selected); }
-/* As in the app, it is there once there is something to undo. */
+/* Shown once there is something to undo. */
 .bar:not(:has(~ main .list :checked)) .bar-undo { visibility: hidden; }
 
 .app-page .app-title {
@@ -37,7 +36,7 @@
   white-space: nowrap;
 }
 
-/* As in the app, the title is in the bar once the big one is gone, where the browser can tie it to the scrolling. */
+/* The bar shows the title once the big one has scrolled under it. */
 
 .bar-scrolled { display: none; }
 
@@ -92,7 +91,7 @@
 .pill:hover { background: var(--selected-hover); }
 .pill:has(:focus-visible) { outline: 2px solid; outline-offset: 2px; }
 
-/* What comes and goes. */
+/* Rows and sections that open and close. */
 
 .fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .4s var(--settle), visibility .4s; }
 .fold > * { min-height: 0; overflow: clip; }
@@ -121,7 +120,7 @@
 .list:has(#prioritize:checked) .unprioritized small { color: var(--ink); }
 .prioritized { padding-top: 8px; }
 
-/* The question. */
+/* The dialog that compares two items. */
 
 .dialog { position: fixed; inset: 0; z-index: 11; display: none; place-items: center; padding: 24px 16px; overflow: auto; }
 .barrier { position: fixed; inset: 0; background: rgb(0 0 0 / .54); }
@@ -145,7 +144,7 @@
 
 .list:has(#prioritize:checked):not(:has([value^="place-"]:checked)) .dialog { display: grid; }
 
-/* The first question is about the middle item. The next follows from the answer. An answered one is gone. */
+/* The value of each answer names the question it leads to. */
 #question-2,
 .list:has([value="question-0"]:checked) #question-0,
 .list:has([value="question-1"]:checked) #question-1,
@@ -153,7 +152,7 @@
 .list:has([value="question-4"]:checked) #question-4 { display: block; }
 .list fieldset:has(:checked) { display: none !important; }
 
-/* What is snoozed. */
+/* The Snoozed section. */
 
 .snoozed { margin-top: 48px; }
 .snoozed > div { position: relative; }
@@ -170,7 +169,7 @@
 .snoozed details::details-content { block-size: 0; overflow: clip; transition: block-size .25s var(--settle), content-visibility .25s allow-discrete; }
 .snoozed details[open]::details-content { block-size: auto; }
 
-/* The app's own word on what was done. */
+/* Toasts. */
 
 .toast {
   position: fixed;
