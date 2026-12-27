@@ -1,0 +1,36 @@
+/* The two looks of Eudaimonia Labs, for the home page's previews. The logo is one drawing: only the color
+   of LABS and of the places where two letters cross differs. */
+
+.company {
+  --ground: light-dark(#FBF8F2, #042A2B);
+  --ink: light-dark(#042A2B, #F5F0E8);
+  --quiet: light-dark(#587071, #A3B1AE);
+  --gold: light-dark(#7A5C0B, #D4AF37);
+  --crossing: light-dark(#042A2B, #FBF8F2);
+}
+
+.company .bar { justify-content: flex-end; color: var(--ink); }
+.bar-feedback { margin-left: 0; }
+
+.logo [fill="#FBF8F2"] { fill: var(--crossing); }
+.logo svg { display: block; }
+.tagline { margin: 0; color: var(--gold); }
+.statement { margin: 0; color: var(--ink); }
+.company .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 32px; color: var(--quiet); text-align: left; }
+.company .foot p { margin: 0; }
+.company .foot a { padding-inline: 0; }
+.company .foot a:hover { color: var(--gold); }
+
+/* An app's place on the page. All of it leads to the app's page, except the button of the store. */
+
+.room-app, .row, .tool { view-transition-class: app; position: relative; background: var(--ground); color: var(--ink); overflow: hidden; }
+.room-app:has(.card-more:focus-visible), .row:has(.card-more:focus-visible), .tool:has(.card-more:focus-visible) { outline: 3px solid; outline-offset: -6px; }
+.card-verbatim:is(.room-app, .row, .tool) { background: var(--tile); border-radius: 0; }
+.card-actions > * { white-space: nowrap; }
+:is(.card-intensions, .card-verbatim):is(.room-app, .row, .tool) .card-actions { flex-wrap: wrap; justify-content: start; gap: 8px 24px; }
+:is(.card-intensions, .card-verbatim):is(.room-app, .row, .tool) .card-more { padding-inline: 0; background: none; }
+:is(.card-intensions, .card-verbatim):is(.room-app, .row, .tool):hover .card-more { text-decoration: underline; text-underline-offset: 4px; }
+.card-rps-go:is(.room-app, .row, .tool) { background: var(--poster); color: var(--on-poster); }
+.card-intensions:is(.room-app, .row, .tool) { border-radius: 0; }
+.card-verbatim h2 { font-weight: 500; }
+.card-verbatim h2 span { font-size: 1.8em; font-weight: 700; }
