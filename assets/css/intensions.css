@@ -161,9 +161,10 @@
 .intapp :is(.snoozed, .waiting) .item { padding-block: 8px; }
 .intapp .snoozed > .pill { position: absolute; top: 9px; left: 50%; translate: -50%; width: max-content; max-width: calc(100% - 64px); }
 
-/* The floating buttons: at the foot of the screen while the app is on it. */
+/* The floating buttons. They lie over nothing: the page keeps a lane free for them. */
 
 .intapp .fabs { position: sticky; bottom: 0; z-index: 5; height: 0; }
+.intapp > .fabs { position: fixed; inset: auto 0 0; }
 .intapp .fabs > div { position: absolute; right: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 16px; transform-origin: bottom right; }
 .intapp .fabs .group { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .intapp .fabs .group:has(> .danger) { margin-bottom: 8px; }
@@ -274,3 +275,17 @@
 
 .intensions .document a { color: var(--accent); }
 .intensions .document a:hover { color: var(--ink); }
+
+/* The lane. On a phone it is the right edge of the page; with room, it is beside the app's column. */
+@media (max-width: 559px) {
+  .intapp, .intensions .app-page .foot, .intapp .sheet > h2, .intapp .rows { padding-right: 72px; }
+  .app-page .app-title { font-size: min(3.375rem, calc((100vw - 112px) / 4.95)); }
+  .intapp .snoozed > .pill { left: calc(50% - 16px); max-width: calc(100% - 56px); padding-inline: 12px; }
+}
+@media (min-width: 560px) {
+  .intapp > .fabs { width: 400px; margin: 0 auto; }
+  .intapp > .fabs > div { right: -64px; }
+  .intensions .app-page .foot { padding-inline: calc(50% - 200px); }
+  .intapp .page { width: 544px; }
+  .intapp .sheet > h2, .intapp .rows { padding-inline: 72px; }
+}
