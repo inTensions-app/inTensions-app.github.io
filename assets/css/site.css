@@ -62,6 +62,17 @@ a { color: inherit; }
 
 .bar-home, .bar-feedback { display: grid; place-items: center; width: 48px; height: 48px; flex: none; }
 .bar-home svg { display: block; width: 40px; height: 40px; background: var(--logo-ground); border-radius: var(--icon-shape, 0); }
+/* Its movement goes out under the pointer, the keyboard's focus or a finger, and back when that leaves. */
+.write .pen { fill: none; stroke: #FFF; stroke-width: 150; stroke-linecap: round; stroke-dasharray: 200 90; transition: stroke-dashoffset .9s cubic-bezier(.45, .05, .25, 1); }
+.write .lower { stroke-dashoffset: 100; }
+.bar-home:is(:hover, :focus-visible, :active) .write .upper { stroke-dashoffset: -290; }
+.bar-home:is(:hover, :focus-visible, :active) .write .lower { stroke-dashoffset: -190; }
+.turn :is(.upper, .lower) { transition: transform .9s cubic-bezier(.45, .05, .25, 1); }
+.turn .upper { transform-origin: 528.03px 377.74px; }
+.turn .lower { transform-origin: 528.03px 632.84px; }
+.bar-home:is(:hover, :focus-visible, :active) .turn .upper { transform: rotate(-360deg); }
+.bar-home:is(:hover, :focus-visible, :active) .turn .lower { transform: rotate(360deg); }
+
 .bar-title { text-decoration: none; }
 .bar-feedback { margin-left: auto; }
 
