@@ -15,7 +15,8 @@
 /* On the app's page. */
 
 .prices:not(.price-card) { width: 100%; max-width: 448px; margin: 48px auto 0; padding: 0 20px; }
-.verbatim .prices:not(.price-card) { margin: 0 0 min(5.825vw, 24px); padding: 16px; }
+.verbatim .prices:not(.price-card) { margin: 0 0 var(--gap); padding: var(--inset); }
+.verbatim .prices:not(.price-card) dl div { padding-inline: 0; }
 .verbatim .prices:not(.price-card) .price-heading { font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; }
 .rps-go .prices { margin-bottom: 16px; }
 

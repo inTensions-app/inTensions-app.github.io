@@ -110,7 +110,7 @@ function createSession({ reference, number, text: verse, nextNumber, nextText },
   const notice = h('div');
   const controls = h('div', { class: 'study-controls' });
   const status = h('p', { class: 'visually-hidden', role: 'status' });
-  const element = h('div', { class: 'study' }, top, sheet, notice, controls, status);
+  const element = h('div', { class: 'study' }, top, h('div', { class: 'study-stage' }, sheet, notice), controls, status);
   element.addEventListener('keydown', (event) => event.key === 'Escape' && close());
 
   const say = (text) => {

@@ -26,6 +26,16 @@
 .ver { color: var(--rubric); }
 .batim { color: var(--azure); }
 
+/* Every card has one inner margin, measured to what is seen, and one gap to the next. */
+.verbatim { --inset: 24px; --gap: min(5.825vw, 24px); }
+.verbatim :is(.tile, .documents, .study-sheet, .study-notice) { padding: var(--inset); }
+
+/* Text that starts or ends a card gives up its line's own space, to the top of the capitals and to the baseline. */
+.verbatim :is(.tile > .label, .level h2, .next h2, .price-heading, .documents h2) { margin-top: calc(.43em - .5lh); }
+.verbatim :is(.level p, .journeys li:last-child p, .price-note:last-child) { margin-bottom: calc(.36em - .5lh); }
+.verbatim .study .study-sheet > :first-child, .verbatim .study .study-notice > div > :first-child { margin-top: calc(.43em - .5lh); }
+.verbatim .study .study-sheet > :last-child, .verbatim .study .study-notice > div > p:last-child { margin-bottom: calc(.36em - .5lh); }
+
 .verbatim body { font: 400 1rem/1.4 "Roboto", sans-serif; }
 
 .verbatim .bar-title { flex: 1; font-size: 1.125rem; font-weight: 700; text-align: center; text-wrap: balance; }
@@ -41,7 +51,7 @@
 .verbatim .store { margin-bottom: 13px; }
 .soon { width: fit-content; margin: 0 auto 24px; padding: 11px 24px; border: 1px solid var(--line); border-radius: 24px; color: var(--muted); font-size: .9375rem; font-weight: 500; line-height: 1.25; }
 
-.tile { margin-bottom: min(5.825vw, 24px); padding: 16px; background: var(--tile); border-radius: 20px; box-shadow: var(--shadow); }
+.tile { margin-bottom: var(--gap); background: var(--tile); border-radius: 20px; box-shadow: var(--shadow); }
 .tile h2, .tile h3 { font-size: 1.0625rem; line-height: 1.35; }
 .tile p { color: var(--muted); font-size: .875rem; line-height: 1.45; letter-spacing: .01em; }
 .tile b { color: var(--verdigris); font-weight: 400; }
@@ -71,7 +81,7 @@
 @keyframes fill { from { transform: scaleX(0); } }
 
 .journeys li + li { border-top: 1px solid var(--line-faint); }
-.journeys li { padding: 12px 24px; }
+.journeys li { padding: 12px 0; }
 .journeys li:last-child { padding-bottom: 0; }
 .journeys p { margin-top: 2px; }
 
@@ -98,14 +108,14 @@
 .recite label { display: block; border-radius: 10px; cursor: pointer; }
 .recite input:focus-visible + .verse { outline: 2px solid var(--azure); outline-offset: 6px; border-radius: 6px; }
 
-.verbatim .documents { max-width: min(372px, 90.3vw); margin: 0 auto 24px; padding: 16px 16px 4px; background: var(--tile); border-radius: 20px; box-shadow: var(--shadow); text-align: left; }
+.verbatim .documents { max-width: min(372px, 90.3vw); margin: 0 auto var(--gap); background: var(--tile); border-radius: 20px; box-shadow: var(--shadow); text-align: left; }
 .verbatim .documents h2 { color: var(--ink); font-size: .8125rem; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
 .verbatim .documents li:nth-child(2) { border-left: 1px solid var(--line-faint); }
 .verbatim .documents li:nth-child(n+3) { border-top: 1px solid var(--line-faint); }
 .verbatim .documents a { display: block; padding: 12px 0; color: var(--ink); font-weight: 700; text-decoration: none; transition: color .15s; }
 .verbatim .documents li a { text-align: center; }
 .verbatim .documents a:hover, .verbatim .documents [aria-current] { color: var(--azure); }
-.verbatim .foot { padding: 4px 16px 32px; color: var(--muted); font-size: .875rem; }
+.verbatim .foot { padding: 0 8px 32px; color: var(--muted); font-size: .875rem; }
 .verbatim .foot > p a { color: var(--azure); }
 
 .verbatim .document { max-width: none; margin-bottom: 24px; padding: 24px 24px 16px; background: var(--tile); border-radius: 20px; box-shadow: var(--shadow); }
