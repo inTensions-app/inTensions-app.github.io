@@ -1,21 +1,24 @@
 ---
 ---
 
-<div class="intro">
+<div class="room">
   <h1 class="logo">{% include logo/logo-dark.svg %}</h1>
-  <p class="tagline">Made for your flourishing</p>
-  <p class="statement">No ads. No AI. No nonsense. Just tools for your benefit.<br> Offline-first, privacy-first, and human-first.</p>
+  <p class="tagline">Made for flourishing</p>
 </div>
 
-<div class="cards">
+<div class="pledge">
+  <p class="statement"><span class="refused"><span>No ads.</span> <span>No AI.</span> <span>No nonsense.</span></span> <span class="offered">Just tools for your benefit.</span> <span class="how"><span>Offline-first,</span> <span>privacy-first,</span> and <span>human-first.</span></span></p>
+</div>
+
 {% for each in site.data.apps %}
 {% assign id = each[0] %}
 {% assign card = each[1] %}
-<section class="card card-{{ id }}">
-  <h2>{% include wordmark.html app=card %}</h2>
-  <p class="card-description">{{ card.description }}</p>
-  {% include cards/{{ id }}.html view="0 -25 700 250" %}
-  {% include card-actions.html id=id app=card %}
+<section class="room room-app card-{{ id }}">
+  <div class="caption">
+    <h2>{% include wordmark.html app=card %}</h2>
+    <p class="card-description">{{ card.description }}</p>
+    {% include card-actions.html id=id app=card %}
+  </div>
+  {% include cards/{{ id }}.html view="-250 -300 1200 800" %}
 </section>
 {% endfor %}
-</div>

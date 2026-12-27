@@ -1,7 +1,7 @@
 # Site settings. What the pages say about each app is in _data/apps.yml.
 title: Eudaimonia Labs
 email: hello@intensions.app
-description: Made for your flourishing.
+description: Made for flourishing.
 url: "https://eudaimonialabs.org"
 baseurl: ""
 

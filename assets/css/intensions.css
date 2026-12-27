@@ -40,21 +40,27 @@
 
 .bar-scrolled { display: none; }
 
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .bar:has(.bar-scrolled) { overflow: clip; }
+@media (prefers-reduced-motion: no-preference) {
+  .bar:has(.bar-scrolled) { overflow: clip; }
+  .intensions .bar-scrolled {
+    display: block;
+    margin: 0 auto;
+    font-size: min(1.75rem, 7.4vw);
+    translate: 0 52px;
+    transition: translate .25s var(--settle);
+  }
+  /* assets/cards.js says so where the browser cannot follow the scrolling itself. */
+  .intensions .bar.scrolled .bar-scrolled { translate: 0 0; }
+  .bar-scrolled + .bar-undo { margin-left: 0; }
+  @supports (animation-timeline: scroll()) {
     .intensions .bar-scrolled {
-      display: block;
-      margin: 0 auto;
-      font-size: min(1.75rem, 7.4vw);
       animation: arrive linear both;
       animation-timeline: scroll();
       animation-range: calc(clamp(16px, 7vh, 72px) + 40px) calc(clamp(16px, 7vh, 72px) + 88px);
     }
-    .bar-scrolled + .bar-undo { margin-left: 0; }
   }
 }
-@keyframes arrive { from { translate: 0 52px; } }
+@keyframes arrive { from { translate: 0 52px; } to { translate: 0 0; } }
 
 .lead, .item, .dialog legend, .toast { text-wrap: balance; }
 
@@ -201,21 +207,3 @@
 
 .intensions .document a { color: var(--accent); }
 .intensions .document a:hover { color: var(--ink); }
-
-/* Its card: what matters goes to the top. */
-
-.card-intensions { padding: 28px 20px 20px; border-radius: 16px; text-align: center; font-family: "Atkinson Hyperlegible Next", sans-serif; }
-.card-intensions h2 { font-size: 1.75rem; }
-.card-intensions .card-description { margin: 8px auto 0; max-width: 19rem; line-height: 1.5; color: var(--ink); }
-.card-intensions .detail { margin: auto 0; padding: 20px 0; font-weight: 700; font-size: 1.125rem; line-height: 44px; letter-spacing: .02em; }
-.card-intensions .detail p { border-radius: 8px; transition: transform .45s var(--settle), background-color .2s, color .2s; }
-.card-intensions .worry { color: var(--faded); }
-.card-intensions .matters { position: relative; color: var(--accent); background: var(--ground); }
-.card-intensions:is(:hover, :focus-within, .active) .worry { transform: translateY(100%); }
-.card-intensions:is(:hover, :focus-within, .active) .matters { transform: translateY(-100%); background: var(--selected); color: var(--ink); }
-.card-intensions .card-actions { display: flex; flex-direction: column; gap: 8px; align-items: center; }
-.card-intensions .card-actions a { padding: 11px 20px; border-radius: 24px; font-weight: 700; font-size: 1rem; line-height: 1.4; text-decoration: none; transition: background-color .12s, color .12s; }
-.card-intensions .card-store { background: var(--accent); color: var(--ground); }
-.card-intensions .card-store:hover { background: var(--ink); }
-.card-intensions:hover:not(:has(.card-store:hover)) .card-more { background: var(--selected); }
-.card-intensions .card-more:active { background: var(--primary); }
