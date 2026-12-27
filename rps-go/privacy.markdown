@@ -59,8 +59,8 @@ Protecting sign-in: our legitimate interest in a secure, working app (Article 6(
 - Supabase stores accounts, online games, synced data, and purchase records for us in the United States.
 - Resend sends our sign-in emails.
 - Cloudflare (Turnstile) receives your IP address and browser information when you sign in or start as a guest, to check that you are not a robot.
-- RevenueCat receives device information, your account ID, your purchases, and on the web your email address when you use the shop.
-- Google Play (Android) and Paddle (web) take payments under their own policies.
+- RevenueCat receives device information, your account ID, and your purchases.
+- Google Play takes payments under its own policy.
 - PostHog, our analytics provider, processes analytics on our behalf and stores it in the United States.
 - Amazon Web Services (CloudFront) passes analytics from the app to PostHog.
 - The store or website you get the app from, such as Google Play or itch.io, handles your data under its own policy.

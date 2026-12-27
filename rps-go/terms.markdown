@@ -44,13 +44,11 @@ In rated games, choose your own moves without help from a program or another per
 
 ## Purchases
 
-Purchases in the Android app are made through Google Play.
-
-For purchases on the web: Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.
+Purchases are made through Google Play.
 
 The yearly Supporter subscription renews every year, and you are charged again, until you cancel. You can cancel at any time with "Manage subscription" in the app's shop, and you keep what it includes until the end of the period you paid for. One-time purchases do not renew, and last as long as we offer what they include. If you buy the one-time Supporter purchase while subscribed, we stop the yearly subscription from renewing; where we cannot, the app tells you to cancel it yourself. Buying it does not refund the subscription.
 
-Refunds follow the policy of [Google Play](https://support.google.com/googleplay/answer/2479637) or [Paddle](https://www.paddle.com/legal/refund-policy), whichever you bought through, and your rights under the law.
+Refunds follow [Google Play's refund policy](https://support.google.com/googleplay/answer/2479637) and your rights under the law.
 
 ## Other services and links
 
