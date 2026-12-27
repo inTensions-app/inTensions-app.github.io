@@ -73,6 +73,12 @@ a { color: inherit; }
 .foot a { display: inline-block; padding: 6px 4px; }
 .foot p { margin-top: 4px; }
 
+/* The badges of the stores, from _includes/store-badge.html. */
+
+.stores { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+.stores a { display: block; padding: 0; border: 0; border-radius: 8px; line-height: 0; }
+.stores img { max-width: 100%; height: auto; }
+
 /* A legal document. */
 
 .document { width: 100%; max-width: 44rem; margin: 0 auto; padding: 24px 20px 0; line-height: 1.6; }
