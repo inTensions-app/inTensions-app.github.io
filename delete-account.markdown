@@ -23,5 +23,5 @@ Your account, with your email address, player name, ratings, synced data, and pu
 - Our email provider's record of sign-in emails sent to you, for 30 days.
 - Records of your payments held by Google Play, under its policy.
 - Analytics events, which are not linked to your account, for 1 year.
-- Your emails to us, as long as needed to answer them.
+- Your emails and reports, only as long as necessary to respond and address any issues.
 - Data on your device.
