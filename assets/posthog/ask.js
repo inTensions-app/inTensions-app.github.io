@@ -14,15 +14,28 @@
     }
   }
 
+  let loading = false;
+
   function start() {
-    if (window.posthog) {
-      if (posthog.has_opted_out_capturing()) posthog.opt_in_capturing();
-      return;
-    }
+    if (window.posthog) return run();
+    if (loading) return;
+    loading = true;
     const script = document.createElement("script");
     script.src = "/assets/posthog/posthog.js" + version;
-    script.onerror = () => console.error("Usage statistics could not load.");
+    script.onerror = () => {
+      console.error("Usage statistics could not load.");
+      script.remove();
+      loading = false;
+    };
+    // The answer can change while the script downloads.
     script.onload = () => {
+      if (localStorage.statistics === "yes") run();
+    };
+    document.head.append(script);
+  }
+
+  function run() {
+    if (!posthog.__loaded) {
       posthog.init(key, {
         api_host: host,
         ui_host: "https://us.posthog.com",
@@ -54,10 +67,13 @@
           return event;
         },
       });
-      // posthog-js keeps an earlier no.
-      if (posthog.has_opted_out_capturing()) posthog.opt_in_capturing();
-    };
-    document.head.append(script);
+    }
+    // posthog-js keeps an earlier no.
+    if (posthog.has_opted_out_capturing()) posthog.opt_in_capturing();
+  }
+
+  function stop() {
+    if (window.posthog?.__loaded) posthog.opt_out_capturing();
   }
 
   card.addEventListener("click", (event) => {
@@ -65,7 +81,11 @@
     if (!choice) return;
     localStorage.statistics = choice;
     if (choice === "yes") start();
-    else window.posthog?.opt_out_capturing();
+    else stop();
+  });
+  // An answer given in another tab holds in this one too.
+  addEventListener("storage", (event) => {
+    if (event.key === "statistics" && event.newValue === "no") stop();
   });
   if (localStorage.statistics === "yes") start();
   else if (localStorage.statistics !== "no") card.showPopover();
