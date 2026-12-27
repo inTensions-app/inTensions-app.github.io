@@ -46,6 +46,10 @@
 .room-app { view-transition-class: app; position: relative; overflow: hidden; background: var(--ground); color: var(--ink); cursor: pointer; }
 .room-app:has(.card-more:focus-visible) { outline: 3px solid; outline-offset: -6px; }
 .room-app > .caption { grid-row: 2; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 1.2fr) auto; gap: 12px clamp(24px, 4vw, 64px); align-items: end; }
+/* The link covers the room: its row lies over whatever the drawing positions or moves, the badge over the link. */
+.room-app > .caption { z-index: 1; }
+.room-app .card-actions .stores { z-index: auto; }
+.room-app .card-actions .stores a { position: relative; z-index: 2; }
 /* A long name: its first word is as large as the other names. */
 .room-app h2 { font-size: var(--name); line-height: 1; white-space: nowrap; }
 .room-app .card-description { max-width: 30rem; font-size: 1.0625rem; line-height: 1.45; }
