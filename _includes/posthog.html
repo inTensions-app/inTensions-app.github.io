@@ -1,0 +1,30 @@
+{%- comment -%}
+  The feedback survey and the question about usage statistics, both sent to PostHog. _config.yml says when
+  they are here. Without a script neither shows, and the feedback button writes an email.
+{%- endcomment -%}
+<aside class="consent" id="consent" popover="manual" aria-labelledby="consent-title">
+  <h2 id="consent-title">Help improve this site</h2>
+  <p>May this site send anonymous usage statistics? They show us what to fix and improve. We never share or sell your data. We never show ads.</p>
+  <p>The site works the same either way, and you can change this under &ldquo;Usage statistics&rdquo; at the foot of any page.</p>
+  <p>Read our Privacy Policy <a href="{{ site.posthog.privacy }}">here</a>.</p>
+  <div class="choices">
+    <button type="button" popovertarget="consent" popovertargetaction="hide" value="no">Decline</button>
+    <button type="button" popovertarget="consent" popovertargetaction="hide" value="yes">Accept</button>
+  </div>
+</aside>
+{%- if site.posthog.survey != "" and site.posthog.question != "" %}
+<dialog class="survey" id="survey" aria-labelledby="survey-title" data-key="{{ site.posthog.key }}" data-host="{{ site.posthog.host }}" data-survey="{{ site.posthog.survey }}" data-question="{{ site.posthog.question }}">
+  <form method="dialog">
+    <button class="close" aria-label="Close">&times;</button>
+  </form>
+  <form class="answer">
+    <h2 id="survey-title">Thank you for feedback! What would you like us to know?</h2>
+    <p id="survey-hint">Optionally include your email if you would like a response!</p>
+    <textarea name="answer" rows="5" required aria-labelledby="survey-title" aria-describedby="survey-hint"></textarea>
+    <button>Send</button>
+    <p role="status"></p>
+    <p><a href="{{ site.posthog.privacy }}">Privacy Policy</a></p>
+  </form>
+</dialog>
+{%- endif %}
+<script src="/assets/posthog/ask.js?{{ include.version }}" data-key="{{ site.posthog.key }}" data-host="{{ site.posthog.host }}" defer></script>
