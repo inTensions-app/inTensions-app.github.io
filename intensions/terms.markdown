@@ -58,7 +58,7 @@ The app is a to-do list. Nothing in it is medical, legal, or other professional 
 
 ## Other services and links
 
-The app uses outside services, such as PostHog for analytics and surveys, Supabase for accounts and sync, and RevenueCat for purchases, and can open websites in your browser. Their own terms and policies govern your use of them, and we are not responsible for them.
+The app uses outside services, such as Google Play for purchases, and can open websites in your browser. Their own terms and policies govern your use of them, and we are not responsible for them.
 
 ## No warranty
 

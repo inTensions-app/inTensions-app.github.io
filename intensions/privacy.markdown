@@ -25,7 +25,7 @@ You need an account only to sync or buy. If you have an account, we collect:
 - Your email address
 - A random account ID
 - What you sync: your items with their history, and your settings
-- What you bought in the app, but not your payment details
+- What you bought in the app
 - Your IP address and device type
 
 We use this only to run, protect, fix, and improve the app, and we do not sell it.
@@ -84,7 +84,7 @@ Data leaves the app only over encrypted connections (HTTPS). No system is perfec
 
 ## Deleting your account
 
-In inTensions, open the menu, then "Account and sync", then "Account", then "Delete account". This deletes your account in every Eudaimonia Labs app, with your email address, synced data, and purchase records. Without the app, see [Delete your account](/delete-account/). Our backups keep deleted data until newer ones replace them. Data on your device stays there.
+In inTensions, open the menu, then "Account and sync", then "Account", then "Delete account". This deletes your account in every Eudaimonia Labs app. See [Delete your account](/delete-account/) for what is deleted and how to do it without the app.
 
 ## Children
 

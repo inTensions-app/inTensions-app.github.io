@@ -26,7 +26,7 @@ You need an account only to sync, buy, or play online. A guest account, for play
 - A random account ID and a made-up player name
 - Your online games and ratings
 - The settings and games you sync
-- What you bought in the app, but not your payment details
+- What you bought in the app
 - Your IP address and device or browser type
 
 Other players can see your player name, your ratings, whether you are a supporter, and the games you play with them. In a game, your opponent also learns which paid board look you play with.
@@ -75,11 +75,7 @@ Account data is kept until the account is deleted. Analytics events are deleted 
 
 ## Deleting your account
 
-In RPS-Go, open Settings, then Account, then "Delete account". Without the app, see [Delete your account](/delete-account/).
-
-This deletes your account in every Eudaimonia Labs app, with your email address, player name, ratings, purchase records, and synced data. When you delete it in the app, a Google Play subscription is canceled for you, and you are told if you must cancel one elsewhere.
-
-Online games stay, no longer linked to you. Copies of games that other players saved may still show your player name. Our backups keep deleted data until newer ones replace them. Data on your device stays there.
+In RPS-Go, open Settings, then Account, then "Delete account". This deletes your account in every Eudaimonia Labs app. See [Delete your account](/delete-account/) for what is deleted and how to do it without the app.
 
 ## Your rights
 
