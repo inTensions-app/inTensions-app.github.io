@@ -50,10 +50,8 @@
   {%- if posthog %}
   <link rel="stylesheet" href="/assets/css/feedback.css?{{ version }}">
   {%- endif %}
-  {%- if page.preview %}
-  <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="/assets/css/preview.css?{{ version }}">
-  <link rel="stylesheet" href="/assets/css/{{ page.preview }}.css?{{ version }}">
+  {%- if page.url == "/" %}
+  <link rel="stylesheet" href="/assets/css/home.css?{{ version }}">
   {%- endif %}
   <script type="module">if (!matchMedia("(prefers-reduced-motion: reduce)").matches) import("/assets/logo-motion.js?{{ version }}");</script>
   {%- if page.url == "/" %}

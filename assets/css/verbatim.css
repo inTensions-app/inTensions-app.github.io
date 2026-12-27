@@ -107,17 +107,3 @@
 
 .verbatim .document { max-width: none; margin-bottom: 24px; padding: 24px 24px 16px; background: var(--tile); border-radius: 20px; box-shadow: var(--shadow); }
 .verbatim .document a { color: var(--azure); }
-
-/* Its card. */
-
-.card-verbatim { padding: 28px 24px 20px; background: var(--tile); border-radius: 20px; font-family: "Roboto", sans-serif; }
-.card-verbatim h2 { font-size: 1.75rem; text-align: center; }
-.card-verbatim .card-description { margin-top: 8px; color: var(--muted); font-size: .9375rem; line-height: 1.5; text-align: center; }
-.card-verbatim .detail { margin: auto 0; padding: 20px 0; }
-.card-verbatim .verse { text-align: center; }
-.card-verbatim .card-actions { display: flex; flex-direction: column; gap: 8px; align-items: center; }
-.card-verbatim .card-actions > * { padding: 11px 20px; border: 1px solid transparent; border-radius: 24px; font-size: .9375rem; font-weight: 500; line-height: 1.35; text-decoration: none; }
-.card-verbatim .card-soon { border-color: var(--line); color: var(--muted); }
-.card-verbatim .card-more { color: var(--azure); transition: background-color .15s; }
-.card-verbatim:hover .card-more { background: color-mix(in srgb, var(--azure) 12%, transparent); }
-.card-verbatim:active .card-more { background: color-mix(in srgb, var(--azure) 22%, transparent); }

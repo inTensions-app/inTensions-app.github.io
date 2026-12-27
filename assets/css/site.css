@@ -116,49 +116,14 @@ a { color: inherit; }
 .company .foot a:hover { color: var(--gold); }
 
 .intro { padding: clamp(40px, 9vh, 88px) 20px 0; text-align: center; }
-.logo { line-height: 0; }
-/* The letters move up to 18% of the logo's width past each of its sides. */
-.logo svg { width: min(68%, 460px); height: auto; }
-.logo svg:focus { outline: none; }
-.logo svg:focus-visible { outline: 1px solid; outline-offset: 12px; }
-.tagline { margin-top: 28px; color: var(--gold); font-size: 1.375rem; font-style: italic; line-height: 1.3; }
-.statement { margin-top: 12px; color: var(--quiet); }
-@media (max-width: 480px) { .statement br { display: none; } }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  max-width: 1112px;
-  margin: 56px auto 0;
-  padding: 0 24px;
-}
-
-@media (max-width: 940px) {
-  .cards { grid-template-columns: minmax(0, 1fr); max-width: 448px; gap: 20px; padding: 0 20px; margin-top: 44px; }
-}
-
-/* A card. All of it leads to the app's page, except the button of the store. */
-
-.card { view-transition-class: app; }
-.app-page { view-transition-class: app opening; }
-.card { position: relative; display: flex; flex-direction: column; color: var(--ink); background: var(--ground); overflow: hidden; cursor: pointer; }
-.card h2 { line-height: 1.2; }
-.card-actions { margin-top: auto; }
-.card-store { position: relative; z-index: 1; }
-.card-soon { z-index: auto; }
-.card-actions .stores.stores a { padding: 0; }
-.card-more::after { content: ""; position: absolute; inset: 0; }
-.card-more:focus-visible { outline: none; }
-.card:has(.card-more:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; }
-
-/* From one page to the next: a card opens into its app. */
+/* From one page to the next: an app's room opens into its page. */
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 
   ::view-transition-group(*) { animation-duration: .4s; animation-timing-function: var(--settle); }
-  /* Text keeps its size while the card grows around it; the card's words go before the page's come. */
+  /* Text keeps its size while the room changes around it; the room's words go before the page's come. */
   ::view-transition-old(.app), ::view-transition-new(.app) { width: 100%; height: 100%; object-fit: none; object-position: top; }
   ::view-transition-old(.app) { animation-duration: .1s; }
   ::view-transition-new(.app) { animation-delay: .08s; animation-duration: .24s; animation-fill-mode: both; }

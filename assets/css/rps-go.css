@@ -131,21 +131,6 @@ a.band:focus-visible { outline: 4px solid var(--on-board); outline-offset: -4px;
 .rps-go .document h2 { font-size: 1.25rem; }
 .rps-go .document a { color: var(--accent); font-weight: 900; }
 
-/* Its card: a rock takes the scissors. */
-
-.card-rps-go { background: var(--poster); color: var(--on-poster); font-family: "Archivo", sans-serif; font-weight: 500; }
-.card-rps-go h2 { padding: 28px 20px 0; font-size: 1.75rem; font-weight: 900; }
-.card-rps-go .card-description { padding: 8px 20px 20px; line-height: 1.5; }
-.card-rps-go .detail { flex: 1; display: flex; min-height: 116px; }
-.card-rps-go .board { height: auto; }
-.card-rps-go:is(:hover, :focus-within, .active) .mover { transform: translateX(100px); }
-.card-rps-go:is(:hover, :focus-within, .active) .last { opacity: 1; }
-.card-rps-go .card-actions > * { display: flex; align-items: center; min-height: 52px; padding: 4px 12px 4px 20px; border-top: 3px solid var(--poster); font-size: 1.25rem; font-weight: 900; line-height: 1.15; text-decoration: none; transition: padding .12s linear; }
-.card-rps-go .card-soon { background: var(--strong); color: var(--on-strong); }
-.card-rps-go .card-more { background: var(--board); color: var(--on-board); }
-.card-rps-go:hover .card-more { padding-left: 28px; }
-.card-rps-go:active .card-more { padding-left: 36px; }
-
 /* "Learn to play" glides down to the lessons. */
 @media (prefers-reduced-motion: no-preference) {
   .rps-go { scroll-behavior: smooth; }

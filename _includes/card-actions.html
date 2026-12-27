@@ -1,4 +1,4 @@
 <div class="card-actions">
-    {% if include.app.store %}{% include store-badge.html app=include.app %}{% else %}<span class="card-store card-soon">Coming Soon</span>{% endif %}
+    {% if include.app.store %}{% include store-badge.html app=include.app %}{% else %}<span class="card-soon">Coming Soon</span>{% endif %}
     <a class="card-more" href="/{{ include.id }}/">Learn more<span class="visually-hidden"> about {{ include.app.name }}</span></a>
   </div>
