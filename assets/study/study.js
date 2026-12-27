@@ -1,17 +1,10 @@
-// A study session of one new verse, as Verbatim's study screen runs it: three Goods with the text in view,
-// then its learning steps from memory. Nothing is stored.
+// A study session of one new verse, as Verbatim's study screen runs it, the text in view. Unlike the app,
+// it ends at the third Good: with one verse there is no later step from memory. Nothing is stored.
 import { compare, gradeForErrors, isError, isWrongText, stoppedTooSoon, transcript, words } from './recite.js';
 import { createEar } from './hear.js';
 
-const REFERENCE = 'Colossians 3:16';
-const NUMBER = '16';
-// King James Version, as the app has it. The verse after is for words recited past the end.
-const VERSE = 'Let the word of Christ dwell in you richly in all wisdom; teaching and admonishing one another in psalms and hymns and spiritual songs, singing with grace in your hearts to the Lord.';
-const NEXT = { number: '17', text: 'And what soever ye do in word or deed, do all in the name of the Lord Jesus, giving thanks to God and the Father by him.' };
 // The download's size, as worker.js counts it.
 const MODEL_MB = 85;
-// The app's learning steps are one minute and ten: a second Good graduates.
-const STEPS = 2;
 const GRADES = ['Again', 'Hard', 'Good', 'Easy'];
 const PERSISTS = ' If the problem persists, please use the feedback button to alert the developers of the issue.';
 
@@ -54,7 +47,8 @@ const line = (number, content, className = '') =>
 export function open(button) {
   if (button.closest('.studying')) return;
   const card = button.closest('section');
-  const session = createSession(() => {
+  // The verse, and the one after it, as _data/study.yml has them.
+  const session = createSession(button.dataset, () => {
     session.end();
     card.classList.remove('studying');
     button.focus();
@@ -64,13 +58,10 @@ export function open(button) {
   session.begin();
 }
 
-function createSession(close) {
+function createSession({ reference, number, text: verse, nextNumber, nextText }, close) {
   const s = {
     phase: 'showing', // showing, recording, result, summary
-    type: 'new', // new, relearn, step
-    count: 0,
-    step: 0,
-    first: null,
+    count: 0, // recitations graded Good or Easy
     useMic: true,
     model: 'ask', // ask (for the microphone), loading, ready
     progress: 0,
@@ -78,7 +69,6 @@ function createSession(close) {
     paused: false,
     keepGoing: false,
     askedToKeepGoing: false,
-    startedOver: false,
     before: '', // heard in the takes before this one
     heard: '',
     segments: [],
@@ -111,7 +101,7 @@ function createSession(close) {
     },
   });
 
-  const title = h('h3', { class: 'study-title' }, REFERENCE);
+  const title = h('h3', { class: 'study-title' }, reference);
   const pill = h('button', { type: 'button', class: 'study-mic', onclick: toggleMic });
   const top = h('div', { class: 'study-top' },
     h('button', { type: 'button', class: 'study-close', 'aria-label': 'Close', title: 'Close', onclick: () => close() }, icon('close')),
@@ -249,7 +239,7 @@ function createSession(close) {
         }, 6000);
         return draw(true);
       }
-      s.segments = compare(VERSE, NEXT.text, s.heard);
+      s.segments = compare(verse, nextText, s.heard);
       // Asked once: a second stop is scored as it stands.
       if (!s.askedToKeepGoing && stoppedTooSoon(s.segments)) {
         s.askedToKeepGoing = s.keepGoing = s.paused = true;
@@ -263,50 +253,18 @@ function createSession(close) {
     }
   }
 
-  function startOver() {
-    ear.discard();
-    forgetTake();
-    Object.assign(s, { startedOver: true, askedToKeepGoing: false });
-    listen();
-    draw(true);
-  }
-
   function suggested() {
     if (!s.useMic || !s.segments.length) return 0;
     const errors = s.segments.filter((segment, i) => isError(segment) && !s.forgiven.has(i)).length;
-    const grade = gradeForErrors(errors);
-    return s.startedOver ? Math.min(grade, 2) : grade;
+    return gradeForErrors(errors);
   }
 
-  // A learning step, the verse from memory: Again relearns it, Hard repeats the step.
-  function gradeStep(rating) {
-    if (rating === 1) Object.assign(s, { type: 'relearn', step: 0, count: 0 });
-    else if (rating === 3) s.step++;
-    s.phase = rating === 4 || s.step === STEPS ? 'summary' : 'showing';
-  }
-
-  // A new or missed verse, its text in view: three Goods, or Easy. Again and Hard neither count nor reset.
-  function gradeGate(rating) {
-    if (rating >= 3) s.count++;
-    const first = s.type === 'new' && s.first === null;
-    if (first) s.first = rating;
-    s.phase = 'showing';
-    if (first && rating === 4) s.phase = 'summary';
-    else if (rating === 4 || s.count === 3) {
-      const relearned = s.type === 'relearn' && s.count === 3;
-      // The first answer sets the step: Good stands one step on.
-      s.step = s.type === 'new' && s.first === 3 ? 1 : 0;
-      s.type = 'step';
-      // A relearned verse's third recitation is its learning step too.
-      if (relearned) gradeStep(rating);
-    }
-  }
-
+  // Three Goods, or Easy, and the verse is learned. Again and Hard neither count nor reset.
   function grade(rating) {
-    if (s.type === 'step') gradeStep(rating);
-    else gradeGate(rating);
+    if (rating >= 3) s.count++;
+    s.phase = rating === 4 || s.count === 3 ? 'summary' : 'showing';
     forgetTake();
-    Object.assign(s, { segments: [], forgiven: new Set(), startedOver: false });
+    Object.assign(s, { segments: [], forgiven: new Set() });
     draw(true);
   }
 
@@ -335,14 +293,14 @@ function createSession(close) {
     if (isWrongText(s.segments)) {
       const said = segments.filter((segment) => ['match', 'extra', 'substitution'].includes(segment.type));
       parts.push(
-        h('p', { class: 'study-cue' }, `That was not verse ${NUMBER}.`),
+        h('p', { class: 'study-cue' }, `That was not verse ${number}.`),
         h('p', { class: 'study-verse study-other' }, transcript(said)),
-        line(NUMBER, VERSE));
+        line(number, verse));
     } else {
       const content = [];
       const add = (node) => content.push(node, ' ');
       if (own.every((segment) => segment.type === 'missing')) {
-        content.push(mark(own.map((segment) => segment.i), `Not heard: verse ${NUMBER}`, '', VERSE, 'study-whole'));
+        content.push(mark(own.map((segment) => segment.i), `Not heard: verse ${number}`, '', verse, 'study-whole'));
       } else {
         for (let k = 0; k < own.length;) {
           const { type, text } = own[k];
@@ -371,22 +329,22 @@ function createSession(close) {
           }
         }
       }
-      parts.push(line(NUMBER, content));
+      parts.push(line(number, content));
     }
-    if (carried.length) parts.push(line(NEXT.number, carried.map((segment) => segment.text).join(' '), 'study-muted'));
+    if (carried.length) parts.push(line(nextNumber, carried.map((segment) => segment.text).join(' '), 'study-muted'));
     return parts;
   }
 
   // The verse as it is being heard. Words not said yet are not mistakes, and are not shown.
   function hearing() {
-    const segments = s.heard ? compare(VERSE, NEXT.text, s.heard) : [];
+    const segments = s.heard ? compare(verse, nextText, s.heard) : [];
     const past = segments.filter((segment) => segment.type === 'carried');
-    const parts = [line(NUMBER, transcript(segments) || '...', 'study-heard')];
-    if (past.length) parts.push(line(NEXT.number, past.map((segment) => segment.text).join(' '), 'study-muted'));
+    const parts = [line(number, transcript(segments) || '...', 'study-heard')];
+    if (past.length) parts.push(line(nextNumber, past.map((segment) => segment.text).join(' '), 'study-muted'));
     // Too far: halfway through the verse after the one asked.
-    const reached = past.length ? words(NEXT.text).lastIndexOf(past.at(-1).text) + 1 : 0;
+    const reached = past.length ? words(nextText).lastIndexOf(past.at(-1).text) + 1 : 0;
     const cue = s.keepGoing ? 'Keep going: finish the verse.'
-      : reached * 2 >= words(NEXT.text).length ? `Stop here: verse ${NUMBER} was the last one!` : null;
+      : reached * 2 >= words(nextText).length ? `Stop here: verse ${number} was the last one!` : null;
     if (cue) {
       parts.push(h('p', { class: 'study-cue' }, cue));
       say(cue);
@@ -408,13 +366,12 @@ function createSession(close) {
     let centered = false;
     let parts;
     if (s.phase === 'summary') [centered, parts] = [true, summary()];
-    else if (s.phase === 'result') parts = s.segments.length ? result() : [line(NUMBER, VERSE)];
+    else if (s.phase === 'result') parts = s.segments.length ? result() : [line(number, verse)];
     else if (s.phase === 'recording' && listening()) parts = hearing();
     else if (s.phase === 'recording') {
       centered = true;
-      parts = [h('p', { class: 'study-heading' }, `Reciting ${REFERENCE}...`), h('p', { class: 'study-muted' }, 'Tap the stop button when finished')];
-    } else if (s.type === 'step') [centered, parts] = [true, [h('p', { class: 'study-heading' }, `Recite ${REFERENCE}`)]];
-    else parts = [line(NUMBER, VERSE)];
+      parts = [h('p', { class: 'study-heading' }, `Reciting ${reference}...`), h('p', { class: 'study-muted' }, 'Tap the stop button when finished')];
+    } else parts = [line(number, verse)];
     sheet.classList.toggle('study-centered', centered);
     sheet.replaceChildren(...parts);
   }
@@ -482,26 +439,23 @@ function createSession(close) {
     const waiting = s.useMic && s.model !== 'ready';
     const state = !s.useMic ? 'Reciting...' : s.paused ? 'Paused' : 'Listening...';
     // The queue of this one verse: new, learning and due.
-    const isNew = s.type === 'new';
-    const counts = h('p', { class: 'study-queue' }, ...[[Number(isNew), 'new'], [Number(!isNew), 'learning'], [0, 'due']]
+    const counts = h('p', { class: 'study-queue' }, ...[[1, 'new'], [0, 'learning'], [0, 'due']]
       .map(([count, name]) => h('span', { class: `study-${name}${count ? ' current' : ''}` }, String(count), h('span', { class: 'visually-hidden' }, ` ${name}`))));
-    const gate = s.type !== 'step' && h('div', { class: 'study-gate', role: 'img', 'aria-label': `Learning: ${s.count} of 3` },
+    const gate = h('div', { class: 'study-gate', role: 'img', 'aria-label': `Learning: ${s.count} of 3` },
       h('span', {}, 'Learning'),
       h('span', {}, ...[0, 1, 2].map((i) => (i < s.count ? icon('done', 'study-passed') : icon('todo')))));
     const second = paused
       ? h('button', { type: 'button', class: 'study-round study-stop', 'aria-label': 'Stop', title: 'Stop', onclick: stop }, icon('stop'))
       : help && h('button', { type: 'button', class: 'study-round', 'aria-label': 'Pause', title: 'Pause', onclick: pause }, icon('pause'));
 
-    controls.replaceChildren(...[
-      help && h('button', { type: 'button', class: `study-outline${s.heard ? '' : ' study-held'}`, onclick: startOver }, 'Start over'),
+    controls.replaceChildren(
       h('div', { class: 'study-row' },
         counts,
         h('div', { class: 'study-recite' },
           h('button', { type: 'button', class: `study-pill study-primary${stops ? ' study-stop' : ''}`, disabled: waiting, onclick: act },
             icon(stops ? 'stop' : s.useMic ? 'mic' : 'play'), label),
           recording && h('p', {}, state)),
-        h('div', { class: 'study-side' }, second || gate)),
-    ].filter(Boolean));
+        h('div', { class: 'study-side' }, second || gate)));
     if (recording) say(state);
   }
 

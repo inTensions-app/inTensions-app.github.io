@@ -43,9 +43,9 @@ permalink: /verbatim/
   <h2 class="label">Today's queue</h2>
   <label>
     <input class="visually-hidden" type="checkbox" aria-label="Recite">
-    <span class="verse">{% include verse.html number="16" text="Let the word of Christ dwell in you richly in all wisdom; teaching and admonishing one another in psalms and hymns and spiritual songs, singing with grace in your hearts to the Lord." %}</span>
+    <span class="verse">{% include verse.html number=site.data.study.number text=site.data.study.text %}</span>
   </label>
-  <p class="caption">Colossians 3:16 &middot; <b>Due today</b></p>
+  <p class="caption">{{ site.data.study.reference }} &middot; <b>Due today</b></p>
   {% include study.html %}
 </section>
 

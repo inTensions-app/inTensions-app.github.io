@@ -1,3 +1,3 @@
 {%- comment -%} Opens a study session of the verse on this card. Nothing of it runs before the press, and without scripts there is no button. {%- endcomment -%}
 <link rel="stylesheet" href="/assets/study/study.css?{{ site.time | date: '%s' }}">
-<button type="button" class="study-now" onclick="import('/assets/study/study.js?{{ site.time | date: '%s' }}').then((m) => m.open(this), () => this.remove())">Study now</button>
+<button type="button" class="study-now"{% for part in site.data.study %} data-{{ part[0] | replace: "_", "-" }}="{{ part[1] | escape }}"{% endfor %} onclick="import('/assets/study/study.js?{{ site.time | date: '%s' }}').then((m) => m.open(this), () => this.remove())">Study now</button>

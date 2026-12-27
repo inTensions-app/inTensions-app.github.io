@@ -63,9 +63,6 @@
 .study-pill .icon { width: 26px; height: 26px; }
 .study-recite { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .study-round { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; }
-.study-outline { align-self: flex-start; min-height: 44px; padding: 0 24px; border: 1px solid var(--line); border-radius: 22px; background: none; color: var(--azure); font-size: .875rem; font-weight: 500; }
-/* It holds its place before it shows, so that nothing moves when it does. */
-.study-held { visibility: hidden; }
 .study .study-queue { justify-self: start; display: flex; gap: 2ch; padding: 8px 12px; border-radius: 8px; background: var(--empty); font: .875rem/1.4 monospace; }
 .study-queue .study-new { color: var(--azure); }
 .study-queue .study-learning { color: var(--rubric); }
