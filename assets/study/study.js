@@ -147,11 +147,13 @@ function createSession(close) {
     draw();
     try {
       // The browser's question first: nothing is downloaded for a microphone that will not be given.
-      await ear.open();
+      await ear.ask();
       if (s.over || s.model !== 'loading') return;
       await ear.load();
       if (s.over) return;
       s.model = 'ready';
+      // A recitation begun without the microphone is heard from here on.
+      if (s.phase === 'recording') listen();
     } catch (error) {
       // A load that failed has been told by onFailed, and one given up has nothing to tell.
       if (s.over || s.model !== 'loading') return;
@@ -516,15 +518,25 @@ function createSession(close) {
     }
   }
 
+  // A page out of sight does not listen: the recitation pauses, and waits to be resumed.
+  const away = () => {
+    if (s.phase === 'recording' && listening() && !s.paused) pause();
+  };
+  const hidden = () => document.hidden && away();
+
   return {
     element,
     begin() {
+      document.addEventListener('visibilitychange', hidden);
+      addEventListener('pagehide', away);
       draw();
       notice.querySelector('button')?.focus({ preventScroll: true });
       element.scrollIntoView({ block: 'nearest' });
     },
     end() {
       s.over = true;
+      document.removeEventListener('visibilitychange', hidden);
+      removeEventListener('pagehide', away);
       clearTimeout(errorTimer);
       ear.close();
       element.remove();

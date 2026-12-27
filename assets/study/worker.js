@@ -109,8 +109,9 @@ const handlers = {
       postMessage({ type: 'silent', id });
     }
   },
+  // Every end is answered, so that nothing waits for one that never comes.
   end({ id }) {
-    if (take?.id !== id) return;
+    if (take?.id !== id) return postMessage({ type: 'ended', id, text: '' });
     // The model hears a word once some sound has followed it.
     take.stream.acceptWaveform(take.rate, new Float32Array(Math.round(take.rate / 2)));
     take.stream.inputFinished();
