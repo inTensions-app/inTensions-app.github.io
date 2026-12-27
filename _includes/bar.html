@@ -9,5 +9,8 @@
   {%- if app and page.title %}
   <a class="bar-title" href="/{{ page.app }}/">{% include wordmark.html app=app %}</a>
   {%- endif %}
+  {%- if page.bar %}
+  {% include {{ page.bar }} %}
+  {%- endif %}
   <a class="bar-feedback" href="mailto:{{ app.feedback | default: site.email }}" aria-label="Give feedback" title="Give feedback">{% include icons/feedback.svg %}</a>
 </header>
