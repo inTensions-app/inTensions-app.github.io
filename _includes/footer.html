@@ -11,7 +11,7 @@
     </ul>
   </nav>
   {%- endif %}
-  <p class="money"><a href="/pricing/"{% if page.url == "/pricing/" %} aria-current="page"{% endif %}>Prices</a> <a href="/refunds/"{% if page.url == "/refunds/" %} aria-current="page"{% endif %}>Refund Policy</a></p>
+  <p><a href="/refunds/"{% if page.url == "/refunds/" %} aria-current="page"{% endif %}>Refund Policy</a></p>
   <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
   {%- if include.posthog %}
   <button class="statistics" type="button" popovertarget="consent">Usage statistics</button>
