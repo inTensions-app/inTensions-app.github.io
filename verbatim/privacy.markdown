@@ -22,8 +22,8 @@ You need an account only to sync or buy. If you have an account, we collect:
 
 - Your email address
 - A random account ID
-- What you sync: your study history, your journeys and groups with the names you give them, your settings, and the names of versions you add. Text you paste into the app is not sent.
-- What you bought in the app, but not your payment details
+- What you sync: your study history, journeys, groups, settings, and the names of versions you add
+- What you bought in the app
 - Your IP address and device type
 
 We collect the following only if you opt in to analytics when the app asks (you can change this at any time in the menu, under Privacy):
@@ -70,7 +70,7 @@ Account data is kept until the account is deleted. Analytics events are deleted 
 
 ## Deleting your account
 
-In Verbatim, open Settings, tap your email address, then "Manage account", then "Delete account". This deletes your account in every Eudaimonia Labs app, with your email address, synced data, and purchase records. Without the app, see [Delete your account](/delete-account/). Our backups keep deleted data until newer ones replace them. Data on your device stays there.
+In Verbatim, open Settings, tap your email address, then "Manage account", then "Delete account". This deletes your account in every Eudaimonia Labs app. See [Delete your account](/delete-account/) for what is deleted and how to do it without the app.
 
 ## Your rights
 
