@@ -104,15 +104,17 @@ a { color: inherit; }
 /* Eudaimonia Labs. */
 
 .company {
-  --ground: #042A2B;
-  --ink: #F5F0E8;
+  --ground: light-dark(#FBF8F2, #042A2B);
+  --ink: light-dark(#042A2B, #F5F0E8);
+  --quiet: light-dark(#587071, #A3B1AE);
+  --gold: light-dark(#7A5C0B, #D4AF37);
 }
 
 .company body { font: 400 1rem/1.6 "Atkinson Hyperlegible Next", sans-serif; }
 .company .bar { padding: 4px 12px; }
-.company .foot { color: #B9BFB9; font-size: .9375rem; }
+.company .foot { color: var(--quiet); font-size: .9375rem; }
 .company .foot a { color: var(--ink); text-decoration: none; }
-.company .foot a:hover { color: #D4AF37; }
+.company .foot a:hover { color: var(--gold); }
 
 .intro { padding: clamp(40px, 9vh, 88px) 20px 0; text-align: center; }
 .logo { line-height: 0; }
@@ -120,8 +122,8 @@ a { color: inherit; }
 .logo svg { width: min(68%, 460px); height: auto; }
 .logo svg:focus { outline: none; }
 .logo svg:focus-visible { outline: 1px solid; outline-offset: 12px; }
-.tagline { margin-top: 28px; color: #D4AF37; font-size: 1.375rem; font-style: italic; line-height: 1.3; }
-.statement { margin-top: 12px; color: #C6CBC5; }
+.tagline { margin-top: 28px; color: var(--gold); font-size: 1.375rem; font-style: italic; line-height: 1.3; }
+.statement { margin-top: 12px; color: var(--quiet); }
 @media (max-width: 480px) { .statement br { display: none; } }
 
 .cards {
@@ -149,7 +151,7 @@ a { color: inherit; }
 .card-actions .stores.stores a { padding: 0; }
 .card-more::after { content: ""; position: absolute; inset: 0; }
 .card-more:focus-visible { outline: none; }
-.card:has(.card-more:focus-visible) { outline: 2px solid #F5F0E8; outline-offset: 4px; }
+.card:has(.card-more:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; }
 
 /* From one page to the next: a card opens into its app. */
 
