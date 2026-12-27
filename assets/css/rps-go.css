@@ -75,6 +75,10 @@
 a.band:hover { padding-left: 28px; }
 a.band:active { padding-left: 36px; }
 a.band:focus-visible { outline: 4px solid var(--on-board); outline-offset: -4px; }
+.band-pair { display: flex; }
+.band-pair .band { flex: 1 1 0; min-width: 0; justify-content: center; padding: 4px 8px; font-size: 1.125rem; text-align: center; }
+.band-pair .band + .band { border-left: 3px solid var(--poster); }
+
 .band-strong { background: var(--strong); color: var(--on-strong); }
 
 /* The start screen: the marks over the bands, or beside them on a wide screen. */
@@ -89,8 +93,10 @@ a.band:focus-visible { outline: 4px solid var(--on-board); outline-offset: -4px;
   .title-screen { flex-direction: row; }
   .poster, .bands { flex: 1 1 50%; }
   .bands { display: flex; flex-direction: column; }
-  .bands .band { flex: 1; font-size: clamp(1.375rem, 3vw, 2.75rem); }
-  .bands .band:first-child { border-top: 0; }
+  .bands > * { flex: 1; }
+  .bands > .band { font-size: clamp(1.375rem, 3vw, 2.75rem); }
+  .bands > .band:first-child { border-top: 0; }
+  .band-pair .band { font-size: clamp(1.125rem, 1.8vw, 1.75rem); }
 }
 
 /* Learn to play. */
@@ -117,7 +123,7 @@ a.band:focus-visible { outline: 4px solid var(--on-board); outline-offset: -4px;
 /* The foot and the legal documents. */
 
 .rps-go .foot { font-size: .9375rem; }
-.rps-go .documents ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-bottom: 12px; }
+.rps-go .documents ul { margin-bottom: 12px; }
 .rps-go .foot a { padding: 10px 0 2px; font-weight: 900; text-decoration: none; border-bottom: 2px solid; transition: border-width .12s, padding .12s; }
 .rps-go .foot a:is(:hover, :focus-visible, :active) { padding-bottom: 0; border-bottom-width: 4px; }
 

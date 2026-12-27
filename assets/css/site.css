@@ -73,6 +73,11 @@ a { color: inherit; }
 .foot a { display: inline-block; padding: 6px 4px; }
 .foot p { margin-top: 4px; }
 
+/* The Privacy Policy and the Terms, the first two documents of every app, stand side by side. */
+
+.documents ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 12px; max-width: 416px; margin: 0 auto; }
+.documents li:nth-child(n+3) { grid-column: 1 / -1; }
+
 /* The badges of the stores, from _includes/store-badge.html. */
 
 .stores { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
