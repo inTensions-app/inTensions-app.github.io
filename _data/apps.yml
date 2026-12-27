@@ -19,7 +19,7 @@ intensions:
       url: /intensions/terms/
 
 verbatim:
-  name: Verbatim
+  name: Verbatim - Bible Memory
   description: Memorize what matters. Bible memorization through spaced repetition and offline voice recognition.
   feedback: verbatim@intensions.app
   documents_heading: Privacy
