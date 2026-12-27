@@ -60,7 +60,7 @@
     overflow: hidden;
     text-align: center;
     white-space: nowrap;
-    font-size: clamp(1.125rem, calc((min(100vw, 400px) - 248px) / 5.6), 1.5rem);
+    font-size: clamp(.75rem, calc((100vw - 258px) / 4.95), 1.5rem);
     translate: 0 52px;
     transition: translate .25s var(--settle);
   }
@@ -81,8 +81,8 @@
   .bar .bar-scrolled + .bar-undo { margin-left: auto; }
 }
 @keyframes arrive { from { translate: 0 52px; } to { translate: 0 0; } }
-/* On the narrowest phones the buttons of the bar close up, as the app's do. */
-@media (max-width: 359px) { .intensions .app-page .bar > :is(a, button) { width: 40px; } }
+/* On a phone Undo and Redo stand closer, so that the whole title fits beside them. */
+@media (max-width: 559px) { :is(.bar-undo, .bar-redo) { width: 40px; } }
 
 .store { margin: 12px 0 clamp(20px, 5vh, 48px); }
 
