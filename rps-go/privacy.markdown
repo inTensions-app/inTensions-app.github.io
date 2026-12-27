@@ -14,6 +14,8 @@ RPS-Go is published by Eudaimonia Labs LLC ("we", "us"), 202 N Cedar Ave STE #1,
 
 Your settings and games are stored on your device, or in your browser if you play there. If you have no account and have not played online, no server of ours holds your data. If you have Android backup turned on, Android may save a copy of the app's data to your Google account; that copy is managed by you and Google, not by us.
 
+The camera is used only to scan QR codes; what it sees is not saved or sent.
+
 Pages you open from the app are governed by those sites' own policies.
 
 ## What we collect
@@ -24,10 +26,10 @@ You need an account only to sync, buy, or play online. A guest account, for play
 - A random account ID and a made-up player name
 - Your online games and ratings
 - The settings and games you sync
-- What you bought in the app, but not your payment details
+- What you bought in the app
 - Your IP address and device or browser type
 
-Other players can see your player name, your ratings, whether you are a supporter, and the games you play with them.
+Other players can see your player name, your ratings, whether you are a supporter, and the games you play with them. In a game, your opponent also learns which paid board look you play with.
 
 We collect the following only if you opt in when the app asks (you can change this at any time in Settings, under Privacy):
 
@@ -57,8 +59,8 @@ Protecting sign-in: our legitimate interest in a secure, working app (Article 6(
 - Supabase stores accounts, online games, synced data, and purchase records for us in the United States.
 - Resend sends our sign-in emails.
 - Cloudflare (Turnstile) receives your IP address and browser information when you sign in or start as a guest, to check that you are not a robot.
-- RevenueCat receives device information, your account ID, your purchases, and on the web your email address when you use the shop.
-- Google Play (Android) and Paddle (web) take payments under their own policies.
+- RevenueCat receives device information, your account ID, and your purchases.
+- Google Play takes payments under its own policy.
 - PostHog, our analytics provider, processes analytics on our behalf and stores it in the United States.
 - Amazon Web Services (CloudFront) passes analytics from the app to PostHog.
 - The store or website you get the app from, such as Google Play or itch.io, handles your data under its own policy.
@@ -73,11 +75,7 @@ Account data is kept until the account is deleted. Analytics events are deleted 
 
 ## Deleting your account
 
-In RPS-Go, open Settings, then Account, then "Delete account". Without the app, email [privacy@intensions.app](mailto:privacy@intensions.app) from your account's address and ask us to delete it. If you are a guest, give your player name.
-
-This deletes your account in every Eudaimonia Labs app, with your email address, player name, ratings, purchase records, and synced data. A Google Play subscription is canceled for you. Cancel one bought on the web first, or it will keep charging you.
-
-Online games stay, no longer linked to you. Copies of games that other players saved may still show your player name. Our backups keep deleted data until they are replaced. Data on your device stays there.
+In RPS-Go, open Settings, then Account, then "Delete account". This deletes your account in every Eudaimonia Labs app. See [Delete your account](/delete-account/) for what is deleted and how to do it without the app.
 
 ## Your rights
 

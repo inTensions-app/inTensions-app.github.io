@@ -2,7 +2,7 @@
 layout: document
 title: Refund Policy
 permalink: /refunds/
-status: draft
+published: false
 ---
 
 ## Google Play

@@ -12,11 +12,19 @@ Verbatim is published by Eudaimonia Labs LLC ("we", "us"), 202 N Cedar Ave STE #
 
 ## Data on your device
 
-Your study progress, groups, settings, and any text you paste into the app are stored only on your device. There are no accounts, and no server of ours holds your data. If you save a backup file, it goes only where you choose, and we never receive it. If you have Android backup turned on, Android may save a copy of the app's data to your Google account; that copy is managed by you and Google, not by us.
+Your study progress, groups, settings, and any text you paste into the app are stored on your device. Without an account, no server of ours holds your data. If you save a backup file, it goes only where you choose, and we never receive it. If you have Android backup turned on, Android may save a copy of the app's data to your Google account; that copy is managed by you and Google, not by us.
 
 The app asks for the microphone only for reciting aloud. Speech recognition runs entirely on your device; your voice is never saved or sent anywhere. Pages you open in your browser are governed by those sites' own policies and you are responsible for complying with those policies.
 
 ## What we collect
+
+You need an account only to sync or buy. If you have an account, we collect:
+
+- Your email address
+- A random account ID
+- What you sync: your study history, journeys, groups, settings, and the names of versions you add
+- What you bought in the app
+- Your IP address and device type
 
 We collect the following only if you opt in to analytics when the app asks (you can change this at any time in the menu, under Privacy):
 
@@ -25,29 +33,44 @@ We collect the following only if you opt in to analytics when the app asks (you 
 - Crash and error reports
 - Your answers to in-app surveys, if you choose to answer one
 
-Usage events never include text you enter into the app except for reporting minimal single-word speech recognition errors. Events are tied to a random ID created by the app, not to your name. Your device's IP address is received by the services below and may be used to estimate your approximate location (country and city).
+Usage events never include text you enter into the app except for reporting minimal single-word speech recognition errors. Events are tied to a random ID created by the app, not to your name or account. Your device's IP address is received by the services below and may be used to estimate your approximate location (country and city).
 
 If you email us, we receive your email address and what you write.
 
-We use this data only to answer you and to fix and improve the app. We do not sell it.
+We use this data only to answer you and to run, protect, fix, and improve the app. We do not sell it.
 
 ## Legal basis (GDPR)
 
 Analytics: your consent (Article 6(1)(a)). 
 
+Accounts, sync, and purchases: our contract with you (Article 6(1)(b)).
+
 Emails: our legitimate interest in answering you (Article 6(1)(f)).
+
+Protecting sign-in: our legitimate interest in a secure, working app (Article 6(1)(f)).
 
 ## Who receives data
 
+- Supabase stores accounts, synced data, and purchase records for us in the United States (Oregon).
+- Resend sends our sign-in emails.
+- Cloudflare (Turnstile) receives your IP address and browser information when you sign in, to check that you are not a robot.
+- RevenueCat receives device information, your account ID, and your purchases.
+- Google Play takes payments under its own policy.
 - PostHog, our analytics provider, processes analytics on our behalf and stores it in the United States.
 - Amazon Web Services (CloudFront) passes analytics from the app to PostHog.
 - GitLab hosts our downloadable files and reports, so it receives your IP address when you update or download a version.
 
 Analytics data is transferred to the United States under our data processing agreement with PostHog, which includes the European Commission's Standard Contractual Clauses (with the UK and Swiss versions), and under PostHog's participation in the EU-US Data Privacy Framework and its UK and Swiss extensions.
 
+Supabase, Resend, Cloudflare, and RevenueCat process data for us in the United States and other countries under data processing agreements that include the European Commission's Standard Contractual Clauses.
+
 ## Retention and security
 
-Analytics events are deleted automatically after 1 year. Emails and reports are kept only as long as necessary to respond and address any issues. Data on your device stays until you delete it or uninstall the app. Data leaves the app only over encrypted connections (HTTPS).
+Account data is kept until the account is deleted. Analytics events are deleted automatically after 1 year. Emails and reports are kept only as long as necessary to respond and address any issues. Data on your device stays until you delete it or uninstall the app. Data leaves the app only over encrypted connections (HTTPS).
+
+## Deleting your account
+
+In Verbatim, open Settings, tap your email address, then "Manage account", then "Delete account". This deletes your account in every Eudaimonia Labs app. See [Delete your account](/delete-account/) for what is deleted and how to do it without the app.
 
 ## Your rights
 
