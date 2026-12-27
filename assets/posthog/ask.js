@@ -5,14 +5,19 @@
   const version = new URL(document.currentScript.src).search;
   const card = document.getElementById("consent");
 
-  // Cuts the query and the fragment from every page address in an event.
-  function bareAddresses(object) {
-    for (const [name, value] of Object.entries(object)) {
-      if (name.endsWith("ph_keyword")) delete object[name];
-      else if (typeof value === "string" && /url|referrer/i.test(name)) object[name] = value.split(/[?#]/)[0];
-      else if (value && typeof value === "object") bareAddresses(value);
-    }
-  }
+  // The only properties that leave the browser. posthog-js copies parts of the address and of the referrer into
+  // many others, so whatever is not named here is dropped, and no address keeps its query or fragment.
+  const SENT = new Set(`
+    token distinct_id $device_id $session_id $window_id $pageview_id $insert_id $time $lib $lib_version
+    $is_identified $process_person_profile
+    $os $os_version $browser $browser_version $device_type $raw_user_agent $browser_language $timezone
+    $screen_width $screen_height $viewport_width $viewport_height
+    $current_url $pathname $host $referring_domain
+    $session_entry_url $session_entry_pathname $session_entry_host $session_entry_referring_domain
+    $prev_pageview_id $prev_pageview_pathname $prev_pageview_duration
+    $prev_pageview_max_scroll_percentage $prev_pageview_max_content_percentage
+  `.trim().split(/\s+/));
+  const bare = (name, value) => (/url|pathname/.test(name) && typeof value === "string" ? value.split(/[?#]/)[0] : value);
 
   let loading = false;
 
@@ -43,6 +48,8 @@
         persistence: "localStorage",
         save_referrer: false,
         save_campaign_params: false,
+        // Masks ad click IDs in the addresses posthog-js keeps in the browser.
+        mask_personal_data_properties: true,
         capture_pageview: true,
         capture_pageleave: true,
         // Everything PostHog can gather or load by itself is off.
@@ -63,7 +70,14 @@
         logs: { captureConsoleLogs: false, beforeSend: () => null },
         before_send: (event) => {
           if (!event || event.event === "$opt_in") return null;
-          bareAddresses(event);
+          // Person properties: the site has no persons.
+          delete event.$set;
+          delete event.$set_once;
+          event.properties = Object.fromEntries(
+            Object.entries(event.properties)
+              .filter(([name]) => SENT.has(name))
+              .map(([name, value]) => [name, bare(name, value)]),
+          );
           return event;
         },
       });
