@@ -1,5 +1,7 @@
 {%- assign app = site.data.apps[page.app] -%}
 {%- assign version = site.time | date: "%s" -%}
+{%- assign posthog = false %}
+{%- if site.posthog.key != "" and site.posthog.host != "" and site.posthog.privacy != "" %}{% assign posthog = true %}{% endif -%}
 <!DOCTYPE html>
 <html lang="en" class="{{ page.app | default: 'company' }}">
 <head>
@@ -26,7 +28,18 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/images/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <script>
+    // Carries the choice of light or dark from page to page. Nothing is stored before the button is pressed.
+    {
+      const root = document.documentElement;
+      const restore = () => { root.dataset.theme = localStorage.theme ?? ""; };
+      restore();
+      addEventListener("change", (e) => { if (e.target.id === "theme") localStorage.theme = getComputedStyle(root).colorScheme; });
+      addEventListener("pageshow", (e) => { if (e.persisted) { restore(); document.getElementById("theme").checked = false; } });
+    }
+  </script>
   <link rel="stylesheet" href="/assets/css/site.css?{{ version }}">
+  <link rel="stylesheet" href="/assets/css/theme.css?{{ version }}">
   {%- if app %}
   <link rel="stylesheet" href="/assets/css/{{ page.app }}.css?{{ version }}">
   {%- else %}
@@ -34,16 +47,25 @@
   <link rel="stylesheet" href="/assets/css/{{ each[0] }}.css?{{ version }}">
   {%- endfor %}
   {%- endif %}
+  {%- if posthog %}
+  <link rel="stylesheet" href="/assets/css/feedback.css?{{ version }}">
+  {%- endif %}
+  {%- if page.preview %}
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/assets/css/preview.css?{{ version }}">
+  <link rel="stylesheet" href="/assets/css/{{ page.preview }}.css?{{ version }}">
+  {%- endif %}
   <script type="module">if (!matchMedia("(prefers-reduced-motion: reduce)").matches) import("/assets/logo-motion.js?{{ version }}");</script>
   {%- if page.url == "/" %}
   <script src="/assets/cards.js?{{ version }}" defer></script>
   {%- endif %}
 </head>
 <body{% if app and page.title == nil %} class="app-page"{% endif %}>
-{% unless page.url == "/" %}{% include bar.html %}{% endunless %}
+{% include bar.html %}
 <main>
 {{ content }}
 </main>
-{% include footer.html %}
+{% include footer.html posthog=posthog %}
+{% if posthog %}{% include posthog.html version=version %}{% endif %}
 </body>
 </html>

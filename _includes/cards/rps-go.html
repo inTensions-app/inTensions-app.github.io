@@ -1,7 +1,7 @@
 {% include stones.html %}
 <div class="detail">
-  <svg class="board" viewBox="0 0 700 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path class="lines" d="M-300 50H1000M-300 150H1000{% for i in (0..12) %}M{{ i | times: 100 | minus: 250 }}-50V250{% endfor %}"/>
+  <svg class="board" viewBox="{{ include.view | default: "0 0 700 200" }}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path class="lines" d="{% for i in (0..10) %}M-1000 {{ i | times: 100 | minus: 450 }}H1700{% endfor %}{% for i in (0..26) %}M{{ i | times: 100 | minus: 950 }}-500V600{% endfor %}"/>
     <use href="#light-paper" x="150" y="50"/>
     <use href="#dark-paper" x="250" y="150"/>
     <use href="#light-scissors" x="350" y="50"/>

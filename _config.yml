@@ -5,6 +5,16 @@ description: Made for your flourishing.
 url: "https://eudaimonialabs.org"
 baseurl: ""
 
+# PostHog. While key, host or privacy is empty, the site asks nothing, loads nothing of PostHog's and sends
+# nothing; the survey also waits for its ID and its question's ID. privacy: the address of the page that says
+# what the site itself collects.
+posthog:
+  key: ""
+  host: ""
+  survey: ""
+  question: ""
+  privacy: ""
+
 # Build settings. The site brings its own layouts and styles; without this line GitHub Pages adds a theme.
 theme: null
 plugins:

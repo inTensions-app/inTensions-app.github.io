@@ -1,0 +1,62 @@
+/* A screen for each thing. */
+
+.company .foot { padding: 28px clamp(20px, 4vw, 56px); }
+
+/* The two buttons lie on the rooms. */
+.company .bar { height: 56px; margin-bottom: -56px; background: none; pointer-events: none; }
+.bar > * { border-radius: 50%; background: var(--ground); pointer-events: auto; }
+
+.room { --name: clamp(2rem, 3.6vw, 3.25rem); display: grid; grid-template-rows: 1fr auto; min-height: 100vh; min-height: 100svh; padding: clamp(20px, 4vw, 56px); text-align: left; }
+.room > .caption { grid-row: 2; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 1.2fr) auto; gap: 12px clamp(24px, 4vw, 64px); align-items: end; }
+.room > .detail, .room > .logo { grid-row: 1; }
+
+.room-company > .caption { grid-template-columns: 1fr auto; }
+.room .logo { display: grid; place-items: center; }
+.room .logo svg { width: min(72%, 190vh); }
+.room .tagline { font-size: clamp(1.375rem, 2.6vw, 2.25rem); }
+.room .statement { font-size: clamp(1rem, 1.3vw, 1.1875rem); }
+
+.room-app h2 { padding: 0; line-height: 1; text-align: left; }
+.room-app .card-description { max-width: 30rem; margin: 0; padding: 0; font-size: 1.0625rem; line-height: 1.45; text-align: left; }
+.room-app .card-actions { display: flex; flex-direction: row; gap: 8px; margin: 0; }
+.room-app .detail { padding: 0; }
+
+.card-intensions .detail { align-self: center; margin: 0; font-size: clamp(1.5rem, 7.4vw, 7.5rem); line-height: 1.7; letter-spacing: 0; text-align: center; }
+.card-intensions .detail p { border-radius: .14em; }
+
+.card-verbatim .detail { align-self: center; margin: 0; }
+.card-verbatim .verse { max-width: 17em; font-size: clamp(2rem, 6vw, 6rem); line-height: 1.25; letter-spacing: -.015em; text-align: left; }
+.card-verbatim .verse-number { font-size: .3em; vertical-align: .9em; }
+
+.card-rps-go.room { padding: 0; }
+.card-rps-go .detail { min-height: 0; position: relative; }
+.card-rps-go .board { position: absolute; inset: 0; height: 100%; }
+.card-rps-go > .caption { padding: clamp(20px, 2.4vw, 36px) clamp(20px, 4vw, 56px); align-items: center; }
+.card-rps-go .card-actions { gap: 3px; }
+.card-rps-go .card-actions > * { padding: 4px 20px; border: 0; }
+
+@media (max-width: 900px) {
+  .room > .caption, .room-company > .caption { grid-template-columns: minmax(0, 1fr); }
+  .room-app .card-actions { margin-top: 8px; }
+  .card-rps-go > .caption { padding-bottom: 0; }
+  .card-rps-go .card-actions { flex-direction: column; align-items: stretch; margin: 8px calc(-1 * clamp(20px, 4vw, 56px)) 0; }
+  .card-rps-go .card-actions > * { padding-inline: clamp(20px, 4vw, 56px); }
+}
+
+/* Without a pointer to hover with, the scrolling moves the rooms. */
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .room-app { view-timeline: --room; }
+    .room-app :is(.worry, .matters, .mover, .last, .word) { transition: none; animation: linear both; animation-timeline: --room; animation-range: entry 90% exit 10%; }
+    .room-app .worry { animation-name: down; }
+    .room-app .matters { animation-name: up; }
+    .room-app .mover { animation-name: across; }
+    .room-app .last { animation-name: appear; }
+    .room-app .word { animation-name: appear; animation-range: entry calc(30% + var(--word) * 4%) entry calc(36% + var(--word) * 4%); }
+  }
+}
+@keyframes down { to { transform: translateY(100%); } }
+@keyframes up { to { transform: translateY(-100%); background: var(--selected); color: var(--ink); } }
+@keyframes across { to { transform: translateX(100px); } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }

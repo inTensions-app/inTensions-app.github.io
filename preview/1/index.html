@@ -1,0 +1,26 @@
+---
+preview: preview-1
+home: true
+---
+{%- comment -%} A screen for each: first the name, then every app with the one thing it does, at full size. {%- endcomment -%}
+
+<div class="room room-company">
+  <h1 class="logo">{% include logo/logo-dark.svg %}</h1>
+  <div class="caption">
+    <p class="tagline">Made for your flourishing</p>
+    <p class="statement">No ads. No AI. No nonsense. Just tools for your benefit.<br> Offline-first, privacy-first, and human-first.</p>
+  </div>
+</div>
+
+{% for each in site.data.apps %}
+{% assign id = each[0] %}
+{% assign card = each[1] %}
+<section class="room room-app card-{{ id }}">
+  <div class="caption">
+    <h2>{% include wordmark.html app=card %}</h2>
+    <p class="card-description">{{ card.description }}</p>
+    {% include card-actions.html id=id app=card %}
+  </div>
+  {% include cards/{{ id }}.html view="-250 -300 1200 800" %}
+</section>
+{% endfor %}

@@ -1,5 +1,8 @@
 # What the pages say about each app. The key is the app's folder on the site and the class its styles hang on.
-# store: the app's page in the store. Without one, the site says "Coming Soon".
+# store: the app's page on Google Play. Without one, the site says "Coming Soon". _includes/store-badge.html
+#   draws the badge.
+# other_stores: more stores of an app that has one, each with url, badge (the store's official picture, kept in
+#   assets/images/badges), alt, width and height.
 # feedback: the address the app itself sends feedback to.
 # documents: every legal document of the app. They stand at the foot of each of its pages.
 
@@ -8,7 +11,6 @@ intensions:
   description: A minimalist task manager and habit tracker that asks what matters most.
   store: https://play.google.com/store/apps/details?id=com.eudaimonialabs.inTensions
   feedback: intensions@intensions.app
-  documents_heading: Privacy and legal stuff
   documents:
     - title: Privacy Policy
       url: /intensions/privacy/
@@ -16,8 +18,9 @@ intensions:
       url: /intensions/terms/
 
 verbatim:
-  name: Verbatim
+  name: Verbatim - Bible Memory
   description: Memorize what matters. Bible memorization through spaced repetition and offline voice recognition.
+  store: https://play.google.com/store/apps/details?id=com.eudaimonialabs.verbatim
   feedback: verbatim@intensions.app
   documents_heading: Privacy
   documents:
@@ -29,6 +32,7 @@ verbatim:
 rps-go:
   name: RPS-Go
   description: A Baduk game with rock, paper, scissors mechanics!
+  store: https://play.google.com/store/apps/details?id=com.eudaimonialabs.rps_go
   feedback: rpsgo@intensions.app
   documents:
     - title: Privacy Policy

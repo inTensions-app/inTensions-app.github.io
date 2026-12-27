@@ -1,0 +1,29 @@
+---
+preview: preview-3
+home: true
+---
+{%- comment -%} Tools on a shelf: the one that is reached for gets room, the others make way. {%- endcomment -%}
+
+<div class="side">
+  <h1 class="logo">{% include logo/logo-dark.svg %}</h1>
+  <p class="tagline">Made for your flourishing</p>
+  <p class="statement">No ads. No AI. No nonsense. Just tools for your benefit. Offline-first, privacy-first, and human-first.</p>
+</div>
+
+<div class="shelf">
+{% for each in site.data.apps %}
+{% assign id = each[0] %}
+{% assign card = each[1] %}
+<section class="tool card-{{ id }}">
+  <input class="reach" type="radio" name="tool" aria-label="{{ card.name }}"{% if forloop.first %} checked{% endif %}>
+  <h2>{% include wordmark.html app=card %}</h2>
+  <div class="inside">
+    <div class="inside-fit">
+      <p class="card-description">{{ card.description }}</p>
+      {% include cards/{{ id }}.html view="-250 -350 1200 900" %}
+      {% include card-actions.html id=id app=card %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+</div>

@@ -1,0 +1,2 @@
+{%- comment -%} A row of inTensions' list. item: its name, its note and its kind, "habit" or "overdue", if any. {%- endcomment -%}
+<p class="item{% if include.item.kind %} {{ include.item.kind }}{% endif %}">{{ include.item.name }} <small>{{ include.item.note }}</small></p>

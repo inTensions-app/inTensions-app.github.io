@@ -1,0 +1,12 @@
+{%- comment -%}
+  The official badge of each store an app is in, linked to it. app: an entry of _data/apps.yml.
+  Google's badge is its file unchanged; the clear space it asks for is part of the picture.
+{%- endcomment -%}
+{%- if include.app.store %}
+<span class="stores">
+  <a href="{{ include.app.store }}"><img src="/assets/images/badges/google-play.png" alt="Get it on Google Play" width="181" height="70"></a>
+  {%- for other in include.app.other_stores %}
+  <a href="{{ other.url }}"><img src="{{ other.badge }}" alt="{{ other.alt }}" width="{{ other.width }}" height="{{ other.height }}"></a>
+  {%- endfor %}
+</span>
+{%- endif %}

@@ -1,0 +1,4 @@
+{%- comment -%} The logo's icon. Its two halves turn once around, one against the other. ids: a word that tells one copy on a page from another. {%- endcomment -%}
+{%- capture ids %}{{ include.ids | default: "el" }}-turn-{% endcapture -%}
+{%- capture icon %}{% include logo/icon-dark.svg %}{% endcapture -%}
+{{ icon | remove: ' tabindex="0"' | replace: 'data-logo=""', 'class="turn"' | replace: 'data-part="0"', 'class="upper"' | replace: 'data-part="1"', 'class="lower"' | replace: 'el-icon-', ids }}

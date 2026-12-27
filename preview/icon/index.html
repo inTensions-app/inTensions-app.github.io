@@ -1,0 +1,17 @@
+---
+preview: preview-icon
+title: The small icon
+---
+{%- assign kinds = "turn write" | split: " " -%}
+{%- assign bars = "company intensions verbatim rps-go" | split: " " -%}
+
+<h1 class="visually-hidden">The small icon</h1>
+{% for kind in kinds %}
+<section class="candidate">
+  <h2>{{ forloop.index }}</h2>
+  {% for bar in bars %}
+  {% capture ids %}{{ bar }}{% endcapture %}
+  <a class="bar-home ground-{{ bar }}" href="#{{ kind }}">{% if kind == "write" %}{% include icon/write.html ids=ids %}{% else %}{% include icon/turn.html ids=ids %}{% endif %}</a>
+  {% endfor %}
+</section>
+{% endfor %}

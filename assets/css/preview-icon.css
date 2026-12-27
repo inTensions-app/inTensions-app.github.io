@@ -1,0 +1,11 @@
+/* The two movements of the small icon, at its real size, as it stands on the bars of the four parts of the site. */
+
+.company .candidate .bar-home { margin: 0; }
+.company main { display: grid; align-content: center; justify-content: center; gap: 48px; }
+.candidate { display: flex; align-items: center; }
+.candidate h2 { width: 40px; font-size: 1.125rem; font-weight: 400; }
+.company .candidate .bar-home { width: 64px; height: 64px; }
+.ground-company { background: #042A2B; }
+.ground-intensions { background: #466365; --icon-shape: 12px; }
+.ground-verbatim { background: #E4DCCB; --icon-shape: 50%; }
+.ground-rps-go { background: #7A4A1C; }

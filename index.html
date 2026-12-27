@@ -14,11 +14,8 @@
 <section class="card card-{{ id }}">
   <h2>{% include wordmark.html app=card %}</h2>
   <p class="card-description">{{ card.description }}</p>
-  {% include cards/{{ id }}.html %}
-  <div class="card-actions">
-    {% if card.store %}<a class="card-store" href="{{ card.store }}">Get it on Google Play</a>{% else %}<span class="card-store card-soon">Coming Soon</span>{% endif %}
-    <a class="card-more" href="/{{ id }}/">Learn more<span class="visually-hidden"> about {{ card.name }}</span></a>
-  </div>
+  {% include cards/{{ id }}.html view="0 -25 700 250" %}
+  {% include card-actions.html id=id app=card %}
 </section>
 {% endfor %}
 </div>

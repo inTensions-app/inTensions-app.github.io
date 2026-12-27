@@ -62,6 +62,17 @@ a { color: inherit; }
 
 .bar-home, .bar-feedback { display: grid; place-items: center; width: 48px; height: 48px; flex: none; }
 .bar-home svg { display: block; width: 40px; height: 40px; background: var(--logo-ground); border-radius: var(--icon-shape, 0); }
+/* Its movement goes out under the pointer, the keyboard's focus or a finger, and back when that leaves. */
+.write .pen { fill: none; stroke: #FFF; stroke-width: 150; stroke-linecap: round; stroke-dasharray: 200 90; transition: stroke-dashoffset .9s cubic-bezier(.45, .05, .25, 1); }
+.write .lower { stroke-dashoffset: 100; }
+.bar-home:is(:hover, :focus-visible, :active) .write .upper { stroke-dashoffset: -290; }
+.bar-home:is(:hover, :focus-visible, :active) .write .lower { stroke-dashoffset: -190; }
+.turn :is(.upper, .lower) { transition: transform .9s cubic-bezier(.45, .05, .25, 1); }
+.turn .upper { transform-origin: 528.03px 377.74px; }
+.turn .lower { transform-origin: 528.03px 632.84px; }
+.bar-home:is(:hover, :focus-visible, :active) .turn .upper { transform: rotate(-360deg); }
+.bar-home:is(:hover, :focus-visible, :active) .turn .lower { transform: rotate(360deg); }
+
 .bar-title { text-decoration: none; }
 .bar-feedback { margin-left: auto; }
 
@@ -72,6 +83,17 @@ a { color: inherit; }
 .foot { padding: 48px 24px 32px; text-align: center; }
 .foot a { display: inline-block; padding: 6px 4px; }
 .foot p { margin-top: 4px; }
+
+/* The Privacy Policy and the Terms, the first two documents of every app, stand side by side. */
+
+.documents ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 12px; max-width: 416px; margin: 0 auto; }
+.documents li:nth-child(n+3) { grid-column: 1 / -1; }
+
+/* The badges of the stores, from _includes/store-badge.html. */
+
+.stores { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+.stores a { display: block; padding: 0; border: 0; border-radius: 8px; line-height: 0; }
+.stores img { max-width: 100%; height: auto; }
 
 /* A legal document. */
 
@@ -87,11 +109,10 @@ a { color: inherit; }
 .company {
   --ground: #042A2B;
   --ink: #F5F0E8;
-  color-scheme: dark;
 }
 
 .company body { font: 400 1rem/1.6 "Atkinson Hyperlegible Next", sans-serif; }
-.company .bar { padding: 12px; }
+.company .bar { padding: 4px 12px; }
 .company .foot { color: #B9BFB9; font-size: .9375rem; }
 .company .foot a { color: var(--ink); text-decoration: none; }
 .company .foot a:hover { color: #D4AF37; }
@@ -128,6 +149,7 @@ a { color: inherit; }
 .card-actions { margin-top: auto; }
 .card-store { position: relative; z-index: 1; }
 .card-soon { z-index: auto; }
+.card-actions .stores.stores a { padding: 0; }
 .card-more::after { content: ""; position: absolute; inset: 0; }
 .card-more:focus-visible { outline: none; }
 .card:has(.card-more:focus-visible) { outline: 2px solid #F5F0E8; outline-offset: 4px; }

@@ -11,11 +11,13 @@ permalink: /rps-go/
     <p>Rock, Paper, Scissors... Go!</p>
   </div>
   <div class="bands">
-    <p class="band band-strong">Coming Soon</p>
+    <div class="band band-strong">{% include store-badge.html app=app %}</div>
     <a class="band" href="#learn-to-play">Learn to play</a>
-    {%- for document in app.documents limit: 2 %}
-    <a class="band" href="{{ document.url }}">{{ document.title }}</a>
-    {%- endfor %}
+    <div class="band-pair">
+      {%- for document in app.documents limit: 2 %}
+      <a class="band" href="{{ document.url }}">{{ document.title }}</a>
+      {%- endfor %}
+    </div>
   </div>
 </div>
 
