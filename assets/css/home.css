@@ -59,7 +59,7 @@
 .card-actions { display: flex; flex-wrap: wrap; justify-content: start; align-items: center; gap: 8px 24px; }
 .card-actions > * { white-space: nowrap; }
 /* The badge brings its clear space along: its edge, not the picture's, stands in line with the text. */
-.card-actions .stores { margin-left: -11px; }
+.card-actions .stores { justify-content: start; margin-left: -11px; }
 .card-more { text-decoration: none; }
 .card-more::after { content: ""; position: absolute; inset: 0; }
 .card-more:focus-visible { outline: none; }
