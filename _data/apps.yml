@@ -20,6 +20,7 @@ intensions:
 verbatim:
   name: Verbatim - Bible Memory
   description: Memorize what matters. Bible memorization through spaced repetition and offline voice recognition.
+  store: https://play.google.com/store/apps/details?id=com.eudaimonialabs.verbatim
   feedback: verbatim@intensions.app
   documents_heading: Privacy
   documents:
@@ -31,6 +32,7 @@ verbatim:
 rps-go:
   name: RPS-Go
   description: A Baduk game with rock, paper, scissors mechanics!
+  store: https://play.google.com/store/apps/details?id=com.eudaimonialabs.rps_go
   feedback: rpsgo@intensions.app
   documents:
     - title: Privacy Policy
