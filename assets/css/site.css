@@ -10,7 +10,7 @@
 @font-face { font-family: "Archivo"; font-weight: 900; font-display: swap; src: url("/assets/fonts/archivo-900.woff2") format("woff2"); }
 
 :root {
-  --logo-ground: #042A2B;
+  --logo-ground: light-dark(#F2EBD9, #042A2B);
   --settle: cubic-bezier(.22, .8, .24, 1);
 }
 
@@ -62,6 +62,7 @@ a { color: inherit; }
 
 .bar-home, .bar-feedback { display: grid; place-items: center; width: 48px; height: 48px; flex: none; }
 .bar-home svg { display: block; width: 40px; height: 40px; background: var(--logo-ground); border-radius: var(--icon-shape, 0); }
+.bar-home [fill="#FBF8F2"] { fill: light-dark(#042A2B, #FBF8F2); }
 /* Its movement goes out under the pointer, the keyboard's focus or a finger, and back when that leaves. */
 .turn :is(.upper, .lower) { transition: transform .9s cubic-bezier(.45, .05, .25, 1); }
 .turn .upper { transform-origin: 528.03px 377.74px; }
