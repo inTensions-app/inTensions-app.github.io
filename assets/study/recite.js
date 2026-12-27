@@ -12,7 +12,7 @@ const soundsLike = (a, b) => {
   return Boolean(x && y) && doubleMetaphone(x)[0] === doubleMetaphone(y)[0];
 };
 
-export const heardWord = (word) =>
+const heardWord = (word) =>
   word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').toLowerCase().replace(/^i(?=$|['\u2019](?:m|ve|ll|d)$)/, 'I');
 
 // Each cost outweighs any number of the next: a mistake, a word said in place of the right one, a gap.
