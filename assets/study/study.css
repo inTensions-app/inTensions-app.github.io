@@ -9,6 +9,7 @@
 .tile.studying { padding: 0; background: none; box-shadow: none; }
 .tile.studying > :not(.study) { display: none; }
 .study { scroll-margin: 16px; }
+.study [hidden] { display: none; }
 .study button { font-family: "Roboto", sans-serif; cursor: pointer; }
 .study button:disabled { background: var(--line-faint); color: var(--ink); cursor: default; }
 
@@ -75,6 +76,13 @@
 .study-gate > span:last-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .study-gate .icon { width: 16px; height: 16px; }
 .study-passed { color: var(--azure); }
+
+@media (max-width: 360px) {
+  .study-row { gap: 4px; }
+  .study .study-pill { min-width: 0; padding: 0 12px; gap: 6px; white-space: nowrap; }
+  .study .study-queue { gap: 1ch; padding: 8px; }
+  .study-gate > span:last-child { flex-wrap: nowrap; gap: 2px; }
+}
 
 .study-grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
 .study-grade { display: flex; flex-direction: column; justify-content: center; align-items: stretch; min-height: 56px; padding: 18px 0 0; overflow: hidden; border: 0; border-radius: 12px; color: var(--on-fill); font-size: 1.125rem; font-weight: 500; }
