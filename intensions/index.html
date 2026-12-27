@@ -1,6 +1,6 @@
 ---
 permalink: /intensions/
-bar: undo.html
+bar: bar-list.html
 # The items, as in the app. kind: "habit" or "overdue". above and below: what follows if the new item is more, or
 # less, important than this one, another question or the new item's place.
 new: { name: Call an old friend, note: just added }
@@ -28,6 +28,8 @@ prioritized:
     kind: habit
     above: place-4
     below: place-5
+# The questions in the order they can follow each other, so that the keyboard goes from one to the next.
+questions: [2, 0, 1, 3, 4]
 snoozed: { name: Worry about tomorrow, note: Snoozed until tomorrow }
 unsnoozed: { name: Worry about tomorrow, note: On list for about a year }
 ---
@@ -36,11 +38,10 @@ unsnoozed: { name: Worry about tomorrow, note: On list for about a year }
   with the middle one of the items it can still stand beside, until one place is left. There is no script: every
   answer is a radio button, and intensions.css shows what follows from it.
 {% endcomment %}
-{% assign app = site.data.apps.intensions %}
 
 <h1 class="app-title">inTensions</h1>
 <p class="lead">When your todos are longer than today</p>
-<p class="store">{% include store-badge.html app=app %}</p>
+<div class="store">{% include store-badge.html app=site.data.apps.intensions %}</div>
 
 <form class="list" id="list" autocomplete="off">
   <section class="fold unprioritized">
@@ -55,8 +56,8 @@ unsnoozed: { name: Worry about tomorrow, note: On list for about a year }
 
   <div class="dialog">
     <label class="barrier" for="prioritize" aria-hidden="true"></label>
-    {%- for item in page.prioritized %}
-    {%- assign i = forloop.index0 %}
+    {%- for i in page.questions %}
+    {%- assign item = page.prioritized[i] %}
     <fieldset id="question-{{ i }}">
       <legend>Which of these is more important to your life and who you want to be?</legend>
       <label class="pill"><input class="visually-hidden" type="radio" name="question-{{ i }}" value="{{ item.above }}">{{ page.new.name }}</label>

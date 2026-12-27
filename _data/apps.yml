@@ -1,5 +1,8 @@
 # What the pages say about each app. The key is the app's folder on the site and the class its styles hang on.
-# store: the app's page in the store. Without one, the site says "Coming Soon".
+# store: the app's page on Google Play. Without one, the site says "Coming Soon". _includes/store-badge.html
+#   draws the badge.
+# other_stores: more stores of an app that has one, each with url, badge (the store's official picture, kept in
+#   assets/images/badges), alt, width and height.
 # feedback: the address the app itself sends feedback to.
 # documents: every legal document of the app. They stand at the foot of each of its pages.
 
@@ -15,7 +18,7 @@ intensions:
       url: /intensions/terms/
 
 verbatim:
-  name: Verbatim
+  name: Verbatim - Bible Memory
   description: Memorize what matters. Bible memorization through spaced repetition and offline voice recognition.
   feedback: verbatim@intensions.app
   documents_heading: Privacy

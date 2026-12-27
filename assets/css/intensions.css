@@ -3,43 +3,25 @@
    ink or away from it only as far as it takes. */
 
 .intensions, .card-intensions {
-  --ground: #466365;
-  --ink: #F7FFF7;
-  --primary: #648E90;
-  --accent: #F9E1C8;
-  --faded: #CFDCD6;
-  --accent-faded: #EAD7C0;
-  --overdue: #F7D1D1;
+  --ground: light-dark(#466365, #0D1B0F);
+  --ink: light-dark(#F7FFF7, #E8F5E9);
+  --primary: light-dark(#648E90, #1E3A20);
+  --accent: light-dark(#F9E1C8, #A8DAAD);
+  --faded: light-dark(#CFDCD6, #909E92);
+  --accent-faded: light-dark(#EAD7C0, #6E9372);
+  --overdue: light-dark(#F7D1D1, #9E8B86);
   /* A button or a selected item: the primary color, dark enough to read on. */
-  --selected: #56797B;
-  --selected-hover: #4F7072;
-  --line: #C3D0CB;
-  --border: #69827F;
+  --selected: light-dark(#56797B, #1E3A20);
+  --selected-hover: light-dark(#4F7072, #2A4B2C);
+  --line: light-dark(#C3D0CB, #A7B4A8);
+  --border: light-dark(#69827F, #39473B);
   --icon-shape: 12px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .intensions, .card-intensions {
-    --ground: #0D1B0F;
-    --ink: #E8F5E9;
-    --primary: #1E3A20;
-    --accent: #A8DAAD;
-    --faded: #909E92;
-    --accent-faded: #6E9372;
-    --overdue: #9E8B86;
-    --selected: #1E3A20;
-    --selected-hover: #2A4B2C;
-    --line: #A7B4A8;
-    --border: #39473B;
-  }
 }
 
 .intensions .app-page, .card-intensions { view-transition-name: intensions; }
 
-.intensions { color-scheme: dark; }
 .intensions body { font: 400 1rem/1.4 "Atkinson Hyperlegible Next", sans-serif; }
 
-.intensions .bar { position: sticky; top: 0; z-index: 2; background: var(--ground); }
 .intensions .bar-title { font-size: 1.75rem; font-weight: 700; line-height: 1; }
 .bar-undo { display: grid; place-items: center; width: 48px; height: 48px; margin-left: auto; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
 .bar-undo + .bar-feedback { margin-left: 0; }
@@ -47,36 +29,38 @@
 /* As in the app, it is there once there is something to undo. */
 .bar:not(:has(~ main .list :checked)) .bar-undo { visibility: hidden; }
 
-/* The big title, which shrinks into the bar as the page scrolls, where the browser can tie the two together. */
-
 .app-page .app-title {
-  --above: clamp(16px, 7vh, 72px);
-  height: 56px;
-  margin-top: var(--above);
+  padding-top: clamp(16px, 7vh, 72px);
   font-size: min(3.375rem, 15.5vw);
   line-height: 56px;
   text-align: center;
   white-space: nowrap;
 }
 
+/* As in the app, the title is in the bar once the big one is gone, where the browser can tie it to the scrolling. */
+
+.bar-scrolled { display: none; }
+
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .intensions .app-title {
-      position: sticky;
-      top: 0;
-      z-index: 3;
-      pointer-events: none;
-      animation: collapse linear both;
+    .bar:has(.bar-scrolled) { overflow: clip; }
+    .intensions .bar-scrolled {
+      display: block;
+      margin: 0 auto;
+      font-size: min(1.75rem, 7.4vw);
+      animation: arrive linear both;
       animation-timeline: scroll();
-      animation-range: 0 calc(56px + var(--above));
+      animation-range: calc(clamp(16px, 7vh, 72px) + 40px) calc(clamp(16px, 7vh, 72px) + 88px);
     }
+    .bar-scrolled + .bar-undo { margin-left: 0; }
   }
 }
-/* It keeps clear of the bar's buttons: one on the left, three on the right. */
-@keyframes collapse { to { font-size: min(1.75rem, 8vw); translate: -44px; } }
+@keyframes arrive { from { translate: 0 52px; } }
+
+.lead, .item, .dialog legend, .toast { text-wrap: balance; }
 
 .lead { padding: 0 20px; font-size: 1.125rem; text-align: center; }
-.store { margin: 24px 0 clamp(28px, 6vh, 56px); text-align: center; }
+.store { margin: 12px 0 clamp(20px, 5vh, 48px); }
 
 /* The list. */
 
@@ -139,7 +123,7 @@
 
 /* The question. */
 
-.dialog { position: fixed; inset: 0; z-index: 4; display: none; place-items: center; padding: 24px 16px; overflow: auto; }
+.dialog { position: fixed; inset: 0; z-index: 11; display: none; place-items: center; padding: 24px 16px; overflow: auto; }
 .barrier { position: fixed; inset: 0; background: rgb(0 0 0 / .54); }
 .dialog fieldset {
   position: relative;
@@ -159,8 +143,7 @@
 .dialog .pill { clear: both; padding: 9px 16px; font-size: .9375rem; font-weight: 400; letter-spacing: .06em; }
 .dialog .pill + .pill { margin-top: 12px; }
 
-.list:has(#prioritize:checked) .dialog { display: grid; }
-.list:has([value^="place-"]:checked) .dialog { display: none; }
+.list:has(#prioritize:checked):not(:has([value^="place-"]:checked)) .dialog { display: grid; }
 
 /* The first question is about the middle item. The next follows from the answer. An answered one is gone. */
 #question-2,
@@ -191,8 +174,8 @@
 
 .toast {
   position: fixed;
-  inset: 100px 24px auto;
-  z-index: 5;
+  inset: 64px 24px auto;
+  z-index: 11;
   display: none;
   align-items: center;
   gap: 12px;
@@ -212,8 +195,7 @@
 
 /* The foot and the legal documents. */
 
-.intensions .documents ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; margin-bottom: 12px; }
-.intensions .documents a { padding: 10px 16px; border-radius: 24px; text-decoration: none; transition: background-color .12s; }
+.intensions .documents a { display: block; padding: 10px 16px; border-radius: 24px; text-decoration: none; transition: background-color .12s; }
 .intensions .documents a:hover, .intensions .documents [aria-current] { background: var(--selected); }
 .intensions .foot { color: var(--faded); font-size: .9375rem; }
 .intensions .foot a { color: var(--ink); font-size: 1rem; }
