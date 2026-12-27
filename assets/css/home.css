@@ -59,7 +59,7 @@
 .room-app:hover .card-more { text-decoration: underline; text-underline-offset: 4px; }
 .card-more, .card-soon { padding-block: 11px; line-height: 1.4; }
 
-/* inTensions: what matters goes to the top. */
+/* inTensions: what matters goes to the top, and the worry is crossed out on the way. */
 
 .card-intensions { font-family: "Atkinson Hyperlegible Next", sans-serif; }
 .card-intensions .card-actions { font-weight: 700; }
@@ -67,8 +67,12 @@
 .card-intensions .detail p { border-radius: .14em; transition: transform .45s var(--settle), background-color .2s, color .2s; }
 .card-intensions .worry { color: var(--faded); }
 .card-intensions .matters { position: relative; color: var(--accent); background: var(--ground); }
-.card-intensions:is(:hover, :focus-within, .active) .worry { transform: translateY(100%); }
-.card-intensions:is(:hover, :focus-within, .active) .matters { transform: translateY(-100%); background: var(--selected); color: var(--ink); }
+.struck { background: linear-gradient(currentColor, currentColor) no-repeat 0 56% / 0 .07em; transition: background-size .45s var(--settle); }
+@media (prefers-reduced-motion: no-preference) {
+  .card-intensions:is(:hover, :focus-within, .active) .worry { transform: translateY(100%); }
+  .card-intensions:is(:hover, :focus-within, .active) .struck { background-size: 100% .07em; }
+  .card-intensions:is(:hover, :focus-within, .active) .matters { transform: translateY(-100%); background: var(--selected); color: var(--ink); }
+}
 
 /* Verbatim: the verse is recited. The words' movement is in verbatim.css, shared with the app's page. */
 
@@ -96,8 +100,10 @@
 .card-rps-go:hover .card-more { padding-left: 28px; text-decoration: none; }
 .card-rps-go:active .card-more { padding-left: 36px; }
 .card-rps-go .card-soon { background: var(--strong); color: var(--on-strong); }
-.card-rps-go:is(:hover, :focus-within, .active) .mover { transform: translateX(100px); }
-.card-rps-go:is(:hover, :focus-within, .active) .last { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .card-rps-go:is(:hover, :focus-within, .active) .mover { transform: translateX(100px); }
+  .card-rps-go:is(:hover, :focus-within, .active) .last { opacity: 1; }
+}
 
 @media (max-width: 900px) {
   .room-app > .caption { grid-template-columns: minmax(0, 1fr); }
@@ -107,20 +113,23 @@
   .card-rps-go .card-actions > * { padding-inline: clamp(20px, 4vw, 56px); }
 }
 
-/* Without a pointer to hover with, the scrolling moves the rooms. */
+/* Without a pointer to hover with, the scrolling moves the rooms, there and back. Each movement is over just
+   before its room fills the screen. Browsers that cannot do this have assets/cards.js. */
 
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .room-app { view-timeline: --room; }
-    .room-app :is(.worry, .matters, .mover, .last, .word) { transition: none; animation: linear both; animation-timeline: --room; animation-range: entry 90% exit 10%; }
-    .room-app .worry { animation-name: down; }
-    .room-app .matters { animation-name: up; }
-    .room-app .mover { animation-name: across; }
-    .room-app .last { animation-name: appear; }
-    .room-app .word { animation-name: appear; animation-range: entry calc(30% + var(--word) * 4%) entry calc(36% + var(--word) * 4%); }
+    .room.room-app :is(.worry, .struck, .matters, .mover, .last, .word) { transition: none; animation: linear both; animation-timeline: --room; animation-range: entry 65% entry 95%; }
+    .room.room-app .worry { animation-name: down; }
+    .room.room-app .struck { animation-name: strike; }
+    .room.room-app .matters { animation-name: up; }
+    .room.room-app .mover { animation-name: across; }
+    .room.room-app .last { animation-name: appear; }
+    .room.room-app .word { animation-name: appear; animation-range: entry calc(50% + var(--word) * 3%) entry calc(58% + var(--word) * 3%); }
   }
 }
 @keyframes down { to { transform: translateY(100%); } }
+@keyframes strike { to { background-size: 100% .07em; } }
 @keyframes up { to { transform: translateY(-100%); background: var(--selected); color: var(--ink); } }
 @keyframes across { to { transform: translateX(100px); } }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }

@@ -40,21 +40,27 @@
 
 .bar-scrolled { display: none; }
 
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .bar:has(.bar-scrolled) { overflow: clip; }
+@media (prefers-reduced-motion: no-preference) {
+  .bar:has(.bar-scrolled) { overflow: clip; }
+  .intensions .bar-scrolled {
+    display: block;
+    margin: 0 auto;
+    font-size: min(1.75rem, 7.4vw);
+    translate: 0 52px;
+    transition: translate .25s var(--settle);
+  }
+  /* assets/cards.js says so where the browser cannot follow the scrolling itself. */
+  .intensions .bar.scrolled .bar-scrolled { translate: 0 0; }
+  .bar-scrolled + .bar-undo { margin-left: 0; }
+  @supports (animation-timeline: scroll()) {
     .intensions .bar-scrolled {
-      display: block;
-      margin: 0 auto;
-      font-size: min(1.75rem, 7.4vw);
       animation: arrive linear both;
       animation-timeline: scroll();
       animation-range: calc(clamp(16px, 7vh, 72px) + 40px) calc(clamp(16px, 7vh, 72px) + 88px);
     }
-    .bar-scrolled + .bar-undo { margin-left: 0; }
   }
 }
-@keyframes arrive { from { translate: 0 52px; } }
+@keyframes arrive { from { translate: 0 52px; } to { translate: 0 0; } }
 
 .lead, .item, .dialog legend, .toast { text-wrap: balance; }
 

@@ -68,6 +68,13 @@ a { color: inherit; }
 .turn .lower { transform-origin: 528.03px 632.84px; }
 .bar-home:is(:hover, :focus-visible, :active) .turn .upper { transform: rotate(-360deg); }
 .bar-home:is(:hover, :focus-visible, :active) .turn .lower { transform: rotate(360deg); }
+/* Without a pointer to hover with, a tap leads away at once: the halves turn as the page opens. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .turn .upper { animation: turn-left .9s .4s cubic-bezier(.45, .05, .25, 1); }
+  .turn .lower { animation: turn-right .9s .4s cubic-bezier(.45, .05, .25, 1); }
+}
+@keyframes turn-left { to { transform: rotate(-360deg); } }
+@keyframes turn-right { to { transform: rotate(360deg); } }
 
 .bar-title { text-decoration: none; }
 .bar-feedback { margin-left: auto; }

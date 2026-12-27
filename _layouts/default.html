@@ -54,7 +54,7 @@
   <link rel="stylesheet" href="/assets/css/home.css?{{ version }}">
   {%- endif %}
   <script type="module">if (!matchMedia("(prefers-reduced-motion: reduce)").matches) import("/assets/logo-motion.js?{{ version }}");</script>
-  {%- if page.url == "/" %}
+  {%- if page.url == "/" or page.url == "/intensions/" %}
   <script src="/assets/cards.js?{{ version }}" defer></script>
   {%- endif %}
 </head>
