@@ -94,13 +94,12 @@
 .recite label { display: block; border-radius: 10px; cursor: pointer; }
 .recite input:focus-visible + .verse { outline: 2px solid var(--azure); outline-offset: 6px; border-radius: 6px; }
 
-.verbatim .documents { max-width: min(372px, 90.3vw); margin: 0 auto 24px; padding: 16px; background: var(--tile); border-radius: 20px; box-shadow: var(--shadow); text-align: left; }
+.verbatim .documents { max-width: min(372px, 90.3vw); margin: 0 auto 24px; padding: 16px 16px 4px; background: var(--tile); border-radius: 20px; box-shadow: var(--shadow); text-align: left; }
 .verbatim .documents h2 { color: var(--ink); font-size: .8125rem; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
 .verbatim .documents li:nth-child(2) { border-left: 1px solid var(--line-faint); }
 .verbatim .documents li:nth-child(n+3) { border-top: 1px solid var(--line-faint); }
 .verbatim .documents a { display: block; padding: 12px 0; color: var(--ink); font-weight: 700; text-decoration: none; transition: color .15s; }
 .verbatim .documents li a { text-align: center; }
-.verbatim .documents li:last-child a { padding-bottom: 0; }
 .verbatim .documents a:hover, .verbatim .documents [aria-current] { color: var(--azure); }
 .verbatim .foot { padding: 4px 16px 32px; color: var(--muted); font-size: .875rem; }
 .verbatim .foot > p a { color: var(--azure); }

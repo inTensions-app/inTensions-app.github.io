@@ -1,0 +1,43 @@
+/* The feedback survey and the question about usage statistics, each in the look of the page's app. */
+
+.survey, .consent {
+  --panel: var(--ground);
+  --edge: var(--ink);
+  --button: transparent;
+  --on-button: var(--ink);
+  width: min(100% - 24px, 26rem);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 16px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+
+.consent { position: fixed; inset: auto 0 12px; margin: 0 auto; padding: 12px 14px; font-size: .8125rem; line-height: 1.4; }
+.consent.consent p { margin-top: 4px; }
+/* Room under the page, so that all of it can be scrolled clear of the question. */
+body:has(.consent:popover-open) { padding-bottom: 19rem; }
+
+.survey h2, .consent h2 { font-size: 1.0625rem; line-height: 1.3; }
+.survey p, .consent p { margin-top: 8px; }
+.survey a, .consent a { text-decoration: underline; }
+.survey::backdrop { background: rgb(0 0 0 / .55); }
+.survey .close { display: block; width: 40px; height: 40px; margin: -8px -8px 0 auto; padding: 0; border: 0; background: none; font-size: 1.75rem; }
+.survey textarea { display: block; width: 100%; margin: 12px 0; padding: 8px; font: inherit; color: inherit; background: var(--ground); border: 1px solid var(--edge); border-radius: 8px; resize: vertical; }
+.survey button, .consent button { min-height: 44px; padding: 8px 20px; font: inherit; font-weight: 700; color: var(--on-button); background: var(--button); border: 1px solid var(--edge); border-radius: 8px; cursor: pointer; }
+.survey .close { color: inherit; }
+.survey button:disabled { cursor: progress; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+
+.verbatim :is(.survey, .consent) { --panel: var(--tile); --edge: var(--line); --on-button: var(--azure); border-radius: 20px; }
+.verbatim :is(.survey, .consent) button:not(.close) { border-radius: 24px; }
+.rps-go :is(.survey, .consent) { --edge: var(--line); --button: var(--board); --on-button: var(--on-board); border-width: 3px; border-radius: 0; }
+.rps-go :is(.survey, .consent) :is(button, textarea) { border-radius: 0; }
+.rps-go :is(.survey, .consent) h2 { font-weight: 900; }
+.intensions :is(.survey, .consent) { --button: var(--accent); --on-button: var(--ground); }
+
+.statistics { display: block; margin: 4px auto 0; padding: 6px 4px; font: inherit; color: inherit; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+@media (scripting: none) { .statistics { display: none; } }
