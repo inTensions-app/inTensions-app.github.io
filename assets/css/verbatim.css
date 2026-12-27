@@ -11,7 +11,10 @@
   --rubric: #A6412C;
   --verdigris: #576645;
   --verdigris-fill: #60704C;
+  --azure-fill: #536F7A;
+  --rubric-fill: #B54730;
   --on-fill: #F2EBD9;
+  --on-gold: #2B2118;
   --gold: #D4AF37;
   --empty: #F8F5EF;
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 2px 6px 2px rgb(0 0 0 / .15);
@@ -34,6 +37,8 @@
     --rubric: #FC6343;
     --verdigris: #879E6C;
     --verdigris-fill: #667852;
+    --azure-fill: #587682;
+    --rubric-fill: #C24C33;
     --on-fill: #FBF8F2;
     --empty: #2C2B29;
     --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 1px 3px 1px rgb(0 0 0 / .15);

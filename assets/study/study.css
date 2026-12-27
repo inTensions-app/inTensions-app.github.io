@@ -1,0 +1,87 @@
+/* The button on the queue card, and the study screen it opens. Every color is one of the page's. */
+
+.study-now { display: none; }
+@media (scripting: enabled) {
+  .study-now { display: block; width: fit-content; min-height: 48px; margin: 0 auto; padding: 0 28px; border: 0; border-radius: 26px; background: var(--azure-fill); color: var(--on-fill); font: 500 .9375rem/1.3 "Roboto", sans-serif; cursor: pointer; }
+}
+
+/* While studying, the card gives way to the screen: the page's ground, with the verse on a card. */
+.tile.studying { padding: 0; background: none; box-shadow: none; }
+.tile.studying > :not(.study) { display: none; }
+.study { scroll-margin: 16px; }
+.study button { font-family: "Roboto", sans-serif; cursor: pointer; }
+.study button:disabled { background: var(--line-faint); color: var(--ink); cursor: default; }
+
+.study-top { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 8px; margin-bottom: 8px; }
+.study-title { grid-column: 2; text-align: center; }
+.study-close { display: grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); }
+.study-mic { grid-column: 3; display: grid; place-items: center; min-width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--muted); }
+.study-mic .icon { box-sizing: content-box; width: 18px; height: 18px; padding: 8px 12px; border: 1.5px solid var(--line-faint); border-radius: 20px; background: var(--empty); }
+.study-mic.on .icon { border-color: var(--azure-fill); background: var(--azure-fill); color: var(--on-fill); }
+
+.study-sheet { min-height: 12rem; padding: 16px 12px; background: var(--tile); border-radius: 20px; box-shadow: var(--shadow); }
+.study-centered { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; text-align: center; }
+.study .study-sheet p { color: var(--ink); }
+.study .study-sheet .study-verse { font-size: 1.125rem; line-height: 1.6; letter-spacing: 0; }
+.study .study-verse + .study-verse, .study .study-cue + .study-verse { margin-top: 8px; }
+.study .study-sheet .study-heard { color: var(--azure); }
+.study .study-sheet .study-muted { color: var(--muted); }
+.study .study-sheet .study-other { padding: 2px 6px; border: 1.5px solid var(--rubric); border-radius: 8px; color: var(--rubric); }
+.study .study-sheet .study-heading { font-size: 1rem; font-weight: 700; }
+.study .study-sheet .study-cue { margin: 8px 0; color: var(--rubric); font-size: 1rem; font-weight: 700; text-align: center; }
+
+/* A mistake: the verse's word boxed, what was heard above it. A forgiven one reads as the text, muted. */
+.study .study-mark { display: inline-flex; flex-direction: column; align-items: center; vertical-align: bottom; margin: 0; padding: 0 5px; border: 1.5px solid var(--rubric); border-radius: 8px; background: none; color: var(--ink); font: inherit; line-height: 1.45; }
+.study .study-whole { display: inline; text-align: left; }
+.study-note { color: var(--rubric); font-size: .6em; line-height: 1.3; }
+.study-caret > span:last-child { color: var(--rubric); }
+.study .study-mark[aria-pressed="true"] { border-color: transparent; color: var(--muted); }
+.study-mark[aria-pressed="true"] .study-note { display: none; }
+
+.study-done { margin: 0 0 8px; font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; }
+.study .study-sheet .study-stat { display: flex; flex-direction: column; align-items: center; font-size: .75rem; }
+.study-stat b { font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+.study .study-sheet .study-stat span { color: var(--muted); }
+.study .study-hero b { color: var(--ink); font-size: 3.5rem; }
+.study-stats { display: flex; justify-content: space-evenly; width: 100%; }
+.study .study-new b { color: var(--azure); }
+.study .study-due b { color: var(--verdigris); }
+.study .study-sheet .study-cleared { margin-top: 8px; font-size: .875rem; }
+
+.study-notice { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; padding: 12px 8px 4px 16px; background: var(--tile); border-radius: 16px; box-shadow: var(--shadow); }
+.study-notice > div { flex: 1; padding-bottom: 8px; }
+.study-notice progress { display: block; width: 100%; height: 10px; margin-top: 8px; accent-color: var(--azure-fill); }
+.study-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+.study-text { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--azure); font-size: .875rem; font-weight: 500; }
+
+.study-controls { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 16px; scroll-margin: 16px; }
+.study-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: start; width: 100%; }
+.study-pill { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 128px; min-height: 52px; padding: 0 20px; border: 0; border-radius: 26px; font-size: .875rem; font-weight: 500; }
+.study .study-primary:not(:disabled), .study .study-round { background: var(--azure-fill); color: var(--on-fill); box-shadow: 0 6px 12px color-mix(in srgb, var(--azure-fill) 40%, transparent); }
+.study .study-stop:not(:disabled) { background: var(--rubric-fill); box-shadow: 0 6px 12px color-mix(in srgb, var(--rubric-fill) 40%, transparent); }
+.study-pill .icon { width: 26px; height: 26px; }
+.study-recite { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.study-round { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%; }
+.study-outline { align-self: flex-start; min-height: 44px; padding: 0 24px; border: 1px solid var(--line); border-radius: 22px; background: none; color: var(--azure); font-size: .875rem; font-weight: 500; }
+/* It holds its place before it shows, so that nothing moves when it does. */
+.study-held { visibility: hidden; }
+.study .study-queue { justify-self: start; display: flex; gap: 2ch; padding: 8px 12px; border-radius: 8px; background: var(--empty); font: .875rem/1.4 monospace; }
+.study-queue .study-new { color: var(--azure); }
+.study-queue .study-learning { color: var(--rubric); }
+.study-queue .study-due { color: var(--verdigris); }
+.study-queue .current { text-decoration: underline 2px; text-underline-offset: 3px; }
+.study-side { justify-self: end; }
+.study-gate { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: .6875rem; font-weight: 500; }
+.study-gate > span:last-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
+.study-gate .icon { width: 16px; height: 16px; }
+.study-passed { color: var(--azure); }
+
+.study-grades { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.study-grade { display: flex; flex-direction: column; justify-content: center; align-items: stretch; min-height: 56px; padding: 18px 0 0; overflow: hidden; border: 0; border-radius: 12px; color: var(--on-fill); font-size: 1.125rem; font-weight: 500; }
+.study-grade small { min-height: 18px; font-size: .75rem; font-weight: 700; line-height: 18px; }
+.study-grade[data-suggested] small { background: var(--ink); color: var(--tile); }
+.study-again { background: var(--rubric-fill); }
+.study-hard { background: var(--gold); }
+.study .study-hard { color: var(--on-gold); }
+.study-good { background: var(--verdigris-fill); }
+.study-easy { background: var(--azure-fill); }
