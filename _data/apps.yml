@@ -8,7 +8,6 @@ intensions:
   description: A minimalist task manager and habit tracker that asks what matters most.
   store: https://play.google.com/store/apps/details?id=com.eudaimonialabs.inTensions
   feedback: intensions@intensions.app
-  documents_heading: Privacy and legal stuff
   documents:
     - title: Privacy Policy
       url: /intensions/privacy/
