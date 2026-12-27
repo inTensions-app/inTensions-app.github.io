@@ -37,8 +37,7 @@
 /* Shown once there is something to undo or redo; each keeps its place. */
 .bar-undo:disabled, .bar-redo:disabled { visibility: hidden; }
 
-/* The whole app stands in one column as wide as a phone. */
-.intensions .app-page .bar { gap: 0; width: 100%; max-width: 400px; margin-inline: auto; padding-right: max(4px, 56px - max(0px, 50vw - 200px)); }
+.intensions .app-page .bar { gap: 0; }
 
 .app-page .app-title {
   padding-top: clamp(16px, 7vh, 72px);
@@ -75,6 +74,11 @@
       animation-range: calc(clamp(16px, 7vh, 72px) + 40px) calc(clamp(16px, 7vh, 72px) + 88px);
     }
   }
+}
+/* With room for it, the title stands in the middle of the window, whatever the buttons beside it take. */
+@media (min-width: 560px) {
+  .intensions .bar .bar-scrolled { position: absolute; inset-inline: 0; line-height: 56px; top: 0; pointer-events: none; }
+  .bar .bar-scrolled + .bar-undo { margin-left: auto; }
 }
 @keyframes arrive { from { translate: 0 52px; } to { translate: 0 0; } }
 /* On the narrowest phones the buttons of the bar close up, as the app's do. */
