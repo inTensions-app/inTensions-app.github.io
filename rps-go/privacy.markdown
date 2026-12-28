@@ -4,7 +4,7 @@ title: Privacy Policy
 permalink: /rps-go/privacy/
 ---
 
-Effective date: 2026-12-23
+Effective date: 2026-12-27
 
 ## Who we are
 

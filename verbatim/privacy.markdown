@@ -4,7 +4,7 @@ title: Privacy Policy
 permalink: /verbatim/privacy/
 ---
 
-Effective date: 2026-12-24
+Effective date: 2026-12-27
 
 ## Who we are
 

@@ -4,7 +4,7 @@ title: Privacy Policy
 permalink: /intensions/privacy/
 ---
 
-Effective date: 2026-12-16
+Effective date: 2026-12-27
 
 inTensions is an Android to-do app. This policy explains what information the app handles, why, and what choices you have.
 

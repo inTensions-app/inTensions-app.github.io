@@ -4,7 +4,7 @@ title: Terms of Service
 permalink: /rps-go/terms/
 ---
 
-Effective date: 2026-12-23
+Effective date: 2026-12-27
 
 ## Who we are, and accepting these terms
 

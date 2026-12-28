@@ -4,7 +4,7 @@ title: Terms of Service
 permalink: /intensions/terms/
 ---
 
-Effective date: 2026-12-16
+Effective date: 2026-12-27
 
 ## Who we are, and accepting these terms
 
