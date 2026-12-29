@@ -156,3 +156,8 @@
 @media (max-width: 340px) {
   .room-app .card-actions { column-gap: 12px; }
 }
+
+/* Above the narrow windows the buttons stand side by side: the large words stop short of them. */
+@media (min-width: 901px) {
+  .card-intensions .detail { font-size: clamp(1.5rem, min((100vw - 216px) / 10.8, 7.4vw, 13svh), 7.5rem); }
+}
