@@ -1,5 +1,5 @@
 /* Moves the Eudaimonia Labs logo and icon under the pointer, on keyboard focus and on a tap.
-   The letters also lean away from a cursor near them, and the epsilon turns when the cursor comes onto its strokes.
+   The letters of the large word also lean away from a cursor near them, and the epsilon turns when the cursor comes onto its strokes.
    Works on every <svg data-logo> in the page; without it they stand at rest.
 
    Each part is a weight on a damped spring, so it keeps its speed when the direction changes midway.
@@ -28,8 +28,8 @@
     arc: ({ rank, alone }) => ({ wait: 0.09 * rank, hold: 0.3, to: alone ? -16 : -12, pull: 5, calm: 1 }),
   };
   // A letter leans away from the cursor by up to `far` units of the drawing, the nearer the more, and not at all from
-  // `reach` on. Closer to its middle than `soft` it leans less again, and so passes from one side to the other smoothly.
-  const LEAN = { far: { letter: 12, labs: 6 }, reach: 360, soft: 30, pull: 7, calm: 0.85 };
+  // `reach` on. LABS stays where it is. Closer to its middle than `soft` it leans less again, and so passes from one side to the other smoothly.
+  const LEAN = { far: { letter: 12, labs: 0 }, reach: 360, soft: 30, pull: 7, calm: 0.85 };
   // The epsilon's arcs go once around, one against the other, at the pace of the icon in the bar (.turn in site.css).
   // Only a movement of the cursor onto its strokes starts them. A round once begun is finished, also when the opening word
   // takes the epsilon away from the cursor. Where the cursor stayed on it, the arcs turn back as it leaves.
