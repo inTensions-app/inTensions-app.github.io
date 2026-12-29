@@ -1,8 +1,9 @@
 /* Moves the Eudaimonia Labs logo and icon under the pointer, on keyboard focus and on a tap.
+   The letters also lean away from a cursor near them.
    Works on every <svg data-logo> in the page; without it they stand at rest.
 
    Each part is a weight on a damped spring, so it keeps its speed when the direction changes midway.
-   Letters only move sideways; the two arcs of the epsilon also turn, each around its own middle. */
+   The word opens sideways; the two arcs of the epsilon also turn, each around its own middle. */
 (() => {
   "use strict";
 
@@ -26,6 +27,9 @@
     labs: () => ({ pull: 4.8, calm: 1 }),
     arc: ({ rank, alone }) => ({ wait: 0.09 * rank, hold: 0.3, to: alone ? -16 : -12, pull: 5, calm: 1 }),
   };
+  // A letter leans away from the cursor by up to `far` units of the drawing, the nearer the more, and not at all from
+  // `reach` on. Closer to its middle than `soft` it leans less again, and so passes from one side to the other smoothly.
+  const LEAN = { far: { letter: 12, labs: 6 }, reach: 360, soft: 30, pull: 7, calm: 0.85 };
   const TAP_HOLD = 1500; // milliseconds a tap keeps it open
   const STEP = 1 / 500; // seconds per step of the springs
   const api = { speed: 1, start };
@@ -46,10 +50,11 @@
     ownIds(svg);
 
     // Springs: `at` runs from 0 (at rest) to 1 (open); for an arc it is how many degrees it turned.
+    const weight = () => ({ at: 0, speed: 0, aim: 0, goal: 0 });
     const alone = !svg.querySelector("[data-part='2']");
     const springs = new Map();
     const spring = (key, kind, rank, far = 0, color = 0) => {
-      if (!springs.has(key)) springs.set(key, { kind, rank, far, color, alone, at: 0, speed: 0, aim: 0, goal: 0, plan: [] });
+      if (!springs.has(key)) springs.set(key, { ...weight(), kind, rank, far, color, alone, plan: [] });
       return springs.get(key);
     };
     const parts = [...svg.querySelectorAll("[data-part]")].map((el) => {
@@ -70,11 +75,22 @@
       s.outer = next(1);
       s.inner = Math.sign(next(-1)?.far) === side ? next(-1) : undefined;
     }
+    for (const s of springs.values()) s.rule = BACK[s.kind](s);
+
+    // What the cursor moves: each letter around its middle
+    const letters = [...new Set(parts.map(({ slide }) => slide))].map((slide) => {
+      const own = parts.filter((part) => part.slide === slide && !part.el.closest("defs"));
+      const boxes = own.map(({ el }) => el.getBBox());
+      const middle = (from, size) => boxes.reduce((sum, box) => sum + box[from] + box[size] / 2, 0) / boxes.length;
+      return Object.assign(slide, { x: own[0].x, midX: middle("x", "width"), midY: middle("y", "height"), leanX: weight(), leanY: weight() });
+    });
+    const leans = letters.flatMap(({ leanX, leanY }) => [leanX, leanY]);
+    let cursor, seen = false; // the mouse on the screen, and whether the logo is there too
     let open = false, clock = 0, last = 0, frame = 0;
 
     function draw() {
       for (const { el, x, slide, center, turn, way } of parts) {
-        const move = `translate(${(x * slide.at).toFixed(3)} 0)`;
+        const move = `translate(${(x * slide.at + slide.leanX.at).toFixed(3)} ${slide.leanY.at.toFixed(3)})`;
         el.setAttribute("transform", turn ? `${move} rotate(${(way * turn.at).toFixed(3)} ${center})` : move);
       }
     }
@@ -86,6 +102,30 @@
       return Math.min(1, Math.max((lead.at * way - slack) / (way - slack), s.at));
     }
 
+    /** Tell the letters where the cursor is. */
+    function feel() {
+      if (!seen || !cursor || still.matches) {
+        for (const s of leans) s.goal = 0;
+        return;
+      }
+      const at = new DOMPoint(...cursor).matrixTransform(svg.getScreenCTM().inverse());
+      for (const s of letters) {
+        const x = s.midX + s.x * s.at - at.x, y = s.midY - at.y;
+        const away = Math.hypot(x, y);
+        const push = LEAN.far[s.kind] * Math.max(0, 1 - (away / LEAN.reach) ** 2) ** 2 / Math.hypot(away, LEAN.soft);
+        s.leanX.goal = x * push;
+        s.leanY.goal = y * push;
+      }
+    }
+
+    /** Move a weight on for one step. */
+    function advance(s, { pull, calm }) {
+      s.aim += (s.goal - s.aim) * (1 - Math.exp(-40 * STEP)); // takes the edge off the start
+      s.speed += (pull ** 2 * (s.aim - s.at) - 2 * calm * pull * s.speed) * STEP;
+      s.at += s.speed * STEP;
+    }
+    const moves = (s, goal, near) => Math.abs(s.at - goal) > near || Math.abs(s.speed) > 10 * near;
+
     function step() {
       clock += STEP;
       let busy = false;
@@ -93,11 +133,12 @@
         const { rule } = s;
         while (s.plan.length && clock >= s.plan[0].when) s.goal = s.plan.shift().goal;
         if (rule.behind) s.goal = drawn(s, s[rule.behind], rule.behind);
-        s.aim += (s.goal - s.aim) * (1 - Math.exp(-40 * STEP)); // takes the edge off the start
-        s.speed += (rule.pull ** 2 * (s.aim - s.at) - 2 * rule.calm * rule.pull * s.speed) * STEP;
-        s.at += s.speed * STEP;
-        const near = s.kind === "arc" ? 0.02 : 2e-4;
-        busy ||= s.plan.length > 0 || Math.abs(s.at - (s.kind === "arc" ? s.goal : +open)) > near || Math.abs(s.speed) > 10 * near;
+        advance(s, rule);
+        busy ||= s.plan.length > 0 || (s.kind === "arc" ? moves(s, s.goal, 0.02) : moves(s, +open, 2e-4));
+      }
+      for (const lean of leans) {
+        advance(lean, LEAN);
+        busy ||= moves(lean, lean.goal, 0.02);
       }
       return busy;
     }
@@ -107,6 +148,7 @@
         const goal = s.kind === "arc" ? 0 : +open;
         Object.assign(s, { at: goal, aim: goal, goal, speed: 0, plan: [] });
       }
+      for (const s of leans) Object.assign(s, { at: s.goal, aim: s.goal, speed: 0 });
       draw();
       frame = 0;
     }
@@ -115,9 +157,21 @@
       let busy = true;
       const until = clock + Math.min(now - last, 50) / 1000 * api.speed;
       last = now;
+      feel();
       while (busy && clock < until) busy = step();
       if (!busy) return settle();
       draw();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function run() {
+      if (still.matches) {
+        cancelAnimationFrame(frame);
+        feel();
+        return settle();
+      }
+      if (frame) return;
+      last = performance.now();
       frame = requestAnimationFrame(tick);
     }
 
@@ -127,10 +181,6 @@
       // the area that feels the pointer grows with the word
       hit.setAttribute("x", open ? hit.dataset.openX : hit.dataset.x);
       hit.setAttribute("width", open ? hit.dataset.openWidth : hit.dataset.width);
-      if (still.matches) {
-        cancelAnimationFrame(frame);
-        return settle();
-      }
       for (const s of springs.values()) {
         s.rule = (open ? OUT : BACK)[s.kind](s);
         const { wait = 0, hold, to, behind } = s.rule;
@@ -138,11 +188,19 @@
           ? [{ when: clock + wait, goal: to }, { when: clock + wait + hold, goal: 0 }]
           : behind ? [] : [{ when: clock + wait * Math.abs(open - s.at), goal: +open }];
       }
-      if (!frame) {
-        last = performance.now();
-        frame = requestAnimationFrame(tick);
-      }
+      run();
     }
+
+    // The letters feel the cursor wherever it is on the screen, but only while they are there themselves.
+    function wake() {
+      if (frame) return; // each frame asks by itself
+      feel();
+      if (leans.some((s) => s.at !== s.goal)) run();
+    }
+    new IntersectionObserver((entries) => { seen = entries.at(-1).isIntersecting; wake(); }).observe(svg);
+    addEventListener("pointermove", (e) => { if (e.pointerType !== "touch") { cursor = [e.clientX, e.clientY]; wake(); } });
+    addEventListener("scroll", wake, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => { cursor = undefined; wake(); });
 
     // Reasons to be open
     const hit = svg.querySelector("[data-open-width]");
