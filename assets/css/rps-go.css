@@ -83,6 +83,7 @@ a.band:focus-visible { outline: 4px solid var(--on-board); outline-offset: -4px;
 /* The badge stands under its words, its clear space around it: its edge in line with them. */
 .band-get { flex-direction: column; align-items: flex-start; justify-content: center; padding-top: 16px; padding-bottom: 4px; }
 .band-get .stores { margin-left: -11px; }
+.band-get .store-soon { padding-bottom: 12px; font-weight: 500; }
 /* A band that cannot be pressed yet, as the app draws one: its words in the color of the board's lines. */
 .band[aria-disabled="true"] { color: var(--line); cursor: default; }
 

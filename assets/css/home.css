@@ -48,7 +48,7 @@
    the scrolling stops a little off. */
 .room-app { min-height: 130vh; min-height: 130svh; padding-block: 27vh; padding-block: 27svh; }
 .room-app:has(.card-more:focus-visible) { outline: 3px solid; outline-offset: -6px; }
-.room-app > .caption { grid-row: 2; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 1.2fr) auto; gap: 12px clamp(24px, 4vw, 64px); align-items: end; }
+.room-app > .caption { grid-row: 2; display: grid; grid-template-columns: minmax(max-content, 1fr) minmax(0, 1.2fr) fit-content(24rem); gap: 12px clamp(24px, 4vw, 64px); align-items: end; }
 /* The link covers the room: its row lies over whatever the drawing positions or moves, the badge over the link. */
 .room-app > .caption { z-index: 1; }
 .room-app .card-actions .stores { z-index: auto; }
@@ -64,7 +64,9 @@
 .card-more::after { content: ""; position: absolute; inset: 0; }
 .card-more:focus-visible { outline: none; }
 .room-app:hover .card-more { text-decoration: underline; text-underline-offset: 4px; }
-.card-more, .card-soon { padding-block: 11px; line-height: 1.4; }
+.card-more { padding-block: 11px; line-height: 1.4; }
+/* Under the badges and Learn more, without widening their column. */
+.card-actions .store-soon { order: 1; width: 0; min-width: 100%; }
 
 /* inTensions: what matters goes to the top, and the worry is crossed out on the way. */
 
@@ -107,7 +109,7 @@
 .card-rps-go .card-more { background: var(--board); color: var(--on-board); text-decoration: none; transition: padding .12s linear; }
 .card-rps-go:hover .card-more { padding-left: 28px; text-decoration: none; }
 .card-rps-go:active .card-more { padding-left: 36px; }
-.card-rps-go .card-soon { background: var(--strong); color: var(--on-strong); }
+.card-rps-go .card-actions > .store-soon { display: block; min-height: 0; padding-block: 8px; font-size: .9375rem; font-weight: 500; line-height: 1.4; }
 @media (prefers-reduced-motion: no-preference) {
   .card-rps-go:is(:hover, :focus-within, .active) .mover { transform: translateX(100px); }
   .card-rps-go:is(:hover, :focus-within, .active) .last { opacity: 1; }
@@ -118,6 +120,8 @@
   .room-app .card-actions { margin-top: 8px; }
   .card-rps-go > .caption { padding-bottom: 3px; }
   .card-rps-go .card-actions { flex-direction: column; align-items: stretch; margin: 8px calc(-1 * clamp(20px, 4vw, 56px)) 0; }
+  /* In a column it stands right under the badges. */
+  .card-rps-go .card-actions > .store-soon { order: 0; width: auto; min-width: 0; }
   .card-rps-go .card-actions > * { padding-inline: clamp(20px, 4vw, 56px); }
 }
 

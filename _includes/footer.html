@@ -16,7 +16,8 @@
   <button class="statistics" type="button" popovertarget="consent">Usage statistics</button>
   {%- endif %}
   <p>&copy; {{ 'now' | date: "%Y" }} Eudaimonia Labs LLC</p>
-  {%- if page.url == "/" or app.store %}
+  {%- assign play = app.stores | where: "store", "google-play" | first %}
+  {%- if page.url == "/" or play.url %}
   <p class="trademark">Google Play and the Google Play logo are trademarks of Google LLC.</p>
   {%- endif %}
 </footer>

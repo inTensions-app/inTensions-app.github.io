@@ -1,0 +1,16 @@
+# The stores an app can be listed in. _data/apps.yml says which.
+# name: the store as it is written in a sentence.
+# badge, alt, width, height: the store's official picture, unchanged and kept in assets/images/badges, and the size it
+#   is shown at. Needed once an app has a url there.
+# clear_space: true if the picture holds the clear space its store asks for. The others get it from the style sheet.
+
+app-store:
+  name: the App Store
+
+google-play:
+  name: Google Play
+  badge: /assets/images/badges/google-play.png
+  alt: Get it on Google Play
+  width: 181
+  height: 70
+  clear_space: true
