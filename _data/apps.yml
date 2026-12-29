@@ -6,17 +6,6 @@
 # feedback: the address the app itself sends feedback to.
 # documents: every legal document of the app. They stand at the foot of each of its pages.
 
-intensions:
-  name: inTensions
-  description: A minimalist task manager and habit tracker that asks what matters most.
-  store: https://play.google.com/store/apps/details?id=com.eudaimonialabs.inTensions
-  feedback: intensions@intensions.app
-  documents:
-    - title: Privacy Policy
-      url: /intensions/privacy/
-    - title: Terms of Service
-      url: /intensions/terms/
-
 verbatim:
   name: Verbatim - Bible Memory
   description: Memorize what matters. Bible memorization through spaced repetition and offline voice recognition.
@@ -28,6 +17,17 @@ verbatim:
       url: /verbatim/privacy/
     - title: Terms of Service
       url: /verbatim/terms/
+
+intensions:
+  name: inTensions
+  description: A minimalist task manager and habit tracker that asks what matters most.
+  store: https://play.google.com/store/apps/details?id=com.eudaimonialabs.inTensions
+  feedback: intensions@intensions.app
+  documents:
+    - title: Privacy Policy
+      url: /intensions/privacy/
+    - title: Terms of Service
+      url: /intensions/terms/
 
 rps-go:
   name: RPS-Go
