@@ -2,7 +2,7 @@
    Works on every <svg data-logo> in the page; without it they stand at rest.
 
    Each part is a weight on a damped spring, so it keeps its speed when the direction changes midway.
-   Letters only move sideways; the two arcs of the epsilon also turn, each around its own middle, or slide. */
+   Letters only move sideways; the two arcs of the epsilon also turn, each around its own middle. */
 (() => {
   "use strict";
 
@@ -10,14 +10,12 @@
      wait: seconds before it starts; pull: how strongly it is drawn; calm: 1 comes to rest without passing the mark.
      behind: it does not start by itself. "outer": the next letter outward draws it along once the thread between them
      is taut; "inner": the next letter inward gathers it in.
-     An arc goes as far as `to` for `hold` seconds, then home: degrees if ARCS is "turn", units of the drawing if it is
-     "slide"; above 0 the upper arc goes left and the lower one right.
+     An arc goes as far as `to` degrees for `hold` seconds, then home; above 0 the upper arc goes left and the lower one right.
      It may ask for rank, a letter's place from the middle of the word (0) to its end (4), or 0 and 1 for the upper and
      the lower arc; for color, 0 (teal) or 1 (red); for outer and inner, the neighbors; for alone, true in the icon, which has no letters to wait for. */
   // The word breathes open from its middle, and the farther out a letter is, the later and heavier it goes. As the
   // epsilon arrives, its arcs part like lips and close again. The word closes in one long, calm breath, with a small
   // nod of the arcs the other way.
-  const ARCS = "turn";
   const OUT = {
     letter: ({ rank }) => ({ wait: 0.045 * rank, pull: 10 - 0.95 * rank, calm: 0.9 }),
     labs: ({ rank }) => ({ wait: 0.26 + 0.08 * rank, pull: 5.5, calm: 1 }),
@@ -47,7 +45,7 @@
     svg.dataset.started = "yes";
     ownIds(svg);
 
-    // Springs: `at` runs from 0 (at rest) to 1 (open); for an arc it is how far it turned or slid.
+    // Springs: `at` runs from 0 (at rest) to 1 (open); for an arc it is how many degrees it turned.
     const alone = !svg.querySelector("[data-part='2']");
     const springs = new Map();
     const spring = (key, kind, rank, far = 0, color = 0) => {
@@ -76,9 +74,8 @@
 
     function draw() {
       for (const { el, x, slide, center, turn, way } of parts) {
-        const own = turn && ARCS === "slide" ? way * turn.at : 0;
-        const move = `translate(${(x * slide.at + own).toFixed(3)} 0)`;
-        el.setAttribute("transform", turn && ARCS === "turn" ? `${move} rotate(${(way * turn.at).toFixed(3)} ${center})` : move);
+        const move = `translate(${(x * slide.at).toFixed(3)} 0)`;
+        el.setAttribute("transform", turn ? `${move} rotate(${(way * turn.at).toFixed(3)} ${center})` : move);
       }
     }
 
