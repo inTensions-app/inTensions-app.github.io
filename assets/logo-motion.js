@@ -1,5 +1,5 @@
 /* Moves the Eudaimonia Labs logo and icon under the pointer, on keyboard focus and on a tap.
-   The letters also lean away from a cursor near them.
+   The letters also lean away from a cursor near them, and the epsilon turns while the cursor is on its strokes.
    Works on every <svg data-logo> in the page; without it they stand at rest.
 
    Each part is a weight on a damped spring, so it keeps its speed when the direction changes midway.
@@ -30,6 +30,9 @@
   // A letter leans away from the cursor by up to `far` units of the drawing, the nearer the more, and not at all from
   // `reach` on. Closer to its middle than `soft` it leans less again, and so passes from one side to the other smoothly.
   const LEAN = { far: { letter: 12, labs: 6 }, reach: 360, soft: 30, pull: 7, calm: 0.85 };
+  // The epsilon's arcs go once around, one against the other, at the pace of the icon in the bar (.turn in site.css).
+  const TURN = { pull: 5.5, calm: 0.9 };
+  const NEAR_STROKE = 3; // units beside a stroke that still count as on it
   const TAP_HOLD = 1500; // milliseconds a tap keeps it open
   const STEP = 1 / 500; // seconds per step of the springs
   const api = { speed: 1, start };
@@ -77,7 +80,7 @@
     }
     for (const s of springs.values()) s.rule = BACK[s.kind](s);
 
-    // What the cursor moves: each letter around its middle
+    // What the cursor moves: each letter around its middle, and the epsilon by its shape
     const letters = [...new Set(parts.map(({ slide }) => slide))].map((slide) => {
       const own = parts.filter((part) => part.slide === slide && !part.el.closest("defs"));
       const boxes = own.map(({ el }) => el.getBBox());
@@ -85,13 +88,19 @@
       return Object.assign(slide, { x: own[0].x, midX: middle("x", "width"), midY: middle("y", "height"), leanX: weight(), leanY: weight() });
     });
     const leans = letters.flatMap(({ leanX, leanY }) => [leanX, leanY]);
+    const arcs = parts.filter(({ turn }) => turn);
+    const epsilon = arcs[0].slide;
+    const strokes = [...new Set(arcs.map(({ el }) => el.getAttribute("href")))].map((id) => new Path2D(svg.querySelector(id).getAttribute("d")));
+    const pen = document.createElement("canvas").getContext("2d");
+    pen.lineWidth = 2 * NEAR_STROKE;
+    const turning = weight(); // 0 at rest, 1 once around
     let cursor, seen = false; // the mouse on the screen, and whether the logo is there too
     let open = false, clock = 0, last = 0, frame = 0;
 
     function draw() {
       for (const { el, x, slide, center, turn, way } of parts) {
         const move = `translate(${(x * slide.at + slide.leanX.at).toFixed(3)} ${slide.leanY.at.toFixed(3)})`;
-        el.setAttribute("transform", turn ? `${move} rotate(${(way * turn.at).toFixed(3)} ${center})` : move);
+        el.setAttribute("transform", turn ? `${move} rotate(${(way * (turn.at + 360 * turning.at)).toFixed(3)} ${center})` : move);
       }
     }
 
@@ -102,10 +111,10 @@
       return Math.min(1, Math.max((lead.at * way - slack) / (way - slack), s.at));
     }
 
-    /** Tell the letters where the cursor is. */
+    /** Tell the letters and the epsilon where the cursor is. */
     function feel() {
       if (!seen || !cursor || still.matches) {
-        for (const s of leans) s.goal = 0;
+        for (const s of [...leans, turning]) s.goal = 0;
         return;
       }
       const at = new DOMPoint(...cursor).matrixTransform(svg.getScreenCTM().inverse());
@@ -116,6 +125,8 @@
         s.leanX.goal = x * push;
         s.leanY.goal = y * push;
       }
+      const x = at.x - epsilon.x * epsilon.at - epsilon.leanX.at, y = at.y - epsilon.leanY.at;
+      turning.goal = +strokes.some((arc) => pen.isPointInPath(arc, x, y) || pen.isPointInStroke(arc, x, y));
     }
 
     /** Move a weight on for one step. */
@@ -140,6 +151,8 @@
         advance(lean, LEAN);
         busy ||= moves(lean, lean.goal, 0.02);
       }
+      advance(turning, TURN);
+      busy ||= moves(turning, turning.goal, 2e-4);
       return busy;
     }
 
@@ -148,7 +161,7 @@
         const goal = s.kind === "arc" ? 0 : +open;
         Object.assign(s, { at: goal, aim: goal, goal, speed: 0, plan: [] });
       }
-      for (const s of leans) Object.assign(s, { at: s.goal, aim: s.goal, speed: 0 });
+      for (const s of [...leans, turning]) Object.assign(s, { at: s.goal, aim: s.goal, speed: 0 });
       draw();
       frame = 0;
     }
@@ -195,7 +208,7 @@
     function wake() {
       if (frame) return; // each frame asks by itself
       feel();
-      if (leans.some((s) => s.at !== s.goal)) run();
+      if ([...leans, turning].some((s) => s.at !== s.goal)) run();
     }
     new IntersectionObserver((entries) => { seen = entries.at(-1).isIntersecting; wake(); }).observe(svg);
     addEventListener("pointermove", (e) => { if (e.pointerType !== "touch") { cursor = [e.clientX, e.clientY]; wake(); } });
