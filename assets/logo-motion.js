@@ -1,5 +1,5 @@
 /* Moves the Eudaimonia Labs logo and icon under the pointer, on keyboard focus and on a tap.
-   The letters also lean away from a cursor near them, and the epsilon turns while the cursor is on its strokes.
+   The letters also lean away from a cursor near them, and the epsilon turns when the cursor comes onto its strokes.
    Works on every <svg data-logo> in the page; without it they stand at rest.
 
    Each part is a weight on a damped spring, so it keeps its speed when the direction changes midway.
@@ -31,6 +31,8 @@
   // `reach` on. Closer to its middle than `soft` it leans less again, and so passes from one side to the other smoothly.
   const LEAN = { far: { letter: 12, labs: 6 }, reach: 360, soft: 30, pull: 7, calm: 0.85 };
   // The epsilon's arcs go once around, one against the other, at the pace of the icon in the bar (.turn in site.css).
+  // Only a movement of the cursor onto its strokes starts them. A round once begun is finished, also when the opening word
+  // takes the epsilon away from the cursor. Where the cursor stayed on it, the arcs turn back as it leaves.
   const TURN = { pull: 5.5, calm: 0.9 };
   const NEAR_STROKE = 3; // units beside a stroke that still count as on it
   const TAP_HOLD = 1500; // milliseconds a tap keeps it open
@@ -94,6 +96,8 @@
     const pen = document.createElement("canvas").getContext("2d");
     pen.lineWidth = 2 * NEAR_STROKE;
     const turning = weight(); // 0 at rest, 1 once around
+    let moved = false; // the cursor or the page, since the last look
+    let stayed = false; // the cursor, on the epsilon until the round was done
     let cursor, seen = false; // the mouse on the screen, and whether the logo is there too
     let open = false, clock = 0, last = 0, frame = 0;
 
@@ -113,20 +117,37 @@
 
     /** Tell the letters and the epsilon where the cursor is. */
     function feel() {
-      if (!seen || !cursor || still.matches) {
-        for (const s of [...leans, turning]) s.goal = 0;
-        return;
-      }
-      const at = new DOMPoint(...cursor).matrixTransform(svg.getScreenCTM().inverse());
+      const at = seen && cursor && !still.matches && new DOMPoint(...cursor).matrixTransform(svg.getScreenCTM().inverse());
       for (const s of letters) {
-        const x = s.midX + s.x * s.at - at.x, y = s.midY - at.y;
+        const x = at ? s.midX + s.x * s.at - at.x : 0, y = at ? s.midY - at.y : 0;
         const away = Math.hypot(x, y);
         const push = LEAN.far[s.kind] * Math.max(0, 1 - (away / LEAN.reach) ** 2) ** 2 / Math.hypot(away, LEAN.soft);
         s.leanX.goal = x * push;
         s.leanY.goal = y * push;
       }
-      const x = at.x - epsilon.x * epsilon.at - epsilon.leanX.at, y = at.y - epsilon.leanY.at;
-      turning.goal = +strokes.some((arc) => pen.isPointInPath(arc, x, y) || pen.isPointInStroke(arc, x, y));
+      turn(at && touches(at));
+      moved = false;
+    }
+
+    /** Whether a point is on the epsilon where it is now, its arcs seen as at rest. */
+    function touches({ x, y }) {
+      const place = [x - epsilon.x * epsilon.at - epsilon.leanX.at, y - epsilon.leanY.at];
+      return strokes.some((arc) => pen.isPointInPath(arc, ...place) || pen.isPointInStroke(arc, ...place));
+    }
+
+    function turn(on) {
+      if (on && moved && turning.goal === 0) {
+        turning.goal = 1;
+        stayed = false;
+      }
+      if (turning.goal === 0 || turning.at < 0.99) return;
+      if (on) stayed = true;
+      else if (!stayed) {
+        // once around looks as at rest: from here on it is
+        turning.at--;
+        turning.aim--;
+        turning.goal = 0;
+      } else if (moved) turning.goal = 0;
     }
 
     /** Move a weight on for one step. */
@@ -181,6 +202,7 @@
       if (still.matches) {
         cancelAnimationFrame(frame);
         feel();
+        turning.goal = 0;
         return settle();
       }
       if (frame) return;
@@ -206,6 +228,7 @@
 
     // The letters feel the cursor wherever it is on the screen, but only while they are there themselves.
     function wake() {
+      moved = true;
       if (frame) return; // each frame asks by itself
       feel();
       if ([...leans, turning].some((s) => s.at !== s.goal)) run();
