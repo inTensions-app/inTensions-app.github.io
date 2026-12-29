@@ -4,7 +4,7 @@ title: Privacy Policy
 permalink: /verbatim/privacy/
 ---
 
-Effective date: 2026-12-27
+Effective date: 2026-12-29
 
 ## Who we are
 
@@ -51,18 +51,12 @@ Protecting sign-in: our legitimate interest in a secure, working app (Article 6(
 
 ## Who receives data
 
-- Supabase stores accounts, synced data, and purchase records for us in the United States (Oregon).
-- Resend sends our sign-in emails.
-- Cloudflare (Turnstile) receives your IP address and browser information when you sign in, to check that you are not a robot.
+- Companies that provide our hosting, sign-in emails, analytics, and support tools.
 - RevenueCat receives device information, your account ID, and your purchases.
-- Google Play takes payments under its own policy.
-- PostHog, our analytics provider, processes analytics on our behalf and stores it in the United States.
-- Amazon Web Services (CloudFront) passes analytics from the app to PostHog.
-- GitLab hosts our downloadable files and reports, so it receives your IP address when you update or download a version.
+- Cloudflare receives your IP address and browser information when you sign in, to check that you are not a robot. See its [Turnstile Privacy Addendum](https://www.cloudflare.com/turnstile-privacy-policy/).
+- The app store takes payments under its own policy.
 
-Analytics data is transferred to the United States under our data processing agreement with PostHog, which includes the European Commission's Standard Contractual Clauses (with the UK and Swiss versions), and under PostHog's participation in the EU-US Data Privacy Framework and its UK and Swiss extensions.
-
-Supabase, Resend, Cloudflare, and RevenueCat process data for us in the United States and other countries under data processing agreements that include the European Commission's Standard Contractual Clauses.
+These companies process data in the United States and other countries, under the European Commission's Standard Contractual Clauses (with the UK and Swiss versions) or the EU-US Data Privacy Framework (with its UK and Swiss extensions). Email us for a copy.
 
 ## Retention and security
 
