@@ -19,6 +19,8 @@
 
 /* The name. */
 
+/* A finger moves the logo's letters sideways; up and down, and with two fingers, it still scrolls and zooms. */
+.room:not(.room-app) { touch-action: pan-y pinch-zoom; }
 .logo { display: grid; place-items: center; line-height: 0; }
 /* The letters move up to 18% of the logo's width past each of its sides. */
 .logo svg { display: block; width: min(72%, 190vh); height: auto; }

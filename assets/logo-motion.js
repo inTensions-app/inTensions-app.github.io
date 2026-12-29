@@ -1,5 +1,6 @@
-/* Moves the Eudaimonia Labs logo and icon under the pointer, on keyboard focus and on a tap.
-   The letters of the large word also lean away from a cursor near them, and the epsilon turns when the cursor comes onto its strokes.
+/* Moves the Eudaimonia Labs logo and icon under the pointer, under a finger, on keyboard focus and on a tap.
+   The letters of the large word also lean away from a cursor or finger near them, and the epsilon turns when the cursor
+   comes onto its strokes or a finger onto the letter.
    Works on every <svg data-logo> in the page; without it they stand at rest.
 
    Each part is a weight on a damped spring, so it keeps its speed when the direction changes midway.
@@ -36,6 +37,7 @@
   const TURN = { pull: 5.5, calm: 0.9 };
   const NEAR_STROKE = 3; // units beside a stroke that still count as on it
   const TAP_HOLD = 1500; // milliseconds a tap keeps it open
+  const TAP_SLOP = 10; // pixels a finger may wander and still have tapped
   const STEP = 1 / 500; // seconds per step of the springs
   const api = { speed: 1, start };
   const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -93,12 +95,18 @@
     const arcs = parts.filter(({ turn }) => turn);
     const epsilon = arcs[0].slide;
     const strokes = [...new Set(arcs.map(({ el }) => el.getAttribute("href")))].map((id) => new Path2D(svg.querySelector(id).getAttribute("d")));
+    const boxes = arcs.filter(({ el }) => !el.closest("defs")).map(({ el }) => el.getBBox());
+    const letter = {
+      left: Math.min(...boxes.map((box) => box.x)), right: Math.max(...boxes.map((box) => box.x + box.width)),
+      top: Math.min(...boxes.map((box) => box.y)), bottom: Math.max(...boxes.map((box) => box.y + box.height)),
+    };
     const pen = document.createElement("canvas").getContext("2d");
     pen.lineWidth = 2 * NEAR_STROKE;
     const turning = weight(); // 0 at rest, 1 once around
     let moved = false; // the cursor or the page, since the last look
     let stayed = false; // the cursor, on the epsilon until the round was done
-    let cursor, seen = false; // the mouse on the screen, and whether the logo is there too
+    let cursor, seen = false; // the mouse or finger on the screen, and whether the logo is there too
+    let finger; // where the finger came down and whether it was dragged, while it is on the screen
     let open = false, clock = 0, last = 0, frame = 0;
 
     function draw() {
@@ -129,9 +137,11 @@
       moved = false;
     }
 
-    /** Whether a point is on the epsilon where it is now, its arcs seen as at rest. */
+    /** Whether a point is on the epsilon where it is now, its arcs seen as at rest: for the cursor on its strokes, for a
+        finger, which is blunter, anywhere on the letter. */
     function touches({ x, y }) {
       const place = [x - epsilon.x * epsilon.at - epsilon.leanX.at, y - epsilon.leanY.at];
+      if (finger) return place[0] >= letter.left && place[0] <= letter.right && place[1] >= letter.top && place[1] <= letter.bottom;
       return strokes.some((arc) => pen.isPointInPath(arc, ...place) || pen.isPointInStroke(arc, ...place));
     }
 
@@ -229,12 +239,19 @@
     // The letters feel the cursor wherever it is on the screen, but only while they are there themselves.
     function wake() {
       moved = true;
-      if (frame) return; // each frame asks by itself
+      if (!frame) sense(); // each frame asks by itself
+    }
+
+    function sense() {
+      moved = true;
       feel();
-      if ([...leans, turning].some((s) => s.at !== s.goal)) run();
+      if (!frame && [...leans, turning].some((s) => s.at !== s.goal)) run();
     }
     new IntersectionObserver((entries) => { seen = entries.at(-1).isIntersecting; wake(); }).observe(svg);
-    addEventListener("pointermove", (e) => { if (e.pointerType !== "touch") { cursor = [e.clientX, e.clientY]; wake(); } });
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "touch") { cursor = [e.clientX, e.clientY]; wake(); }
+      else if (finger && e.isPrimary) follow(e);
+    });
     addEventListener("scroll", wake, { passive: true });
     document.documentElement.addEventListener("pointerleave", () => { cursor = undefined; wake(); });
 
@@ -247,12 +264,35 @@
     const update = () => go(over || focused || tapped !== 0);
     svg.addEventListener("pointerover", (e) => { if (e.pointerType !== "touch") { over = true; update(); } });
     svg.addEventListener("pointerout", (e) => { if (e.pointerType !== "touch" && !svg.contains(e.relatedTarget)) { over = false; update(); } });
-    svg.addEventListener("pointerup", (e) => {
-      if (e.pointerType !== "touch") return;
-      clearTimeout(tapped);
-      tapped = setTimeout(() => { tapped = 0; update(); }, TAP_HOLD / api.speed);
+
+    // A finger on the screen is a cursor: the word opens while it is on the logo, and the letters feel it. The browser
+    // cancels it when it starts to scroll, and all goes back as when a cursor leaves.
+    const on = (e) => svg.contains(document.elementFromPoint(e.clientX, e.clientY));
+    function follow(e) {
+      finger.dragged ||= Math.hypot(e.clientX - finger.x, e.clientY - finger.y) > TAP_SLOP;
+      cursor = [e.clientX, e.clientY];
+      over = seen && on(e);
       update();
+      sense(); // at once: a tap can be over before the next frame
+    }
+    function lift(e) {
+      if (!finger || !e.isPrimary || e.pointerType !== "touch") return;
+      if (e.type === "pointerup" && !finger.dragged && on(e)) {
+        clearTimeout(tapped);
+        tapped = setTimeout(() => { tapped = 0; update(); }, TAP_HOLD / api.speed);
+      }
+      finger = cursor = undefined;
+      over = false;
+      update();
+      wake();
+    }
+    addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "touch" || !e.isPrimary) return;
+      finger = { x: e.clientX, y: e.clientY, dragged: false };
+      follow(e);
     });
+    addEventListener("pointerup", lift);
+    addEventListener("pointercancel", lift);
     holder.addEventListener("focus", () => { focused = holder.matches(":focus-visible"); update(); });
     holder.addEventListener("blur", () => { focused = false; update(); });
   }
