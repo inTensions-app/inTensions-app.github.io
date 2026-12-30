@@ -4,7 +4,7 @@ title: Privacy Policy
 permalink: /verbatim/privacy/
 ---
 
-Effective date: 2026-12-29
+Effective date: 2026-12-30
 
 ## Who we are
 
@@ -64,7 +64,7 @@ Account data is kept until the account is deleted. Analytics events are deleted 
 
 ## Deleting your account
 
-In Verbatim, open Settings, tap your email address, then "Manage account", then "Delete account". This deletes your account in every Eudaimonia Labs app. See [Delete your account](/delete-account/) for what is deleted and how to do it without the app.
+In Verbatim, open Settings, then "Manage account", then "Delete account". This deletes your account in Verbatim only. See [Delete your account](/delete-account/) for what is deleted and how to do it without the app.
 
 ## Your rights
 

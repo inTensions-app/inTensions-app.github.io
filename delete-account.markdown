@@ -4,17 +4,17 @@ title: Delete Your Account
 permalink: /delete-account/
 ---
 
-One Eudaimonia Labs account serves Verbatim - Bible Memory, inTensions, and RPS-Go. Deleting it deletes it for all of them.
+One Eudaimonia Labs account serves Verbatim - Bible Memory, inTensions, and RPS-Go. Deleting it in an app deletes it for that app only.
 
 ## How to delete your account
 
-Without the app: cancel any subscription first, on [Google Play](https://play.google.com/store/account/subscriptions), or it may keep charging you. Then email [privacy@intensions.app](mailto:privacy@intensions.app) from your account's address and ask us to delete your account. If you are an RPS-Go guest, give your player name; we may ask for more to check that the account is yours.
+Without the app: cancel any subscription first, on [Google Play](https://play.google.com/store/account/subscriptions), or it may keep charging you. Then email [privacy@intensions.app](mailto:privacy@intensions.app) from your account's address and ask us to delete your account, for one app or for all of them. If you are an RPS-Go guest, give your player name; we may ask for more to check that the account is yours.
 
-In an app: open your account and choose "Delete account". Your subscription is canceled for you.
+In an app: choose "Manage account" in the menu or Settings, then "Delete account". Your subscription for that app is canceled for you.
 
 ## What is deleted
 
-Your account, with your email address, player name, ratings, synced data, and purchase records.
+The app's synced data and purchase records, and in RPS-Go your player name and ratings. Your email address and sign-in are deleted with the last app you use.
 
 ## What is kept
 

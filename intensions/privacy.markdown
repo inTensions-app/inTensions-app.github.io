@@ -4,7 +4,7 @@ title: Privacy Policy
 permalink: /intensions/privacy/
 ---
 
-Effective date: 2026-12-29
+Effective date: 2026-12-30
 
 ## Who we are
 
@@ -64,7 +64,7 @@ Account data is kept until the account is deleted. Analytics events are deleted 
 
 ## Deleting your account
 
-In inTensions, open the menu, then "Account and sync", then "Account", then "Delete account". This deletes your account in every Eudaimonia Labs app. See [Delete your account](/delete-account/) for what is deleted and how to do it without the app.
+In inTensions, open the menu, then "Account and sync", then "Manage account", then "Delete account". This deletes your account in inTensions only. See [Delete your account](/delete-account/) for what is deleted and how to do it without the app.
 
 ## Your rights
 
