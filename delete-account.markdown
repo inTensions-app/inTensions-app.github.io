@@ -4,7 +4,7 @@ title: Delete Your Account
 permalink: /delete-account/
 ---
 
-One Eudaimonia Labs account serves Verbatim - Bible Memory, inTensions, and RPS-Go. Deleting it in an app deletes it for that app only.
+One Eudaimonia Labs account serves Verbatim - Bible Memory, Verbatim - Shakespeare Memory, inTensions, and RPS-Go. Deleting it in an app deletes it for that app only.
 
 ## How to delete your account
 

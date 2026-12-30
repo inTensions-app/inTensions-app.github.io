@@ -12,11 +12,19 @@ Verbatim - Shakespeare Memory is published by Eudaimonia Labs LLC ("we", "us"), 
 
 ## Data on your device
 
-Your study progress, groups, and settings are stored only on your device. There are no accounts, and no server of ours holds your data. If you save a backup file, it goes only where you choose, and we never receive it. If you have Android backup turned on, Android may save a copy of the app's data to your Google account; that copy is managed by you and Google, not by us.
+Your study progress, groups, and settings are stored on your device. Without an account, no server of ours holds your data. If you save a backup file, it goes only where you choose, and we never receive it. If you have Android backup turned on, Android may save a copy of the app's data to your Google account; that copy is managed by you and Google, not by us.
 
 The app asks for the microphone only for reciting aloud. Speech recognition runs entirely on your device; your voice is never sent anywhere. Pages you open in your browser are governed by those sites' own policies and you are responsible for complying with those policies.
 
 ## What we collect
+
+You need an account only to sync or buy. If you have an account, we collect:
+
+- Your email address
+- A random account ID
+- What you sync: your study history, journeys, groups, and settings
+- What you bought in the app
+- Your IP address and device type
 
 We collect the following only if you opt in to analytics when the app asks (you can change this at any time in the menu, under Privacy):
 
@@ -25,27 +33,38 @@ We collect the following only if you opt in to analytics when the app asks (you 
 - Crash and error reports
 - Your answers to in-app surveys, if you choose to answer one
 
-Usage events never include text you enter into the app except for reporting minimal single-word speech recognition errors. Events are tied to a random ID created by the app, not to your name. Your device's IP address is received by the services below and may be used to estimate your approximate location (country and city).
+Usage events never include text you enter into the app except for reporting minimal single-word speech recognition errors. Events are tied to a random ID created by the app, not to your name or account. Your device's IP address is received by the services below and may be used to estimate your approximate location (country and city).
 
 If you email us, we receive your email address and what you write.
 
-We use this data only to answer you and to fix and improve the app. We do not sell it.
+We use this data only to answer you and to run, protect, fix, and improve the app. We do not sell it.
 
 ## Legal basis (GDPR)
 
 Analytics: your consent (Article 6(1)(a)). 
 
+Accounts, sync, and purchases: our contract with you (Article 6(1)(b)).
+
 Emails: our legitimate interest in answering you (Article 6(1)(f)).
+
+Protecting sign-in: our legitimate interest in a secure, working app (Article 6(1)(f)).
 
 ## Who receives data
 
-- Companies that provide our hosting, analytics, and support tools.
+- Companies that provide our hosting, sign-in emails, analytics, and support tools.
+- RevenueCat receives device information, your account ID, and your purchases.
+- Cloudflare receives your IP address and browser information when you sign in, to check that you are not a robot. See its [Turnstile Privacy Addendum](https://www.cloudflare.com/turnstile-privacy-policy/).
+- The app store takes payments under its own policy.
 
 These companies process data in the United States and other countries, under the European Commission's Standard Contractual Clauses (with the UK and Swiss versions) or the EU-US Data Privacy Framework (with its UK and Swiss extensions). Email us for a copy.
 
 ## Retention and security
 
-Analytics events are deleted automatically after 1 year. Emails and reports are kept only as long as necessary to respond and address any issues. Data on your device stays until you delete it or uninstall the app. Data leaves the app only over encrypted connections (HTTPS).
+Account data is kept until the account is deleted. Analytics events are deleted automatically after 1 year. Emails and reports are kept only as long as necessary to respond and address any issues. Data on your device stays until you delete it or uninstall the app. Data leaves the app only over encrypted connections (HTTPS).
+
+## Deleting your account
+
+In Verbatim Shakespeare, open Settings, then "Manage account", then "Delete account". This deletes your account in Verbatim - Shakespeare Memory only. See [Delete your account](/delete-account/) for what is deleted and how to do it without the app.
 
 ## Your rights
 
