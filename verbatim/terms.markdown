@@ -4,7 +4,7 @@ title: Terms of Service
 permalink: /verbatim/terms/
 ---
 
-Effective date: 2026-12-27
+Effective date: 2026-12-30
 
 ## Who we are, and accepting these terms
 
@@ -15,7 +15,6 @@ Trader information:
 - Trader name: Eudaimonia Labs LLC
 - Address: 202 N Cedar Ave STE #1, Owatonna, MN 55060, United States
 - Email: [privacy@intensions.app](mailto:privacy@intensions.app)
-- Phone: 507-414-7330
 - Trade register: Minnesota Secretary of State, file number 1574084600022
 
 How we handle personal data is described in our [Privacy Policy](/verbatim/privacy/).
