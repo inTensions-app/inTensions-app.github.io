@@ -1,4 +1,4 @@
 {%- comment -%} A verse whose words can appear one by one, as when it is recited in Verbatim. {%- endcomment -%}
 {%- assign words = include.text | split: " " -%}
-{%- if include.number %}<span class="verse-number">{{ include.number }}</span>{% endif %}
+<span class="verse-number">{{ include.number }}</span>
 {%- for word in words %} <span class="word" style="--word: {{ forloop.index0 }}">{{ word }}</span>{% endfor -%}

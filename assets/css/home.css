@@ -92,12 +92,11 @@
 /* Verbatim: the verse is recited. The words' movement is in verbatim.css, shared with the app's page. */
 
 .card-verbatim.room-app { background: var(--tile); font-family: "Roboto", sans-serif; }
-:is(.card-verbatim, .card-shakespeare) h2 { font-weight: 500; }
-.room-app:is(.card-verbatim, .card-shakespeare) h2 { font-size: calc(var(--name) * .5); }
-:is(.card-verbatim, .card-shakespeare) h2 span { font-size: 2em; font-weight: 700; }
-.card-shakespeare h2 span { font-weight: 800; }
-:is(.card-verbatim, .card-shakespeare) .card-description { color: var(--muted); }
-:is(.card-verbatim, .card-shakespeare) .card-actions { font-size: .9375rem; font-weight: 500; }
+.card-verbatim h2 { font-weight: 500; }
+.room-app.card-verbatim h2 { font-size: calc(var(--name) * .5); }
+.card-verbatim h2 span { font-size: 2em; font-weight: 700; }
+.card-verbatim .card-description { color: var(--muted); }
+.card-verbatim .card-actions { font-size: .9375rem; font-weight: 500; }
 .card-verbatim .card-more { color: var(--azure); }
 .card-verbatim .detail { align-self: center; }
 .card-verbatim .verse { max-width: 17em; font-size: clamp(2rem, min(6vw, 10svh), 6rem); line-height: 1.25; letter-spacing: -.015em; }
@@ -154,7 +153,7 @@
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
 /* The two buttons float over the rooms, so words keep clear of a lane under them. */
-.card-intensions.room-app > .caption, :is(.card-verbatim, .card-shakespeare).room-app > .caption, :is(.card-verbatim, .card-shakespeare) .detail { padding-right: calc(var(--lane) - clamp(20px, 4vw, 56px)); }
+.card-intensions.room-app > .caption, .card-verbatim.room-app > .caption, .card-verbatim .detail { padding-right: calc(var(--lane) - clamp(20px, 4vw, 56px)); }
 @media (max-width: 1023px) {
   .pledge { padding-right: max(var(--edge), var(--lane)); }
 }

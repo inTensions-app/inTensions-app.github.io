@@ -1,4 +1,6 @@
-{%- if include.app.name contains "Verbatim" -%}
+{%- if include.app.stacked -%}
+<span class="ver">Ver</span><span class="batim">batim</span><span class="visually-hidden"> - </span><span class="sub">{{ include.app.name | remove_first: "Verbatim - " }}</span>
+{%- elsif include.app.name contains "Verbatim" -%}
 <span class="ver">Ver</span><span class="batim">batim</span>{{ include.app.name | remove_first: "Verbatim" }}
 {%- else -%}
 {{ include.app.name }}

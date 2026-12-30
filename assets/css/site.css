@@ -6,9 +6,9 @@
 @font-face { font-family: "Roboto"; font-weight: 400; font-display: swap; src: url("/assets/fonts/roboto-regular.woff2") format("woff2"); }
 @font-face { font-family: "Roboto"; font-weight: 500; font-display: swap; src: url("/assets/fonts/roboto-medium.woff2") format("woff2"); }
 @font-face { font-family: "Roboto"; font-weight: 700; font-display: swap; src: url("/assets/fonts/roboto-bold.woff2") format("woff2"); }
-@font-face { font-family: "Alegreya"; font-weight: 400; font-display: swap; src: url("/assets/fonts/alegreya-regular.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya"; font-weight: 900; font-display: swap; src: url("/assets/fonts/alegreya-black.woff2") format("woff2"); }
 @font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url("/assets/fonts/alegreya-sans-medium.woff2") format("woff2"); }
-@font-face { font-family: "Alegreya Sans"; font-weight: 800; font-display: swap; src: url("/assets/fonts/alegreya-sans-extrabold.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; font-display: swap; src: url("/assets/fonts/alegreya-sans-bold.woff2") format("woff2"); }
 @font-face { font-family: "Archivo"; font-weight: 500; font-display: swap; src: url("/assets/fonts/archivo-500.woff2") format("woff2"); }
 @font-face { font-family: "Archivo"; font-weight: 900; font-display: swap; src: url("/assets/fonts/archivo-900.woff2") format("woff2"); }
 
