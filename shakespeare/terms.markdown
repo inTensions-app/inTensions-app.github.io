@@ -42,11 +42,11 @@ Your study progress, groups, and settings belong to you. They are stored on your
 
 ## Purchases
 
-Purchases are made through Google Play. Sending your changes to sync needs a subscription or a one-time lifetime purchase. Each covers Verbatim - Shakespeare Memory only, and also includes every theme. A theme pack is a one-time purchase of one theme with all its variants.
+Purchases are made through Google Play. Sending your changes to sync needs a subscription or a one-time lifetime purchase. Each covers Verbatim - Shakespeare Memory only.
 
-An annual or monthly subscription renews, and you are charged again, until you cancel. You can cancel at any time on Google Play, also from the app, and you keep what you paid for until the period ends.
+An annual or monthly subscription renews, and you are charged again, until you cancel. You can cancel at any time on Google Play or in the app, and you keep what you paid for until the period ends.
 
-A lifetime purchase does not renew, and lasts as long as we offer sync in Verbatim - Shakespeare Memory. A theme pack does not renew, and lasts as long as we offer what it includes. If you buy the lifetime purchase while subscribed, we stop the subscription from renewing; where we cannot, the app tells you to cancel it yourself. Buying it does not refund the subscription.
+A lifetime purchase does not renew, and lasts as long as we offer sync in Verbatim - Shakespeare Memory. Other one-time purchases do not renew, and last as long as we offer what they include. If you buy the lifetime purchase while subscribed, we stop the subscription from renewing; where we cannot, the app tells you to cancel it yourself. Buying it does not refund the subscription.
 
 Refunds follow [Google Play's refund policy](https://support.google.com/googleplay/answer/2479637) and your rights under the law.
 
