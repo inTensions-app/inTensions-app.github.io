@@ -1,0 +1,19 @@
+/* Verbatim - Shakespeare Memory: the light and dark of the app's theme Portia, each color written once as
+   light-dark(light, dark). */
+
+.shakespeare, .card-shakespeare {
+  --field: light-dark(#8CC8E8, #1C4A69);
+  --ground: light-dark(#F5EFE1, #141118);
+  --tile: light-dark(#FFFDF7, #211D28);
+  --ink: light-dark(#1C1820, #F8F1E4);
+  --muted: light-dark(#5F5862, #A69DAC);
+  --azure: light-dark(#1F5FA3, #75BAE8);
+  --rubric: light-dark(#BE261F, #FF7762);
+}
+
+/* A flat field of paint, cut straight, down to where the app cuts it: 1060 of 2400. */
+.card-shakespeare.room-app { background: linear-gradient(var(--field) 44.17%, var(--ground) 0); font-family: "Alegreya Sans", sans-serif; font-weight: 500; cursor: auto; }
+.card-shakespeare .detail { align-self: center; justify-self: center; }
+.card-shakespeare figure { margin: 0; padding: clamp(28px, 5vw, 72px); border-radius: clamp(28px, 3vw, 48px); background: var(--tile); }
+.card-shakespeare .verse { max-width: 14em; font: 400 clamp(2rem, min(5.4vw, 9svh), 5.5rem)/1.3 "Alegreya", serif; }
+.card-shakespeare figcaption { margin-top: .8em; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 800; }

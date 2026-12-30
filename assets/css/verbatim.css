@@ -95,10 +95,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .word { animation: settle .35s; }
-  .card-verbatim:is(:hover, :focus-within, .active) .word, .recite input:checked + .verse .word {
+  :is(.card-verbatim, .card-shakespeare):is(:hover, :focus-within, .active) .word, .recite input:checked + .verse .word {
     animation: forget .18s forwards, recite .16s calc(var(--word) * var(--pace) + .25s) forwards;
   }
-  .card-verbatim { --pace: 80ms; }
+  .card-verbatim, .card-shakespeare { --pace: 80ms; }
   .recite { --pace: 150ms; }
 }
 @keyframes forget { to { opacity: 0; } }
