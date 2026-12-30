@@ -26,7 +26,7 @@ You must be at least 13 years old, or older if your country sets a higher age fo
 
 ## License
 
-We give you a personal, non-exclusive, non-transferable, revocable license to install and use the app, free of charge, on devices you own or control, for your own use. We keep all rights in the app that we do not expressly give you. Do not copy, resell, or reverse engineer the app, except where the law allows it despite this restriction.
+We give you a personal, non-exclusive, non-transferable, revocable license to install and use the app, free of charge, on devices you own or control, for your own use. We keep all rights in the app that we do not expressly give you. Do not copy, resell, or reverse engineer the app, except where the law allows it despite this restriction. Parts of the app that have their own licenses, listed on its licenses page, keep those licenses.
 
 ## Texts
 
