@@ -22,7 +22,7 @@ You need an account only to sync or buy. If you have an account, we collect:
 
 - Your email address
 - A random account ID
-- What you sync: your study history, journeys, groups, and settings
+- What you sync: your study history, selections, groups, and settings
 - What you bought in the app
 - Your IP address and device type
 
