@@ -67,12 +67,11 @@
 .card-more:focus-visible { outline: none; }
 .room-app:hover .card-more { text-decoration: underline; text-underline-offset: 4px; }
 .card-more { padding-block: 11px; line-height: 1.4; }
+/* No badge yet: Learn more stands first, in line with the text. */
+.card-actions:not(:has(.stores a)) .stores { display: none; }
+.card-actions:not(:has(.stores a)) .store-soon { width: auto; }
 /* Under the badges and Learn more, without widening their column. */
 .card-actions .store-soon { order: 1; width: 0; min-width: 100%; }
-/* With no badge and no page, the lines are all there is, and give their column its width. */
-.card-actions:not(:has(a)) { display: grid; }
-.card-actions:not(:has(a)) .stores { display: none; }
-.card-actions:not(:has(a)) .store-soon { width: auto; min-width: 0; }
 
 /* inTensions: what matters goes to the top, and the worry is crossed out on the way. */
 
@@ -89,18 +88,18 @@
   .card-intensions:is(:hover, :focus-within, .active) .matters { transform: translateY(-100%); background: var(--selected); color: var(--ink); }
 }
 
-/* Verbatim: the verse is recited. The words' movement is in verbatim.css, shared with the app's page. */
+/* Both Verbatims: the lines are recited. The words' movement is in verbatim.css, shared with the app's page. */
 
-.card-verbatim.room-app { background: var(--tile); font-family: "Roboto", sans-serif; }
-.card-verbatim h2 { font-weight: 500; }
-.room-app.card-verbatim h2 { font-size: calc(var(--name) * .5); }
-.card-verbatim h2 span { font-size: 2em; font-weight: 700; }
-.card-verbatim .card-description { color: var(--muted); }
-.card-verbatim .card-actions { font-size: .9375rem; font-weight: 500; }
-.card-verbatim .card-more { color: var(--azure); }
-.card-verbatim .detail { align-self: center; }
-.card-verbatim .verse { max-width: 17em; font-size: clamp(2rem, min(6vw, 10svh), 6rem); line-height: 1.25; letter-spacing: -.015em; }
-.card-verbatim .verse-number { font-size: .3em; vertical-align: .9em; }
+:is(.card-verbatim, .card-shakespeare).room-app { background: var(--paper, var(--tile)); font-family: var(--font); }
+:is(.card-verbatim, .card-shakespeare) h2 { font-weight: 500; }
+.room-app:is(.card-verbatim, .card-shakespeare) h2 { font-size: calc(var(--name) * .5); }
+:is(.card-verbatim, .card-shakespeare) h2 span { font-size: 2em; font-weight: 700; }
+:is(.card-verbatim, .card-shakespeare) .card-description { color: var(--muted); }
+:is(.card-verbatim, .card-shakespeare) .card-actions { font-size: .9375rem; font-weight: 500; }
+:is(.card-verbatim, .card-shakespeare) .card-more { color: var(--azure); }
+:is(.card-verbatim, .card-shakespeare) .detail { align-self: center; }
+:is(.card-verbatim, .card-shakespeare) .verse { max-width: 17em; font-size: clamp(2rem, min(6vw, 10svh), 6rem); line-height: 1.25; letter-spacing: -.015em; }
+:is(.card-verbatim, .card-shakespeare) .verse-number { font-size: .3em; vertical-align: .9em; }
 
 /* RPS-Go: a rock takes the scissors. The board fills the room, its actions are a band across it. */
 
@@ -153,7 +152,7 @@
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 
 /* The two buttons float over the rooms, so words keep clear of a lane under them. */
-.card-intensions.room-app > .caption, .card-verbatim.room-app > .caption, .card-verbatim .detail { padding-right: calc(var(--lane) - clamp(20px, 4vw, 56px)); }
+.card-intensions.room-app > .caption, :is(.card-verbatim, .card-shakespeare).room-app > .caption, :is(.card-verbatim, .card-shakespeare) .detail { padding-right: calc(var(--lane) - clamp(20px, 4vw, 56px)); }
 @media (max-width: 1023px) {
   .pledge { padding-right: max(var(--edge), var(--lane)); }
 }

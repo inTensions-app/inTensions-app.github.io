@@ -1,0 +1,8 @@
+# The lines of the queue card on the Shakespeare page and of its study session, as the app ships them, with the
+# Globe's line numbers. The line after them is for words recited past the end.
+reference: The Merchant of Venice IV.i.184-186
+number: "184"
+text: "The quality of mercy is not strainèd,\nIt droppeth as the gentle rain from heaven\nUpon the place beneath: it is twice blest;"
+next_number: "187"
+next_text: "It blesseth him that gives and him that takes:"
+unit: line

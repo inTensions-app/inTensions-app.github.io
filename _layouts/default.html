@@ -41,6 +41,9 @@
   <link rel="stylesheet" href="/assets/css/site.css?{{ version }}">
   <link rel="stylesheet" href="/assets/css/theme.css?{{ version }}">
   {%- if app %}
+  {%- if app.base %}
+  <link rel="stylesheet" href="/assets/css/{{ app.base }}.css?{{ version }}">
+  {%- endif %}
   <link rel="stylesheet" href="/assets/css/{{ page.app }}.css?{{ version }}">
   {%- else %}
   {%- for each in site.data.apps %}

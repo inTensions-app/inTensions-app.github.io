@@ -1,6 +1,4 @@
 <div class="card-actions">
     {% include store-badge.html app=include.app %}
-    {%- unless include.app.page == false %}
     <a class="card-more" href="/{{ include.id }}/">Learn more<span class="visually-hidden"> about {{ include.app.name }}</span></a>
-    {%- endunless %}
   </div>

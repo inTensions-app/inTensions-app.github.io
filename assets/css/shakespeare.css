@@ -1,46 +1,44 @@
-/* Verbatim - Shakespeare Memory: the scene of its store cover, in light and, darker, in dark. */
+/* Verbatim - Shakespeare Memory: the app's theme Portia, cream paper, dark ink and one drawn line, in light and
+   dark, each color written once as light-dark(light, dark). verbatim.css lays out its page and its card. */
 
-.card-shakespeare {
-  --floor: light-dark(#E8D9B6, #372C25);
-  --grain: light-dark(rgb(120 84 30 / .1), rgb(0 0 0 / .22));
-  --red1: light-dark(#C2241D, #7E1914);
-  --red2: light-dark(#A91D18, #69120F);
-  --red3: light-dark(#B8211B, #741612);
-  --gold: light-dark(#F2B705, #CB9A12);
-  --blue: light-dark(#2560AC, #2560AC);
-  --black: light-dark(#1C1719, #0C0A0A);
-  --words: light-dark(#1C1719, #F7EEDD);
-  --cream: light-dark(#FFF9EC, #F7EEDD);
+.shakespeare, .card-shakespeare.card-shakespeare {
+  --font: "Alegreya Sans", sans-serif;
+  --reading: "Alegreya", serif;
+  --ground: light-dark(#F5EFE1, #141118);
+  --paper: var(--ground);
+  --tile: light-dark(#FFFDF7, #211D28);
+  --ink: light-dark(#1C1820, #F8F1E4);
+  --muted: light-dark(#5F5862, #A69DAC);
+  --line: light-dark(#7E7683, #776E80);
+  --line-faint: light-dark(#B8B3B7, #504A58);
+  --azure: light-dark(#1F5FA3, #75BAE8);
+  --rubric: light-dark(#BE261F, #FF7762);
+  /* The app draws the rank and the progress in its blue. */
+  --verdigris: light-dark(#1F5FA3, #75BAE8);
+  --verdigris-fill: #1F69AE;
+  --on-fill: #FFFDF7;
+  --azure-fill: #1F69AE;
+  --rubric-fill: #C62B20;
+  --on-gold: #1C1820;
+  --gold: #FFC93C;
+  --empty: light-dark(#DBD8D5, #3B363F);
 }
 
-/* The curtain hangs over the upper part, its hem and the shoes follow, and the words for it stand on the floor. */
-.card-shakespeare.room-app { min-height: 100svh; grid-template-columns: minmax(0, 1fr); grid-template-rows: 50svh auto auto 1fr; justify-items: center; padding: 0; text-align: center; background: repeating-linear-gradient(90deg, var(--grain) 0 2px, transparent 2px 9px) var(--floor); color: var(--words); font-family: "Alegreya Sans", sans-serif; font-weight: 500; cursor: auto; }
-.card-shakespeare.room-app > .caption { display: contents; }
-.card-shakespeare.room-app > .detail { grid-row: 2; justify-self: stretch; }
-.card-shakespeare .detail svg { display: block; width: 100%; height: clamp(104px, 15vw, 210px); overflow: visible; }
+.shakespeare .app-page, .card-shakespeare { view-transition-name: shakespeare; }
 
-.card-shakespeare .red1 { fill: var(--red1); }
-.card-shakespeare .red2 { fill: var(--red2); }
-.card-shakespeare .red3 { fill: var(--red3); }
-.card-shakespeare :is(.shine, .shade) { fill: none; stroke-width: 3; stroke-linecap: round; opacity: .13; }
-.card-shakespeare .shine { stroke: #fff; }
-.card-shakespeare .shade { stroke: #000; }
-.card-shakespeare :is(.fringe, .coil, .floor-line) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.card-shakespeare .fringe { stroke: var(--gold); stroke-width: 7; }
-.card-shakespeare .floor-line { stroke: var(--black); stroke-width: 6; }
-.card-shakespeare .stocking { fill: var(--blue); stroke: var(--blue); stroke-width: 14; stroke-linejoin: round; }
-.card-shakespeare .shoe { fill: var(--black); stroke: var(--black); stroke-width: 14; stroke-linejoin: round; }
-.card-shakespeare .buckle { fill: var(--gold); }
-.card-shakespeare .coil { stroke: var(--black); stroke-width: 4; }
+/* The name is in the ink, its second line under the first. */
+:is(.shakespeare, .card-shakespeare) :is(.ver, .batim) { color: inherit; }
+.shakespeare :is(.app-title, .bar-title) .sub { display: block; font-size: .7em; }
+.shakespeare :is(.app-title, .bar-title) .visually-hidden { display: none; }
+@media (min-width: 560px) {
+  .shakespeare :is(.app-title, .bar-title) { line-height: 28px; }
+}
+.card-shakespeare h2 .sub { display: block; margin-top: .2em; font-size: .9em; }
 
-/* The name in the cover's lettering, on the curtain. */
-.card-shakespeare.room-app > .caption h2 { grid-row: 1; align-self: end; z-index: 1; padding-bottom: clamp(20px, 5svh, 64px); margin: 0; font-size: min(max(13vw, 4.125rem), 24svh, 13rem); line-height: .92; color: var(--cream); }
-.card-shakespeare h2 :is(.ver, .batim) { color: inherit; font-family: "Alegreya", serif; font-weight: 900; }
-.card-shakespeare h2 .sub { display: block; margin-top: .04em; font-size: .36em; font-weight: 700; line-height: 1.1; }
+/* The lines themselves are set as the app sets them. */
+:is(.shakespeare, .card-shakespeare) :is(.verse, .study-verse) { font-family: var(--reading); }
+.shakespeare .study-verse { white-space: pre-line; }
 
-.card-shakespeare.room-app > .caption .card-description { grid-row: 3; margin-bottom: 0; max-width: 30rem; margin-top: clamp(20px, 4svh, 40px); padding-inline: 24px; font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.4; }
-.card-shakespeare.room-app > .caption .card-actions { grid-row: 4; align-self: start; justify-content: center; justify-items: center; margin-top: 16px; padding-inline: 24px; font-size: 1rem; }
-
-/* The shoes stand right of the middle, as on the cover, where there is width for it. */
-@media (min-width: 700px) { .card-shakespeare .shoes { translate: 85px 0; } }
-.card-shakespeare.room-app > .caption .store-soon { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); }
+/* The app's drawing, one line, over the lines and in line with them. */
+.portia { display: block; width: clamp(80px, 12svh, 140px); height: auto; margin-bottom: clamp(16px, 3svh, 32px); }
+.room-app.card-shakespeare .verse { font-size: clamp(2rem, min(5vw, 7svh), 5rem); }

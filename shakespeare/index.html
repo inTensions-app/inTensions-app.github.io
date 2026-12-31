@@ -1,0 +1,50 @@
+---
+permalink: /shakespeare/
+---
+{% comment %} Studied days of the last weeks, one row for each day of the week from Sunday: 0 is a day off, 1 to 4 more and more lines, 5 the whole queue. {% endcomment %}
+{% assign days = "00000000000000000000000000,00100101011121121512251215,00101010112112152122515220,01010110121211215121522510,00110101102121121252125150,01001011121021512152212250,00010100121121121521512520" | split: "," %}
+
+<h1 class="app-title">{% include wordmark.html app=site.data.apps.shakespeare %}</h1>
+
+<div class="store">{% include store-badge.html app=site.data.apps.shakespeare %}</div>
+
+<section class="tile level">
+  <span class="badge">{% include icons/menu-book.svg %}</span>
+  <div>
+    <h2>Learn the lines</h2>
+    <p>Shakespeare memorization through spaced repetition and offline voice recognition.</p>
+  </div>
+</section>
+
+<section class="tile">
+  <h2 class="label">Study history</h2>
+  <svg class="history" viewBox="0 0 2585 685" aria-hidden="true">
+  {%- for row in days %}
+    {%- assign y = forloop.index0 | times: 100 %}
+    {%- assign cells = row | split: "" %}
+    {%- for cell in cells %}
+    <rect class="day-{{ cell }}" x="{{ forloop.index0 | times: 100 }}" y="{{ y }}" width="85" height="85" rx="19" style="--week: {{ forloop.index0 }}"/>
+    {%- endfor %}
+  {%- endfor %}
+  </svg>
+  <p class="caption">2 / 6 studied from today's queue</p>
+  <div class="gauge gauge-queue" aria-hidden="true"><i style="width: 33.33%"></i></div>
+</section>
+
+<section class="tile">
+  <h2 class="label">Active Selections</h2>
+  <ul class="journeys">
+    <li><h3>To be, or not to be</h3><p>5 lines &middot; Hamlet III.i.56-60 &middot; <b>3 due</b></p></li>
+    <li><h3>Shall I compare thee to a summer’s day?</h3><p>14 lines &middot; Sonnet 18</p></li>
+  </ul>
+</section>
+
+<section class="tile recite">
+  <h2 class="label">Today's queue</h2>
+  <label>
+    <input class="visually-hidden" type="checkbox" aria-label="Recite">
+    <span class="verse">{% include verse.html number=site.data.shakespeare_study.number text=site.data.shakespeare_study.text %}</span>
+  </label>
+  <p class="caption">{{ site.data.shakespeare_study.reference }} &middot; <b>Due today</b></p>
+  {% include study.html study=site.data.shakespeare_study %}
+</section>

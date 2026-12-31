@@ -27,6 +27,8 @@ defaults:
     values: { app: intensions }
   - scope: { path: verbatim }
     values: { app: verbatim }
+  - scope: { path: shakespeare }
+    values: { app: shakespeare }
   - scope: { path: rps-go }
     values: { app: rps-go }
 

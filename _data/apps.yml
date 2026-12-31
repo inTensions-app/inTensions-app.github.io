@@ -3,7 +3,8 @@
 #   store's badge links to the app there. Without one the site says it is coming. _includes/store-badge.html draws
 #   both.
 # feedback: the address the app itself sends feedback to.
-# page: false for an app with no page of its own. stacked: the words after Verbatim stand under it.
+# base: the app whose style sheet lays out this one's page and card.
+# stacked: the words after Verbatim stand under it.
 # documents: every legal document of the app. They stand at the foot of each of its pages.
 
 verbatim:
@@ -35,16 +36,16 @@ intensions:
     - title: Terms of Service
       url: /intensions/terms/
 
-# No page of its own yet, so its room on the home page leads nowhere.
 shakespeare:
   name: Verbatim - Shakespeare Memory
   description: Learn the lines. Shakespeare memorization through spaced repetition and offline voice recognition.
-  page: false
+  base: verbatim
   stacked: true
   stores:
     - store: app-store
     - store: google-play
   feedback: shakespeare@intensions.app
+  documents_heading: Privacy
   documents:
     - title: Privacy Policy
       url: /shakespeare/privacy/
