@@ -1,42 +1,90 @@
-/* Verbatim - Shakespeare Memory: the app's theme Portia, cream paper, dark ink and one drawn line, in light and
-   dark, each color written once as light-dark(light, dark). verbatim.css lays out its page. */
+/* Verbatim - Shakespeare Memory: the app's theme Petruchio, flat paint on ribbed board and a loose black brush line
+   that never quite lands on it, in light and dark, each color written once as light-dark(light, dark).
+   verbatim.css lays out its page. */
 
 .shakespeare {
   --font: "Alegreya Sans", sans-serif;
-  --reading: "Alegreya", serif;
-  --ground: light-dark(#F5EFE1, #141118);
+  --title: "Abril Fatface", serif;
+  --reading: "Vollkorn", serif;
+  --ground: light-dark(#E3D0A9, #1E1713);
   --paper: var(--ground);
-  --tile: light-dark(#FFFDF7, #211D28);
-  --ink: light-dark(#1C1820, #F8F1E4);
-  --muted: light-dark(#5F5862, #A69DAC);
-  --line: light-dark(#7E7683, #776E80);
-  --line-faint: light-dark(#B8B3B7, #504A58);
-  --azure: light-dark(#1F5FA3, #75BAE8);
-  --rubric: light-dark(#BE261F, #FF7762);
-  /* The app draws the rank and the progress in its blue. */
-  --verdigris: light-dark(#1F5FA3, #75BAE8);
-  --verdigris-fill: #1F69AE;
-  --on-fill: #FFFDF7;
-  --azure-fill: #1F69AE;
-  --rubric-fill: #C62B20;
-  --on-gold: #1C1820;
-  --gold: #FFC93C;
-  --empty: light-dark(#DBD8D5, #3B363F);
+  --tile: light-dark(#FCF7EC, #2C221C);
+  --ink: light-dark(#1C1512, #F6ECDA);
+  --muted: light-dark(#64584A, #A89A88);
+  --line: light-dark(#80705A, #7A6B5C);
+  --line-faint: light-dark(#B8AD9C, #574A3F);
+  --azure: light-dark(#1F5C9A, #62B1DC);
+  --rubric: light-dark(#AF201C, #FF6B4F);
+  --verdigris: light-dark(#575F14, #B4BC4C);
+  --verdigris-fill: #667018;
+  --on-fill: #FFF9EC;
+  --azure-fill: #2368AE;
+  --rubric-fill: light-dark(#C2241D, #C62A20);
+  --on-gold: #1C1512;
+  --gold: light-dark(#F2B705, #F6BE1A);
+  --empty: light-dark(#D8D3C9, #443A33);
+  --shadow: none;
+  --sky: light-dark(#4FA9D3, #2F86B4);
+  --sun: light-dark(#F2B705, #D99B0B);
+  --flame: light-dark(#E9591F, #D24A16);
+  --plum: light-dark(#B8699A, #94507B);
+  --edge-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 288'%3E%3Cpath d='M9 0 1.6 0.2 1.6 2.2 2.1 2.6 2.1 4.6 1 5 1 7 1.1 7.4 1.1 9.4 1 9.8 1 11.8 1 12.2 1 14.2 1 14.6 1 16.6 1 17 1 19 1 19.4 1 21.4 1 21.8 1 23.8 2.6 24.2 2.6 26.2 3.5 26.6 3.5 28.6 0.9 29 0.9 31 0 31.4 0 33.4 0 33.8 0 35.8 0.8 36.2 0.8 38.2 0 38.6 0 40.6 0.1 41 0.1 43 0.5 43.4 0.5 45.4 0.1 45.8 0.1 47.8 3.5 48.2 3.5 50.2 3.7 50.6 3.7 52.6 6.1 53 6.1 55 4.9 55.4 4.9 57.4 5.6 57.8 5.6 59.8 5 60.2 5 62.2 5.9 62.6 5.9 64.6 4.8 65 4.8 67 4.5 67.4 4.5 69.4 5.3 69.8 5.3 71.8 4.3 72.2 4.3 74.2 4.9 74.6 4.9 76.6 6.9 77 6.9 79 4.9 79.4 4.9 81.4 3.6 81.8 3.6 83.8 6.7 84.2 6.7 86.2 4.6 86.6 4.6 88.6 4.9 89 4.9 91 4.9 91.4 4.9 93.4 4.3 93.8 4.3 95.8 1.5 96.2 1.5 98.2 1.7 98.6 1.7 100.6 2.8 101 2.8 103 3.3 103.4 3.3 105.4 3.3 105.8 3.3 107.8 2.7 108.2 2.7 110.2 2.4 110.6 2.4 112.6 4 113 4 115 3.2 115.4 3.2 117.4 3.3 117.8 3.3 119.8 5.9 120.2 5.9 122.2 6 122.6 6 124.6 6.3 125 6.3 127 7 127.4 7 129.4 5.5 129.8 5.5 131.8 6.7 132.2 6.7 134.2 7 134.6 7 136.6 7 137 7 139 7 139.4 7 141.4 6.7 141.8 6.7 143.8 1.4 144.2 1.4 146.2 2.5 146.6 2.5 148.6 2.9 149 2.9 151 1.8 151.4 1.8 153.4 1.2 153.8 1.2 155.8 1.2 156.2 1.2 158.2 1.2 158.6 1.2 160.6 1.2 161 1.2 163 5 163.4 5 165.4 3.8 165.8 3.8 167.8 2.1 168.2 2.1 170.2 0.6 170.6 0.6 172.6 0.7 173 0.7 175 2.2 175.4 2.2 177.4 3.3 177.8 3.3 179.8 3.6 180.2 3.6 182.2 2.9 182.6 2.9 184.6 2.5 185 2.5 187 1.5 187.4 1.5 189.4 2.3 189.8 2.3 191.8 2.3 192.2 2.3 194.2 1.9 194.6 1.9 196.6 0.6 197 0.6 199 0.6 199.4 0.6 201.4 0.6 201.8 0.6 203.8 0.6 204.2 0.6 206.2 1.2 206.6 1.2 208.6 2.6 209 2.6 211 2.4 211.4 2.4 213.4 3.8 213.8 3.8 215.8 3.8 216.2 3.8 218.2 4.7 218.6 4.7 220.6 3.5 221 3.5 223 4 223.4 4 225.4 5 225.8 5 227.8 5 228.2 5 230.2 5 230.6 5 232.6 5 233 5 235 4 235.4 4 237.4 4.9 237.8 4.9 239.8 6.1 240.2 6.1 242.2 5 242.6 5 244.6 6 245 6 247 6.8 247.4 6.8 249.4 6.8 249.8 6.8 251.8 6.3 252.2 6.3 254.2 6.5 254.6 6.5 256.6 5.4 257 5.4 259 3.9 259.4 3.9 261.4 5.3 261.8 5.3 263.8 3.1 264.2 3.1 266.2 2.8 266.6 2.8 268.6 2.1 269 2.1 271 5.4 271.4 5.4 273.4 2.9 273.8 2.9 275.8 5.3 276.2 5.3 278.2 3.1 278.6 3.1 280.6 4.3 281 4.3 283 4.1 283.4 4.1 285.4 5.3 285.8 5.3 287.8 9 288z'/%3E%3C/svg%3E");
+  --edge-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 288'%3E%3Cpath d='M0 0 6.2 0.2 6.2 2.2 6.1 2.6 6.1 4.6 5.2 5 5.2 7 6.4 7.4 6.4 9.4 6.2 9.8 6.2 11.8 7 12.2 7 14.2 7.7 14.6 7.7 16.6 6.8 17 6.8 19 6.8 19.4 6.8 21.4 6.6 21.8 6.6 23.8 2 24.2 2 26.2 2 26.6 2 28.6 2 29 2 31 2.8 31.4 2.8 33.4 2.6 33.8 2.6 35.8 2 36.2 2 38.2 2 38.6 2 40.6 3.2 41 3.2 43 4.3 43.4 4.3 45.4 4.5 45.8 4.5 47.8 5.4 48.2 5.4 50.2 5.7 50.6 5.7 52.6 3.5 53 3.5 55 5.1 55.4 5.1 57.4 3.2 57.8 3.2 59.8 6.1 60.2 6.1 62.2 6.3 62.6 6.3 64.6 3.5 65 3.5 67 6.8 67.4 6.8 69.4 7.7 69.8 7.7 71.8 8 72.2 8 74.2 8.9 74.6 8.9 76.6 8.1 77 8.1 79 8.8 79.4 8.8 81.4 6.5 81.8 6.5 83.8 8.9 84.2 8.9 86.2 4.9 86.6 4.9 88.6 6.7 89 6.7 91 7.4 91.4 7.4 93.4 8.5 93.8 8.5 95.8 5.4 96.2 5.4 98.2 4.3 98.6 4.3 100.6 2.8 101 2.8 103 4.9 103.4 4.9 105.4 4.8 105.8 4.8 107.8 3.5 108.2 3.5 110.2 4.2 110.6 4.2 112.6 5.3 113 5.3 115 5.2 115.4 5.2 117.4 5.8 117.8 5.8 119.8 8.4 120.2 8.4 122.2 9 122.6 9 124.6 8.6 125 8.6 127 8.4 127.4 8.4 129.4 9 129.8 9 131.8 9 132.2 9 134.2 7.9 134.6 7.9 136.6 9 137 9 139 8.2 139.4 8.2 141.4 8.4 141.8 8.4 143.8 6.4 144.2 6.4 146.2 7.7 146.6 7.7 148.6 7.7 149 7.7 151 7.7 151.4 7.7 153.4 6.9 153.8 6.9 155.8 7.7 156.2 7.7 158.2 7.7 158.6 7.7 160.6 7.7 161 7.7 163 6.6 163.4 6.6 165.4 5.5 165.8 5.5 167.8 4.4 168.2 4.4 170.2 4.7 170.6 4.7 172.6 5.3 173 5.3 175 4.3 175.4 4.3 177.4 7.1 177.8 7.1 179.8 7.1 180.2 7.1 182.2 7.1 182.6 7.1 184.6 7 185 7 187 7.1 187.4 7.1 189.4 7 189.8 7 191.8 3.5 192.2 3.5 194.2 3.8 194.6 3.8 196.6 4.4 197 4.4 199 3 199.4 3 201.4 4.1 201.8 4.1 203.8 3.4 204.2 3.4 206.2 3 206.6 3 208.6 4.4 209 4.4 211 3.4 211.4 3.4 213.4 3 213.8 3 215.8 3.4 216.2 3.4 218.2 2.8 218.6 2.8 220.6 3.6 221 3.6 223 2.5 223.4 2.5 225.4 5.6 225.8 5.6 227.8 5.6 228.2 5.6 230.2 5.6 230.6 5.6 232.6 4.6 233 4.6 235 2 235.4 2 237.4 4 237.8 4 239.8 8.1 240.2 8.1 242.2 7.4 242.6 7.4 244.6 6.7 245 6.7 247 7.5 247.4 7.5 249.4 6.1 249.8 6.1 251.8 6.1 252.2 6.1 254.2 6.5 254.6 6.5 256.6 5 257 5 259 6 259.4 6 261.4 5.7 261.8 5.7 263.8 2.2 264.2 2.2 266.2 4.9 266.6 4.9 268.6 4.8 269 4.8 271 4.9 271.4 4.9 273.4 5 273.8 5 275.8 6.2 276.2 6.2 278.2 5 278.6 5 280.6 5.9 281 5.9 283 4.4 283.4 4.4 285.4 3.1 285.8 3.1 287.8 0 288z'/%3E%3C/svg%3E");
+  --paint-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M8 1.1 24 1.6 40 1.1 56 0.8 72 0.8 88 1.3 104 1.7 120 1.6 136 1.4 152 1.3 168 1.3 184 1.7 200 1.4 200 16 10.2 15.6 10.7 15.2 5.7 14.8 6.2 14.4 9.4 14 10.3 13.6 8.1 13.2 10.7 12.8 8.5 12.4 9.2 12 8.3 11.6 6.6 11.2 9.4 10.8 5.9 10.4 9.8 10 3.3 9.6 5.4 9.2 4.8 8.8 4 8.4 1.7 8 4.6 7.6 2.2 7.2 1.7 6.8 4.5 6.4 5.2 6 1.7 5.6 3.3 5.2 3.6 4.8 4 4.4 7.7 4 6.1 3.6 8.3 3.2 4 2.8 3 2.4 3 2 3.2 1.6 5.9 1.2 7 0.8 7.7 0.4 7.9 0z'/%3E%3C/svg%3E");
+  --paint-side: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 200' preserveAspectRatio='none'%3E%3Cpath d='M0 0 8 0.2 8 2.4 8.5 2.8 8.5 4.9 8.5 5.3 8.5 7.5 8.5 7.9 8.5 10.1 9 10.5 9 12.6 9.5 13 9.5 15.2 9.8 15.6 9.8 17.7 9.1 18.1 9.1 20.3 10.2 20.7 10.2 22.9 11 23.3 11 25.4 10.3 25.8 10.3 28 11 28.4 11 30.6 11.4 31 11.4 33.1 10.2 33.5 10.2 35.7 9.5 36.1 9.5 38.3 9.2 38.7 9.2 40.8 9.2 41.2 9.2 43.4 10.2 43.8 10.2 46 9.3 46.4 9.3 48.5 9.8 48.9 9.8 51.1 9.7 51.5 9.7 53.6 10 54 10 56.2 9.4 56.6 9.4 58.8 10.2 59.2 10.2 61.3 10.8 61.7 10.8 63.9 11.5 64.3 11.5 66.5 9 66.9 9 69 8.5 69.4 8.5 71.6 9.7 72 9.7 74.2 10.2 74.6 10.2 76.7 11.2 77.1 11.2 79.3 11.4 79.7 11.4 81.9 10.1 82.3 10.1 84.4 9.9 84.8 9.9 87 8.7 87.4 8.7 89.5 9.1 89.9 9.1 92.1 8.5 92.5 8.5 94.7 8.6 95.1 8.6 97.2 9.2 97.6 9.2 99.8 13.3 100.2 13.3 102.4 12.8 102.8 12.8 104.9 13.6 105.3 13.6 107.5 14 107.9 14 110.1 14 110.5 14 112.6 13.5 113 13.5 115.2 13.4 115.6 13.4 117.7 14 118.1 14 120.3 14 120.7 14 122.9 14 123.3 14 125.4 14 125.8 14 128 13.8 128.4 13.8 130.6 14 131 14 133.1 11.5 133.5 11.5 135.7 12.3 136.1 12.3 138.3 13.6 138.7 13.6 140.8 12.5 141.2 12.5 143.4 12.7 143.8 12.7 146 11.9 146.4 11.9 148.5 12.1 148.9 12.1 151.1 11.1 151.5 11.1 153.6 11.2 154 11.2 156.2 12.1 156.6 12.1 158.8 13.4 159.2 13.4 161.3 13.3 161.7 13.3 163.9 12.9 164.3 12.9 166.5 13.1 166.9 13.1 169 12 169.4 12 171.6 10.7 172 10.7 174.2 10.8 174.6 10.8 176.7 11.9 177.1 11.9 179.3 10.8 179.7 10.8 181.9 11.1 182.3 11.1 184.4 10.7 184.8 10.7 187 10.7 187.4 10.7 189.5 10.7 189.9 10.7 192.1 11.6 192.5 11.6 194.7 10.9 195.1 10.9 197.2 9.7 197.6 9.7 199.8 0 200z'/%3E%3C/svg%3E");
+  --line-foot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 6' preserveAspectRatio='none'%3E%3Cpath d='M0 1.1 9.1 1 18.2 1 27.3 1 36.4 0.9 45.5 0.9 54.5 1.1 63.6 0.8 72.7 0.9 81.8 0.7 90.9 0.7 100 0.9 109.1 1 118.2 0.8 127.3 0.5 136.4 0.5 145.5 0.9 154.5 0.6 163.6 0.9 172.7 1.4 181.8 1.6 190.9 1.8 200 1.8 200 3 190.9 3 181.8 3.8 172.7 4.1 163.6 4.2 154.5 4.2 145.5 4.3 136.4 4.8 127.3 4.6 118.2 5 109.1 4.9 100 5.1 90.9 5.1 81.8 5.1 72.7 4.8 63.6 5.1 54.5 4.9 45.5 5.1 36.4 5 27.3 4.9 18.2 5.1 9.1 4.9 0 5z'/%3E%3C/svg%3E");
+  --line-side: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 200' preserveAspectRatio='none'%3E%3Cpath d='M0.7 200 0.9 190.9 1 181.8 1.2 172.7 1.1 163.6 1.4 154.5 1.1 145.5 1 136.4 1.3 127.3 0.9 118.2 1.3 109.1 1.2 100 1.2 90.9 1.3 81.8 1.1 72.7 1.6 63.6 1.6 54.5 1.5 45.5 1.9 36.4 1.7 27.3 1.7 18.2 1.8 9.1 1.6 0 2.7 0 3.1 9.1 3.8 18.2 4.6 27.3 4.7 36.4 5 45.5 5.2 54.5 5.6 63.6 5.5 72.7 5.2 81.8 5.7 90.9 5.4 100 5.5 109.1 5.4 118.2 5.4 127.3 5.3 136.4 5.3 145.5 5.3 154.5 5.5 163.6 5.1 172.7 5.5 181.8 5.3 190.9 5.3 200z'/%3E%3C/svg%3E");
 }
 
 .shakespeare .app-page, .card-shakespeare { view-transition-name: shakespeare; }
 
+/* The ribs of the board. */
+.shakespeare body { background: none; }
+.shakespeare, .shakespeare .bar { background: repeating-linear-gradient(90deg, light-dark(rgb(128 112 90 / .16), rgb(0 0 0 / .3)) 0, transparent 1.6px, light-dark(rgb(252 247 236 / .3), rgb(246 236 218 / .045)) 1.8px, transparent 3.5px) var(--ground); }
+
 /* The name is in the ink, its second line under the first. */
 .shakespeare :is(.ver, .batim) { color: inherit; }
+.shakespeare :is(.app-title, .bar-title) { font-family: var(--title); font-weight: 400; }
 .shakespeare :is(.app-title, .bar-title) .sub { display: block; font-size: .7em; }
 .shakespeare :is(.app-title, .bar-title) .visually-hidden { display: none; }
+.shakespeare .app-title { padding-bottom: 8px; }
 @media (min-width: 560px) {
-  .shakespeare :is(.app-title, .bar-title) { line-height: 28px; }
+  .shakespeare :is(.app-title, .bar-title) { padding-bottom: 0; line-height: 28px; }
 }
+.shakespeare :is(.tile, .document) :is(h1, h2, h3):not(.label), .shakespeare .study-stat b { font-family: var(--title); font-weight: 400; }
 
 /* The lines themselves are set as the app sets them. */
 .shakespeare :is(.verse, .study-verse) { font-family: var(--reading); }
 .shakespeare .study-verse { white-space: pre-line; }
+
+/* A card is a sheet of paint with ragged ends. Behind it lie a corner of another color and, at the corner across, the
+   two arms of the brush line. Each card is turned another way. */
+.shakespeare :is(.tile:not(.studying), .documents, .document, .study-sheet, .study-notice, .study-now) { position: relative; isolation: isolate; border-radius: 0; background: none; }
+.shakespeare :is(.tile:not(.studying), .documents, .document, .study-sheet, .study-notice, .study-now)::before {
+  content: ""; position: absolute; inset: 0 -3px; z-index: -1; background: var(--sheet, var(--tile));
+  mask: var(--edge-left) left top / 9px 288px repeat-y, var(--edge-right) right 0 top -90px / 9px 288px repeat-y, linear-gradient(#000 0 0) center / calc(100% - 17px) 100% no-repeat;
+}
+.shakespeare :is(.tile:not(.studying), .documents, .document, .study-sheet, .study-notice, .study-now)::after {
+  content: ""; position: absolute; inset: -6px -10px; z-index: -2; scale: var(--turn, 1 1); pointer-events: none;
+  background: linear-gradient(var(--ink) 0 0) left 0 bottom 0 / 66% 8px no-repeat, linear-gradient(var(--ink) 0 0) left 0 bottom 0 / 10px 60% no-repeat, var(--paint, var(--sky));
+  mask: var(--paint-top) right 0 top 0 / 44% 16px no-repeat, var(--paint-side) right 0 top 4px / 14px min(56%, 260px) no-repeat, var(--line-foot) left 4px bottom 1px / min(62%, 420px) 6px no-repeat, var(--line-side) left 3px bottom 3px / 6px min(52%, 260px) no-repeat;
+}
+.shakespeare .tile:nth-of-type(4n+2) { --paint: var(--sun); --turn: -1 1; }
+.shakespeare .tile:nth-of-type(4n+3) { --paint: var(--flame); --turn: 1 -1; }
+.shakespeare :is(.tile:nth-of-type(4n+4), .study-notice) { --paint: var(--plum); --turn: -1 -1; }
+
+/* The main button is in the theme's red, with the brush line alone. */
+.shakespeare .study-now { --sheet: var(--rubric-fill); --paint: transparent; --turn: -1 1; padding: 0 36px; font-size: 1.0625rem; font-weight: 700; }
+.shakespeare .study-now::after { inset: -3px -6px; }
+.shakespeare :is(.study-pill, .study-grade):not(:focus-visible) { mask: var(--edge-left) left top / 9px 288px repeat-y, var(--edge-right) right 0 top -90px / 9px 288px repeat-y, linear-gradient(#000 0 0) center / calc(100% - 17px) 100% no-repeat; }
+.shakespeare :is(.study-pill, .study-grade) { border-radius: 0; }
+.shakespeare .study .study-primary:not(:disabled) { background: var(--rubric-fill); }
+
+.shakespeare .badge { border-radius: 44% 56% 49% 51% / 54% 47% 53% 46%; }
+.shakespeare .gauge { overflow: visible; border-radius: 2px 5px 3px 4px; }
+.shakespeare .gauge i { border-right: 2.5px solid var(--ink); border-radius: 3px 0 0 4px; }
+.shakespeare .history rect { rx: 26px; }
+.shakespeare .day-0 { fill: light-dark(#FEFBF6, #362C26); stroke: var(--line-faint); stroke-width: 5; }
 
 /* Its card: the scene of the store's cover, in light and, darker, in dark. */
 
