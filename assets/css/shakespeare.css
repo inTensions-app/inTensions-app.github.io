@@ -132,4 +132,5 @@
 
 /* The shoes stand right of the middle, as on the cover, where there is width for it. */
 @media (min-width: 700px) { .card-shakespeare .shoes { translate: 85px 0; } }
+.card-shakespeare .card-actions .stores { justify-content: center; margin-left: 0; }
 .card-shakespeare.room-app > .caption .store-soon { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); }
