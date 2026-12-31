@@ -6,3 +6,6 @@ text: "The quality of mercy is not strainèd,\nIt droppeth as the gentle rain fr
 next_number: "187"
 next_text: "It blesseth him that gives and him that takes:"
 unit: line
+last_number: "186"
+wrong: "Wrong lines!"
+recite: "Tap here to recite."

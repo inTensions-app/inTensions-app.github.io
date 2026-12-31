@@ -58,7 +58,11 @@ export function open(button) {
   session.begin();
 }
 
-function createSession({ reference, number, text: verse, nextNumber, nextText, unit = 'verse' }, close) {
+function createSession({ reference, number, text: verse, nextNumber, nextText, unit = 'verse', lastNumber = number, wrong, recite = 'Tap to recite' }, close) {
+  // One verse, or the lines from `number` to `lastNumber`.
+  const count = lastNumber - number + 1;
+  const units = count > 1 ? `${unit}s` : unit;
+  const span = count > 1 ? `${number}-${lastNumber}` : number;
   const s = {
     phase: 'showing', // showing, recording, result, summary
     count: 0, // recitations graded Good or Easy
@@ -293,14 +297,14 @@ function createSession({ reference, number, text: verse, nextNumber, nextText, u
     if (isWrongText(s.segments)) {
       const said = segments.filter((segment) => ['match', 'extra', 'substitution'].includes(segment.type));
       parts.push(
-        h('p', { class: 'study-cue' }, `That was not ${unit} ${number}.`),
+        h('p', { class: 'study-cue' }, wrong ?? `That was not ${unit} ${number}.`),
         h('p', { class: 'study-verse study-other' }, transcript(said)),
         line(number, verse));
     } else {
       const content = [];
       const add = (node) => content.push(node, ' ');
       if (own.every((segment) => segment.type === 'missing')) {
-        content.push(mark(own.map((segment) => segment.i), `Not heard: ${unit} ${number}`, '', verse, 'study-whole'));
+        content.push(mark(own.map((segment) => segment.i), `Not heard: ${units} ${span}`, '', verse, 'study-whole'));
       } else {
         for (let k = 0; k < own.length;) {
           const { type, text } = own[k];
@@ -343,8 +347,8 @@ function createSession({ reference, number, text: verse, nextNumber, nextText, u
     if (past.length) parts.push(line(nextNumber, past.map((segment) => segment.text).join(' '), 'study-muted'));
     // Too far: halfway through the verse after the one asked.
     const reached = past.length ? words(nextText).lastIndexOf(past.at(-1).text) + 1 : 0;
-    const cue = s.keepGoing ? `Keep going: finish the ${unit}.`
-      : reached * 2 >= words(nextText).length ? `Stop here: ${unit} ${number} was the last one!` : null;
+    const cue = s.keepGoing ? `Keep going: finish the ${units}.`
+      : reached * 2 >= words(nextText).length ? `Stop here: ${unit} ${lastNumber} was the last one!` : null;
     if (cue) {
       parts.push(h('p', { class: 'study-cue' }, cue));
       say(cue);
@@ -356,8 +360,8 @@ function createSession({ reference, number, text: verse, nextNumber, nextText, u
     const stat = (value, label, className) => h('p', { class: `study-stat ${className}` }, h('b', {}, String(value)), ' ', h('span', {}, label));
     return [
       h('h4', { class: 'study-done' }, 'Session complete'),
-      stat(1, unit, 'study-hero'),
-      h('div', { class: 'study-stats' }, stat(1, 'learned', 'study-new'), stat(0, 'reviewed', 'study-due')),
+      stat(count, units, 'study-hero'),
+      h('div', { class: 'study-stats' }, stat(count, 'learned', 'study-new'), stat(0, 'reviewed', 'study-due')),
       h('p', { class: 'study-cleared' }, 'Nothing left due today'),
     ];
   }
@@ -432,7 +436,7 @@ function createSession({ reference, number, text: verse, nextNumber, nextText, u
     const recording = s.phase === 'recording';
     const paused = recording && listening() && s.paused;
     const stops = recording && !paused;
-    const label = !recording ? 'Tap to recite' : stops ? 'Stop' : 'Resume';
+    const label = !recording ? recite : stops ? 'Stop' : 'Resume';
     const act = !recording ? record : stops ? stop : resume;
     const help = recording && listening();
     // Until the microphone is answered for, there is nothing to recite to.
