@@ -1,7 +1,7 @@
-/* Both Verbatims' pages and cards are laid out here; shakespeare.css gives the second its own look.
+/* Both Verbatims' pages are laid out here; shakespeare.css gives the second its own look.
    Verbatim: its light and its dark theme, each color written once as light-dark(light, dark). */
 
-:is(.verbatim, .shakespeare), :is(.card-verbatim, .card-shakespeare) {
+.verbatim, .shakespeare, .card-verbatim {
   --font: "Roboto", sans-serif;
   --ground: light-dark(#E4DCCB, #1B1A19);
   --tile: light-dark(#EFE9E0, #242321);
@@ -97,10 +97,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .word { animation: settle .35s; }
-  .room-app:is(.card-verbatim, .card-shakespeare):is(:hover, :focus-within, .active) .word, .recite input:checked + .verse .word {
+  .card-verbatim:is(:hover, :focus-within, .active) .word, .recite input:checked + .verse .word {
     animation: forget .18s forwards, recite .16s calc(var(--word) * var(--pace) + .25s) forwards;
   }
-  .card-verbatim, .card-shakespeare { --pace: 80ms; }
+  .card-verbatim { --pace: 80ms; }
   .recite { --pace: 150ms; }
 }
 @keyframes forget { to { opacity: 0; } }
