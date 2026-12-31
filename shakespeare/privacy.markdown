@@ -14,7 +14,7 @@ Verbatim - Shakespeare Memory is published by Eudaimonia Labs LLC ("we", "us"), 
 
 Your study progress, groups, and settings are stored on your device. Without an account, no server of ours holds your data. If you save a backup file, it goes only where you choose, and we never receive it. If you have Android backup turned on, Android may save a copy of the app's data to your Google account; that copy is managed by you and Google, not by us.
 
-The app asks for the microphone only for reciting aloud. Speech recognition runs entirely on your device; your voice is never sent anywhere. Pages you open in your browser are governed by those sites' own policies and you are responsible for complying with those policies.
+The app asks for the microphone only for reciting aloud. Speech recognition runs entirely on your device; your voice is never saved or sent anywhere. Pages you open in your browser are governed by those sites' own policies and you are responsible for complying with those policies.
 
 ## What we collect
 
@@ -64,7 +64,7 @@ Account data is kept until the account is deleted. Analytics events are deleted 
 
 ## Deleting your account
 
-In Verbatim Shakespeare, open Settings, then "Manage account", then "Delete account". This deletes your account in Verbatim - Shakespeare Memory only. See [Delete your account](/delete-account/) for what is deleted and how to do it without the app.
+In Verbatim Shakespeare, open Settings, tap your email address, then "Manage account", then "Delete account". This deletes your account in Verbatim - Shakespeare Memory only. See [Delete your account](/delete-account/) for what is deleted and how to do it without the app.
 
 ## Your rights
 
