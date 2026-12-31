@@ -21,6 +21,20 @@ verbatim:
     - title: Terms of Service
       url: /verbatim/terms/
 
+intensions:
+  name: inTensions
+  description: A minimalist task manager and habit tracker that asks what matters most.
+  stores:
+    - store: app-store
+    - store: google-play
+      url: https://play.google.com/store/apps/details?id=com.eudaimonialabs.inTensions
+  feedback: intensions@intensions.app
+  documents:
+    - title: Privacy Policy
+      url: /intensions/privacy/
+    - title: Terms of Service
+      url: /intensions/terms/
+
 # No page of its own yet, so its room on the home page leads nowhere.
 shakespeare:
   name: Verbatim - Shakespeare Memory
@@ -36,20 +50,6 @@ shakespeare:
       url: /shakespeare/privacy/
     - title: Terms of Service
       url: /shakespeare/terms/
-
-intensions:
-  name: inTensions
-  description: A minimalist task manager and habit tracker that asks what matters most.
-  stores:
-    - store: app-store
-    - store: google-play
-      url: https://play.google.com/store/apps/details?id=com.eudaimonialabs.inTensions
-  feedback: intensions@intensions.app
-  documents:
-    - title: Privacy Policy
-      url: /intensions/privacy/
-    - title: Terms of Service
-      url: /intensions/terms/
 
 rps-go:
   name: RPS-Go
