@@ -1,6 +1,6 @@
 # inTensions-app.github.io
 
-## Study now, on the Verbatim page
+## Study now, on the Verbatim pages
 
 `assets/study` runs in the visitor's browser. Two parts of it are other people's files, both Apache 2.0:
 

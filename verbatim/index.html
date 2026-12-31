@@ -46,7 +46,7 @@ permalink: /verbatim/
     <span class="verse">{% include verse.html number=site.data.study.number text=site.data.study.text %}</span>
   </label>
   <p class="caption">{{ site.data.study.reference }} &middot; <b>Due today</b></p>
-  {% include study.html %}
+  {% include study.html study=site.data.study %}
 </section>
 
 <section class="tile next">

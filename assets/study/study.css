@@ -2,7 +2,7 @@
 
 .study-now { display: none; }
 @media (scripting: enabled) {
-  .study-now { display: block; width: fit-content; min-height: 48px; margin: 0 auto; padding: 0 28px; border: 0; border-radius: 26px; background: var(--azure-fill); color: var(--on-fill); font: 500 .9375rem/1.3 "Roboto", sans-serif; cursor: pointer; }
+  .study-now { display: block; width: fit-content; min-height: 48px; margin: 0 auto; padding: 0 28px; border: 0; border-radius: 26px; background: var(--azure-fill); color: var(--on-fill); font: 500 .9375rem/1.3 var(--font); cursor: pointer; }
 }
 
 /* While studying, the card gives way to the screen: the page's ground, with the verse on a card. */
@@ -10,7 +10,7 @@
 .tile.studying > :not(.study) { display: none; }
 .study { scroll-margin: 16px; }
 .study [hidden] { display: none; }
-.study button { font-family: "Roboto", sans-serif; cursor: pointer; }
+.study button { font-family: var(--font); cursor: pointer; }
 .study button:disabled { background: var(--line-faint); color: var(--ink); cursor: default; }
 
 .study-top { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 8px; margin-bottom: 8px; }
