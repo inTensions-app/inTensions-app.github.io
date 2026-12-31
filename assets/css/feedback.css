@@ -32,8 +32,8 @@ body:has(.consent:popover-open) { padding-bottom: 19rem; }
 .survey button:disabled { cursor: progress; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
 
-.verbatim :is(.survey, .consent) { --panel: var(--tile); --edge: var(--line); --on-button: var(--azure); border-radius: 20px; }
-.verbatim :is(.survey, .consent) button:not(.close) { border-radius: 24px; }
+:is(.verbatim, .shakespeare) :is(.survey, .consent) { --panel: var(--tile); --edge: var(--line); --on-button: var(--azure); border-radius: 20px; }
+:is(.verbatim, .shakespeare) :is(.survey, .consent) button:not(.close) { border-radius: 24px; }
 .rps-go :is(.survey, .consent) { --edge: var(--line); --button: var(--board); --on-button: var(--on-board); border-width: 3px; border-radius: 0; }
 .rps-go :is(.survey, .consent) :is(button, textarea) { border-radius: 0; }
 .rps-go :is(.survey, .consent) h2 { font-weight: 900; }
